@@ -1,6 +1,7 @@
-# Tests of the executable seed
+# Tests
 
-Run from the repository root:
+The tests of the active paper's fixture and of the historical MANDATE seed. Run from
+the repository root:
 
 ```bash
 make test        # or: .venv/bin/python -m pytest -c tests/pytest.ini tests
@@ -14,11 +15,12 @@ derived from public strings (`src/mandate/auth.py`) and are for tests only.
 
 | File | Tests | What they show |
 |---|---|---|
+| `test_withdrawal_fixture.py` | 8 | The active paper's fixture ([`../withdrawal/`](../withdrawal/README.md)): all checks pass; four mutations of the fixture each make the matching check fail; two malformed fixtures are rejected; the generated paper files match a fresh rendering |
 | `test_scenarios.py` | 98 | Each directed scenario in `experiments/scenarios.py` meets its expectations; the Ed25519 mode gives a byte-identical trace to the symbolic mode; positive scenarios are not vacuous; the three fixtures of the 11 November 2026 rules are frozen (configuration and trace digests); each negative control finds its intended violation and its control twin is clean; malformed scenarios raise errors instead of producing outcomes; the file-backed store gives the same trace |
 | `test_checker.py` | 10 | The independent checker (`experiments/checker.py`) on hand-written traces: a clean trace and each violation code it reports |
 | `test_crypto_store.py` | 8 | Canonical encoding (golden bytes), signature binding to type and scope, real Ed25519 verification with fixture keys, distinct-signer validity, and that a restarted signer reloads its state and refuses a second vote |
 
-## Deliberately broken variants (negative controls)
+## Deliberately broken variants of the seed (negative controls)
 
 Each variant switches off one guard of `seed-v0` (`src/mandate/kernel.py`, `BROKEN`).
 Each runs in a scenario `NC-*` that the checker must flag, and in a twin `NC-*-CONTROL`

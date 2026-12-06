@@ -1,0 +1,92 @@
+\section{Proposed Evaluation}
+\label{sec:eval}
+
+\begin{table*}[t]
+\caption{Proposed measures. None has been computed. ``Required evidence'' comes from
+practitioners in Step~1, not from us}
+\label{tab:measures}
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}%
+  >{\raggedright\arraybackslash}X%
+  >{\raggedright\arraybackslash}p{0.15\textwidth}%
+  >{\raggedright\arraybackslash}p{0.17\textwidth}%
+  >{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+Measure & What is counted or timed & Clock origin & Denominator & Required evidence \\
+\midrule
+M1 Unsupported ``withdrawal complete'' decisions & Cases in which the workflow takes a
+decision that requires the assignment to be withdrawn without the evidence that
+practitioners named for that decision & none (a count) & Cases with a withdrawal issued
+in which that decision was taken & As named in Step~1 for the decision \\
+M2 Unresolved cases & Cases in which, when the observation window closes, the console
+holds neither an acknowledgment that names the assignment and version nor independent
+evidence & none (a count); the window closes when the incident record closes, or as
+fixed in Step~1 & Withdrawals issued & An acknowledgment naming $(a, v)$, or independent
+evidence \\
+M3 Time to the needed decision & Time until the console first holds the evidence
+required for the decision; unresolved cases are reported as censored, not dropped & The
+instant dispatch issues the withdrawal, on the console's clock & Cases in which that
+decision was needed & As for M1 \\
+M4 Contact after stand-down & Calls or other escalations made to a volunteer who had
+already stood down & none (a count) & Cases with a known stand-down & Independent
+evidence of the outcome (synthetic replays and observed exercises only) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Nothing in this section has been carried out. The repository holds no dispatch records,
+interviews or exercise data, so we describe the evaluation as a method.
+
+\subsection{Step 1: reconstruct one incident or exercise}
+Start with one incident or exercise in which a volunteer's assignment was withdrawn, and
+reconstruct it with the dispatcher who handled it. Ask three questions: \emph{Which
+decision depended on knowing whether this volunteer had stood down? What did you know at
+the time? What did you do while you were unsure?} Keep four kinds of material apart:
+\begin{itemize}
+  \item \emph{console logs}: what the dispatch service recorded, with its timestamps;
+  \item \emph{volunteer reports}: what a volunteer says happened, collected afterwards;
+  \item \emph{exercise observations}: what an observer saw during an exercise;
+  \item \emph{unknown outcomes}: what nobody recorded.
+\end{itemize}
+The reconstruction should name the decisions that mattered, the evidence that
+practitioners required for each, and how long each decision could wait. Those three
+answers define the measures below; we do not supply them. The step needs the rescue
+service's agreement and the approvals that research with personal data requires. We
+have contacted no one.
+
+\subsection{Step 2: a comparison that could defeat the idea}
+Compare two workflows on the same cases.
+\begin{itemize}
+  \item \emph{W0, the documented workflow}, as Step~1 reconstructs it. In the study,
+  rescue-service operators cannot see acceptances, the authors' reading is that they
+  cannot reach the withdrawal function, and the withdrawal notice is a text update
+  without a sound or signal~\cite{pilemalm2025digitalized}.
+  \item \emph{W1, an ordinary repair}: authorised access to the interface for the rescue
+  service, a conspicuous withdrawal notice, an acknowledgment tied to the assignment and
+  its version, retries of unacknowledged notices, and the workflow's phone or radio
+  fallback where one exists.
+\end{itemize}
+Replay matched cases under both workflows: ordinary connected operation; delayed
+delivery of the notice; a lost return acknowledgment; a phone that is offline and then
+reconnects, delivering queued and possibly stale messages; and a case in which two
+responders attending is acceptable. In a \emph{synthetic} replay, the volunteer's
+behaviour is scripted, as in the fixture of \cref{sec:histories}. In a
+\emph{reconstructed} replay, it comes from the material of Step~1, or it stays unknown.
+Every case carries its provenance (synthetic, reconstructed or observed in an exercise),
+and the results of the three kinds are reported separately and never pooled.
+
+\subsection{Measures}
+\Cref{tab:measures} defines four measures. M1 counts the error that matters most for
+safety, and M4 counts the price of caution. M2 and M3 describe waiting. A missing
+acknowledgment alone is never coded as evidence that a volunteer continued: such a case
+is unresolved and counts in M2. M4 needs the true outcome, which is known only in
+synthetic replays and in observed exercises. In field logs it is usually unknown, and
+the reconstruction must say so.
+
+\subsection{What would defeat the idea}
+Suppose that under W1 every matched case has M1 equal to zero, and M3 stays within the
+time that practitioners say each decision can wait. Then the ordinary repair suffices,
+and intermittent communication adds no problem that needs a distributed-systems study.
+The same conclusion follows if Step~1 finds no decision that depended on a volunteer's
+status. Either outcome would be a finding about the workflow, but neither would support
+a new mechanism.

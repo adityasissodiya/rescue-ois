@@ -1,0 +1,99 @@
+{
+  "fixture": "WD-WITHDRAWAL-HISTORIES",
+  "format": 1,
+  "provenance": "Synthetic. Written by hand on 2026-12-06 to illustrate the worked example of the withdrawal draft (paper/sections/04_histories.tex). No field data: no dispatcher, volunteer, log or exercise was consulted.",
+  "ticks": "Integers that only order events. They are not seconds and carry no timing information.",
+  "parties": {
+    "dispatch": "the dispatch service and the console on which a dispatcher sees what the service sent and received",
+    "phone": "the volunteer's phone and its app",
+    "volunteer": "the person"
+  },
+  "kinds": {
+    "alert": "dispatch to phone: asks the volunteer to respond to the assignment; names the assignment and its version",
+    "accept": "phone to dispatch: the volunteer accepts the alert of the version named",
+    "withdraw": "dispatch to phone: withdraws the assignment; a new version of it",
+    "receipt": "phone to dispatch: sent automatically when the phone receives a message; names that message's assignment and version (a device receipt)",
+    "ack": "phone to dispatch: the volunteer acknowledges the withdrawal of the version named (a person's acknowledgment)"
+  },
+  "assignment": "A-17",
+  "withdrawal_version": 2,
+  "decision_tick": 6,
+  "pair": ["WD-H1", "WD-H2"],
+  "control": "WD-C1",
+  "negative_control": "WD-NC1",
+  "histories": [
+    {
+      "id": "WD-H1",
+      "title": "notice delivered and read; the volunteer stands down; the receipt and the acknowledgment are delayed until after the decision",
+      "messages": [
+        {"kind": "alert", "a": "A-17", "v": 1, "from": "dispatch", "to": "phone", "sent": 1, "delivered": 1},
+        {"kind": "accept", "a": "A-17", "v": 1, "from": "phone", "to": "dispatch", "sent": 2, "delivered": 2},
+        {"kind": "withdraw", "a": "A-17", "v": 2, "from": "dispatch", "to": "phone", "sent": 3, "delivered": 4},
+        {"kind": "receipt", "a": "A-17", "v": 2, "from": "phone", "to": "dispatch", "sent": 4, "delivered": 9},
+        {"kind": "ack", "a": "A-17", "v": 2, "from": "phone", "to": "dispatch", "sent": 5, "delivered": 9}
+      ],
+      "local": [
+        {"tick": 4, "party": "volunteer", "event": "reads the withdrawal notice and turns back"}
+      ],
+      "observation": {
+        "recorded_by": "fixture author (scripted, not observed)",
+        "outcome": "stood-down",
+        "from_tick": 4,
+        "visible_at_console": false
+      }
+    },
+    {
+      "id": "WD-H2",
+      "title": "notice lost; the volunteer is still on the way",
+      "messages": [
+        {"kind": "alert", "a": "A-17", "v": 1, "from": "dispatch", "to": "phone", "sent": 1, "delivered": 1},
+        {"kind": "accept", "a": "A-17", "v": 1, "from": "phone", "to": "dispatch", "sent": 2, "delivered": 2},
+        {"kind": "withdraw", "a": "A-17", "v": 2, "from": "dispatch", "to": "phone", "sent": 3, "delivered": null}
+      ],
+      "local": [],
+      "observation": {
+        "recorded_by": "fixture author (scripted, not observed)",
+        "outcome": "still-en-route",
+        "from_tick": 2,
+        "visible_at_console": false
+      }
+    },
+    {
+      "id": "WD-C1",
+      "title": "control: notice delivered and read; the receipt and the volunteer's acknowledgment of version 2 arrive before the decision",
+      "messages": [
+        {"kind": "alert", "a": "A-17", "v": 1, "from": "dispatch", "to": "phone", "sent": 1, "delivered": 1},
+        {"kind": "accept", "a": "A-17", "v": 1, "from": "phone", "to": "dispatch", "sent": 2, "delivered": 2},
+        {"kind": "withdraw", "a": "A-17", "v": 2, "from": "dispatch", "to": "phone", "sent": 3, "delivered": 4},
+        {"kind": "receipt", "a": "A-17", "v": 2, "from": "phone", "to": "dispatch", "sent": 4, "delivered": 4},
+        {"kind": "ack", "a": "A-17", "v": 2, "from": "phone", "to": "dispatch", "sent": 5, "delivered": 5}
+      ],
+      "local": [
+        {"tick": 4, "party": "volunteer", "event": "reads the withdrawal notice and turns back"}
+      ],
+      "observation": {
+        "recorded_by": "fixture author (scripted, not observed)",
+        "outcome": "stood-down",
+        "from_tick": 4,
+        "visible_at_console": false
+      }
+    },
+    {
+      "id": "WD-NC1",
+      "title": "negative control: notice lost; a repeated acceptance of version 1, sent before the phone could know of any withdrawal, arrives after the withdrawal was sent",
+      "messages": [
+        {"kind": "alert", "a": "A-17", "v": 1, "from": "dispatch", "to": "phone", "sent": 1, "delivered": 1},
+        {"kind": "accept", "a": "A-17", "v": 1, "from": "phone", "to": "dispatch", "sent": 2, "delivered": 2},
+        {"kind": "accept", "a": "A-17", "v": 1, "from": "phone", "to": "dispatch", "sent": 3, "delivered": 5, "note": "the app repeats the acceptance; this copy is held in the network"},
+        {"kind": "withdraw", "a": "A-17", "v": 2, "from": "dispatch", "to": "phone", "sent": 3, "delivered": null}
+      ],
+      "local": [],
+      "observation": {
+        "recorded_by": "fixture author (scripted, not observed)",
+        "outcome": "still-en-route",
+        "from_tick": 2,
+        "visible_at_console": false
+      }
+    }
+  ]
+}

@@ -1,87 +1,90 @@
 \section{Introduction}
 \label{sec:intro}
 
-Many systems give one person at a time the authority to control devices at a distance. In
-electric distribution, an operator in a control centre opens and closes breakers in
-substations through a SCADA network. Links fail, so a device that must keep working
-during an outage must keep obeying a holder of authority whom the other officers cannot
-reach.
+In some Swedish municipalities, the rescue service alerts trained volunteers to nearby
+emergencies, such as traffic accidents, small fires, drownings and cardiac arrests. The
+volunteers provide the first response until professional crews
+arrive~\cite{pilemalm2025digitalized}.
+A volunteer receives the alert on a phone, may accept it, and then travels to the site.
+The rescue service is meant to be able to withdraw the volunteers, for example if the
+incident escalates and would expose them to danger~\cite{pilemalm2025digitalized}.
 
-The same property helps an attacker. A device that obeys an isolated holder cannot tell a
-link failure from an attack in which the adversary holds the holder's credentials and has
-cut the other links. In the 2015 attack on three Ukrainian distribution companies, the
-attackers stole credentials and issued commands through existing remote-access tools or
-from a station similar to an operator console~\cite{eisac2016ukraine}. We use this attack
-only as motivation. The report does not say how commands were authorized.
+Pilemalm, Follin and Prytz studied the software that supports this
+workflow~\cite{pilemalm2025digitalized}. In 2023 they interviewed ten volunteers and
+observed two workshops and two meetings of the volunteer network, building on about five
+years of earlier work. Their findings on withdrawal come from two groups. Several volunteers said
+that they did not receive updated information, or the withdrawal of an alert that had
+already been sent, and they thought that the withdrawal function was not distinct enough
+in the app. The withdrawal appears as a text update without a sound or signal, which,
+the paper notes, ``makes it easy to miss.'' After speaking with rescue-service personnel
+at a volunteers' meeting, the authors write that the problem ``rather seems
+to be'' that these personnel cannot access the app's programming interface, and hence
+the withdrawal function, although it is they who are supposed to alert and withdraw
+volunteers. Among its first-priority requirements, the study lists a withdrawal function
+that the rescue services can access and that is more distinct to the volunteers. It
+does not attribute missed withdrawals to network faults, and it notes that the two
+groups were asked on different occasions~\cite{pilemalm2025digitalized}.
 
-We study the following question.
+Both reported causes have ordinary repairs: give the rescue service access to the
+function, and make the notice conspicuous. This paper asks what would remain after these
+repairs if communication between the dispatch service and the phones is intermittent.
+The study gives no evidence on whether it is, or on whether that matters.
+
+\paragraph*{A hypothetical example}
+A volunteer accepts an assignment. Dispatch then withdraws it, and the dispatch console
+receives no reply. Consider two histories:
+\begin{itemize}
+  \item[\hist{H1}] The withdrawal notice reached the phone. The volunteer read it and
+  stood down. The phone's reply is delayed in the network.
+  \item[\hist{H2}] The notice never reached the phone. The volunteer is still on the way.
+\end{itemize}
+Up to the moment dispatch must decide, the console records the same events in both:
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+1 & alert for assignment A-17 sent to the volunteer\\
+2 & the volunteer accepted A-17\\
+3 & withdrawal of A-17 sent\\
+  & (nothing received since)\\
+6 & dispatch must decide
+\end{tabular}
+\end{center}
+The console knows what it sent and what it received. In \hist{H1} the phone holds the
+notice and the volunteer has read it; in \hist{H2} neither is true. What matters for the
+volunteer's safety, and for what dispatch does next, is what the volunteer does. Neither
+the console nor the phone observes that directly. The example assumes a repaired
+workflow in which dispatch sees acceptances; in the studied workflow the rescue
+services' own operators could not see them~\cite{pilemalm2025digitalized}.
+
+Four kinds of information are easy to confuse here. A \emph{device receipt}, sent
+automatically by the phone, establishes delivery to that device. It does not show that
+anyone saw the notice. A \emph{person's acknowledgment}, such as a tap on ``I have
+stood down,'' establishes what that person reported. \emph{Physical behaviour}, such as
+turning back, needs independent evidence, for example a phone call or a crew that sees
+the volunteer. A \emph{change of coordinator}, for example when an incident commander
+takes over at the site, changes who may withdraw tasks. It does not withdraw any
+specific task.
+
+We therefore ask:
 \begin{quote}
-\emph{When an old authority holder can still present valid credentials to disconnected
-devices, under what conditions can authority expire and pass to a successor without
-overlapping acceptance of commands from different holders, and what interruption of
-legitimate service is unavoidable?}
+\emph{When communication is intermittent, what evidence allows dispatch to treat an
+accepted assignment as withdrawn for a particular operational decision, and what is the
+cost of waiting for that evidence?}
 \end{quote}
+The answer depends on the decision. Reassigning the task to another volunteer,
+escalating contact with the first one, and closing the incident record are candidate
+decisions, and each may need different evidence. Two volunteers attending can be
+appropriate: the study's own use case has two volunteers at one fire. Yet the study also
+reports occasions when too many volunteers arrived and blocked the way for professional
+crews~\cite{pilemalm2025digitalized}. Which decisions depend on a volunteer's status,
+and what evidence practitioners require for each, must come from a real workflow. We do
+not choose them here.
 
-Standard tools answer parts of it. Byzantine replication gives a leader no authority
-without a quorum~\cite{castro1999pbft}, so it cannot serve an isolated holder.
-Intrusion-tolerant SCADA tolerates compromised servers but leaves a rogue operator out of
-its threat model~\cite{babay2018spire}. Revocation lists need a message to reach the
-device. Credentials that a quorum must keep renewing end without such a
-message~\cite{luo2004ursa}, and leases give one holder at a time when grantors only
-crash~\cite{vanrenesse2011nerio,gray1989leases}. The open part is how far these pieces go
-when the holder and some officers are hostile, and what any protocol must concede.
-
-\paragraph{What this seed contains}
-\begin{enumerate}
-  \item \emph{Definitions} (\cref{sec:model}). Acceptance is a verifier event. Removal is
-  measured from the instant withdrawals take effect. Isolation reach, which is
-  existential, is separate from fresh-command availability, which is universal and
-  conditional.
-  \item \emph{A limit for every protocol} (\cref{sec:limit}). Isolation reach at a
-  device implies equal hostile tenure in some run. This is the indistinguishability
-  argument behind CAP-style results~\cite{gilbert2002cap}. We restate it for authority
-  holders and do not claim the technique.
-  \item \emph{Candidate rules and arguments} (\cref{sec:rules,sec:arguments}). \sys{}
-  seed-v0 combines quorum-signed epoch grants with quorum-signed renewals that each device
-  checks against its clock. Candidate arguments give separation $g - 2\eps$ between
-  holders, no acceptance later than $H + 2\eps$ after withdrawal, and fresh-command
-  availability for $H - \Delta - \delta - 4\eps$ after an outage starts, under stated
-  assumptions.
-  \item \emph{Executable evidence} (\cref{sec:evidence}). A kernel, a simulator with
-  timestamped traces, a checker that shares no code with them, directed scenarios with
-  negative controls, comparison mechanisms and a bounded TLA+ model.
-  \item \emph{A positioning finding} (\cref{sec:memo}). Our Byzantine adaptation of
-  exclusive quorum leases matches \sys{} in every directed comparison. We therefore
-  claim no new mechanism \claim{C-NOVEL}.
-\end{enumerate}
-
-\paragraph{What this seed does not claim}
-It does not claim a new mechanism, reviewed proofs, a measurement of a real system,
-validation on a power grid or input from operators. \Cref{tab:claims} lists each claim,
-its evidence and its status.
-
-\begin{table}[t]
-\caption{Claims of this seed. ``Candidate'' means that no person has reviewed the
-argument. ``Bounded'' means a TLA+ check at the small bounds of \cref{sec:tla}.}
-\label{tab:claims}
-\centering
-\footnotesize
-\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.27\columnwidth}@{}}
-\toprule
-ID & Claim & Evidence and status \\
-\midrule
-C-LIM & Isolation reach $P$ implies hostile tenure $P$ in some run & \Cref{prp:limit}; candidate; known technique \\
-C-UNIQ & At most one valid grant per epoch & \Cref{lem:grant}; candidate; bounded; scenarios \\
-C-SEP & Acceptances of a later epoch come at least $g - 2\eps$ after those of an earlier epoch & \Cref{prp:order}; candidate; bounded; negative controls \\
-C-WTE & No acceptance of epoch $k$ after $t_W(k) + H + 2\eps$ & \Cref{prp:wte}; candidate; bounded ($\eps = 0$); scenarios \\
-C-AVAIL & Fresh commands accepted for $H - \Delta - \delta - 4\eps$ after an outage starts, under assumptions & \Cref{prp:avail}; candidate; one directed run \\
-C-SPLIT & A split vote stops service; recovery needs delivery, readiness and coordination & \Cref{sec:split}; fixtures; bounded reachability \\
-C-DEP & Part 1 of the draft's deputy proposition is false & Witness fixture (\cref{sec:scenarios}) \\
-C-CMP & Exclusive leases (\texttt{xl}) match \sys{} in our comparisons & \Cref{tab:comparison}; directed runs only \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The rest of the paper follows the order of the list above. \Cref{sec:prior} describes the
-nearest approaches, and \cref{sec:discussion} discusses novelty, threats to validity and
-open questions.
+\paragraph*{What this draft establishes}
+It states the question for distributed-systems readers and ties it to a documented
+workflow. It gives a model that separates delivery, acknowledgment, behaviour and
+coordinator change (\cref{sec:model}), and it states the two-history observation as the
+familiar limit on inference that it is. It checks the example with a small synthetic
+fixture (\cref{sec:histories}). It proposes an evaluation that includes a comparison with
+an ordinary repair, which could show that no new mechanism is needed (\cref{sec:eval}).
+It reports no field data and proposes no protocol. \Cref{sec:background} describes the
+workflow and related work, and \cref{sec:discussion} states what a full study would need.

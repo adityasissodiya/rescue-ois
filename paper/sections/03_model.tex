@@ -1,91 +1,87 @@
-\section{Model and Properties}
+\section{What Each Party Can Know}
 \label{sec:model}
 
-\Cref{sec:model,sec:rules} summarize the normative specification in the artifact
-(\file{spec/protocol.md}).
+This section fixes the terms that the example and the proposed evaluation use. It
+describes a model, not the PSAP app: the study does not report how the app names alerts
+or updates, and we assume the names below.
 
-\paragraph{Principals}
-There are $n$ \emph{officers}. An officer is a person, and a \emph{signing agent} holds
-the officer's key and applies the officer's decisions. The \emph{holder} is the officer
-whose commands the devices currently obey. A \emph{verifier} at each device decides which
-commands the device executes. Consent is a human decision. Renewal is automated: while an
-officer consents to the holder, the agent signs renewals that its rules allow. A
-\emph{withdrawal} takes effect when the agent records that it will sign no further renewal
-for the current term.
+\paragraph*{Who can issue a withdrawal}
+For each assignment, one party has the authority to withdraw it. In the documented
+workflow this is meant to be the rescue service~\cite{pilemalm2025digitalized}.
+Dispatch issues a withdrawal at the console, and the dispatch service turns it into a
+notice to the phone.
 
-\paragraph{Faults}
-At most $f$ officers are \emph{compromised}: from some instant on, the adversary holds
-their keys and signs anything with them. The holder may be one of them. All other agents
-are \emph{honest}, and an honest agent that loses its durable state counts as
-compromised. Verifiers are trusted: the adversary cannot change their code, state or
-clock beyond the bound below, and a hostile holder cannot bypass them. The adversary
-controls every link. It can delay without bound, drop, reorder, replay and inject any
-message that it can construct, but it cannot forge an honest signature.
+\paragraph*{What names an assignment}
+An assignment has an identifier $a$ (in the example, A-17) and a version $v$. The
+dispatch service increases the version with every change it makes: the alert is
+version~1 and its withdrawal is version~2. Every message names its kind, $a$ and $v$.
 
-\paragraph{Time}
-Real time $t$ is not observable. Each honest agent and verifier $p$ has a clock with
-$|C_p(t) - t| \le \eps$, and verifier clocks never go backwards. $\eps$ must cover clock
-holdover for the longest outage that a deployment accepts.
+\paragraph*{Which events reach which parties}
+\Cref{tab:visibility} lists the events. The console records what the dispatch service
+sends and what reaches it, and nothing else. The phone records what reaches it. Only
+the volunteer knows whether they read a notice, and only the volunteer and the people
+near them know what the volunteer did.
 
-\begin{dfn}[Acceptance]
-A verifier $v$ \emph{accepts} a command at real time $t$ when it durably appends the
-command to its log and then releases it to the actuator. Acceptance is a verifier event.
-It is not the completion of a physical action.
-\end{dfn}
+\begin{table}[t]
+\caption{Events in the model and where they can be seen}
+\label{tab:visibility}
+\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X%
+  >{\raggedright\arraybackslash}p{0.22\linewidth}%
+  >{\raggedright\arraybackslash}p{0.3\linewidth}@{}}
+\toprule
+Event & Happens at & Seen at the console \\
+\midrule
+Alert $(a,1)$ or withdrawal $(a,2)$ sent & dispatch service & yes \\
+Notice delivered & phone & only through a device receipt \\
+Notice read & volunteer & only if the person acknowledges it \\
+Acceptance of $(a,1)$ & phone, by the person & when it arrives \\
+Device receipt for $(a,2)$ & phone, automatic & when it arrives \\
+Acknowledgment of $(a,2)$ & phone, by the person & when it arrives \\
+Volunteer stands down or continues & the road or the site & only through independent
+evidence \\
+Coordinator changes & incident organisation & when someone reports it \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\begin{dfn}[Withdrawal instant]
-\label{def:tw}
-For a term (an epoch $k$ in \sys{}), $t_W(k)$ is the instant at which, for the first time,
-$n - q + 1$ honest agents have each withdrawn from $k$ or moved past it. For mechanisms
-without epochs, an agent withdraws by dropping consent for the holder.
-\end{dfn}
+\paragraph*{Recognising a stale reply}
+The console counts a reply as evidence of the withdrawal only if it is a receipt or an
+acknowledgment, it names assignment $a$, and it names version~2 or a later one. A reply
+about an earlier version is stale. An example is a repeated acceptance of version~1,
+sent before the phone could know of any withdrawal and delivered after the withdrawal
+was sent. A reply about another assignment does not count either. A console that
+counted any reply from the volunteer about A-17 would take the repeated acceptance as
+confirmation. \Cref{sec:histories} includes this case as a negative control.
 
-Detection of a hostile holder, the human decision and coordination among officers all
-happen before $t_W$. We report them separately and do not bound them.
+\paragraph*{Faults}
+The example assumes only network faults. A message between the dispatch service and the
+phone may be delayed or lost, in either direction, and a phone that reconnects may
+deliver messages that it queued earlier. No party is malicious, and the example uses
+only the order of events, not clock values. The study reports two other faults, and they
+are different in kind. With \emph{missing access}, the person who should withdraw
+cannot issue the withdrawal, so no notice exists and no property of the network matters.
+With an \emph{unnoticed notice}, the notice reaches the phone, perhaps with a device
+receipt, but the volunteer does not perceive it, and a receipt cannot distinguish this
+from a notice that was read. The three faults leave different evidence at the console
+and need different repairs.
 
-\begin{dfn}[Exclusive succession]
-\label{def:order}
-A mechanism has \emph{epoch order with separation} $\gamma$ if, for every acceptance of
-term $k$ at real time $t$ and every acceptance of a later term $j > k$ at real time $t'$,
-at any verifiers, $t' - t \ge \gamma$.
-\end{dfn}
+\paragraph*{A familiar limit on inference}
+In \hist{H1} and \hist{H2} the console receives the same messages in the same order
+until the decision. Any rule that decides from the console's records alone therefore
+decides the same way in both. If it treats the assignment as withdrawn, it is wrong in
+\hist{H2}. If it treats the volunteer as still responding, it is wrong in \hist{H1}. In
+the terms of Halpern and Moses, the console does not know that the volunteer has stood
+down~\cite{halpern1990knowledge}. This is the indistinguishability argument behind the
+coordinated-attack problem~\cite{gray1978notes}, and we claim nothing new about it. It
+also shows that a missing acknowledgment alone cannot establish that a volunteer is
+still responding: in \hist{H1} it is missing and the volunteer has stood down. The limit
+leaves the practical question open: which decisions can be taken without this
+knowledge, and how long the others must wait for evidence.
 
-The draft of 11 November 2026 used a pairwise condition instead: acceptances of two
-different holders are at least $\gamma$ apart. That condition allows a pattern
-$A, B, A$ in which each pair is far apart, so it is strictly weaker. Our checker
-reports both (\cref{sec:method}).
-
-\begin{dfn}[Withdrawal-to-expiry bound]
-\label{def:wte}
-A mechanism has \emph{withdrawal-to-expiry bound} $B$ if no verifier accepts a command
-of term $k$ at a real time $t > t_W(k) + B$, in every run.
-\end{dfn}
-
-\begin{dfn}[Fresh-command availability]
-\label{def:avail}
-Under assumptions $\mathcal{A}$, a mechanism has \emph{fresh-command availability} $L$ if
-in every run that satisfies $\mathcal{A}$, an outage that starts at $t_0$ leaves the
-verifier accepting every fresh command that the holder creates and delivers at a real
-time in $[t_0, t_0 + L]$.
-\end{dfn}
-
-\begin{dfn}[Isolation reach and hostile tenure]
-\label{def:reach}
-A mechanism has \emph{isolation reach} $P$ at $v$ if \emph{some} run with these properties
-exists. All officers are honest. From $t_0$, only the holder $c$ and $v$ exchange
-messages. $v$ accepts a command that $c$ \emph{created} at or after $t_0 + P$. It has
-\emph{hostile tenure} $\Theta$ at $v$ if some run exists in which the adversary obtains
-$c$'s key and state at $t_0$, every other officer withdraws at $t_0$, and $v$ accepts a
-command of $c$ created at or after $t_0 + \Theta$.
-\end{dfn}
-
-Isolation reach is existential, and availability is universal. The draft of 11 November
-also counted a command that was created before $t_0$ and delivered late. That inflates
-the reach, so we exclude such commands.
-
-\paragraph{Outside the model}
-The properties above do not cover the meaning of commands. A holder may issue wrong or
-dangerous commands while authorized, and may send different commands to different
-verifiers. A bound in time is not a bound on physical damage. Expiry ends a term; it
-does not revoke a key, and a compromised officer stays compromised. Clock attacks beyond
-$\eps$, compromised verifiers and changes of the officer set are also outside the model.
+\paragraph*{A change of coordinator}
+When an incident commander arrives and takes over, the authority to withdraw may pass
+from dispatch to the commander. In our model this changes who may issue a withdrawal.
+Assignments that are outstanding at the change remain in force until someone withdraws
+them. Whether real handovers list outstanding volunteer assignments is a question for
+practice.

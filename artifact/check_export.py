@@ -1,14 +1,16 @@
 """Anonymize and check the review export (called by artifact/export_review.sh).
 
   check_export.py anonymize --root DIR --aux paper/build/main-anon.aux --bib paper/refs.bib
-      Writes DIR/paper/refs.bib with only the entries the review build cites (no comments),
-      and withholds the Git commit in DIR/experiments/results/manifest.json (the dirty flag
-      and the source digest stay; no clean commit is invented).
+      Writes DIR/paper/refs.bib with only the entries the review build cites (no comments).
+      If the export holds DIR/experiments/results/manifest.json (the MANDATE seed's
+      exports did), withholds its Git commit; the dirty flag and the source digest stay,
+      and no clean commit is invented.
 
   check_export.py check --root DIR --tarball DIR.tar.gz
       Fails (exit 1) if the export contains a forbidden file, lacks a required one, if any
-      text file or the PDF contains an identifying string, if the PDF metadata names an
-      author, or if the tarball carries user names, real time stamps or other files.
+      text file or the PDF contains an identifying string or a path on a local machine,
+      if the PDF metadata names an author, or if the tarball carries user names, real time
+      stamps or other files.
 
 Identifying strings are collected at run time from the Git identities of this
 repository, the author and acknowledgment files of the paper, the user's home directory,
@@ -40,15 +42,36 @@ FORBIDDEN_NAMES = {
     "private_snapshot.sh",
     "review_diff.sh",
 }
-FORBIDDEN_DIRS = {".git", ".venv", ".tools", "graphify-out", "cache", "history", "ste"}
+FORBIDDEN_PREFIXES = ("Claude_Code_",)  # task prompts
+FORBIDDEN_DIRS = {
+    ".git",
+    ".venv",
+    ".tools",
+    "graphify-out",
+    "cache",
+    "history",
+    "ste",
+    "build",
+}
 FORBIDDEN_SUFFIXES = {".bundle", ".pem", ".key"}
 REQUIRED = [
     "LICENSE",
     "README.md",
     "Makefile",
     "paper/main-anon.pdf",
-    "spec/protocol.md",
+    "paper/main-anon.tex",
+    "paper/refs.bib",
+    "paper/generated/withdrawal_macros.tex",
+    "paper/generated/withdrawal_table.tex",
+    "withdrawal/check.py",
+    "withdrawal/histories.json",
+    "tests/test_withdrawal_fixture.py",
 ]
+# Absolute paths on someone's machine (home, mounted and temporary directories).
+LOCAL_PATH = re.compile(
+    r"(?<![\w.-])(?:/home/|/Users/|/media/|/mnt/|/tmp/|/var/folders/|[A-Za-z]:\\Users\\)"
+    r"[^\s'\"]+"
+)
 
 
 def _git(*args: str) -> str:
@@ -134,18 +157,20 @@ def anonymize(root: Path, aux: Path, bib: Path) -> None:
         + "\n",
         encoding="utf-8",
     )
+    note = "no run manifest"
     man = root / "experiments" / "results" / "manifest.json"
-    data = json.loads(man.read_text(encoding="utf-8"))
-    if data.get("git_head"):
-        data["git_head"] = "withheld for anonymous review"
-    data["export_note"] = (
-        "Review export. The Git commit is withheld for anonymity. "
-        "git_seed_sources_dirty and source_tree_sha256 are as recorded by the run."
-    )
-    man.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(
-        f"anonymize: {len(cited)} bibliography entries kept; manifest commit withheld"
-    )
+    if man.is_file():
+        data = json.loads(man.read_text(encoding="utf-8"))
+        if data.get("git_head"):
+            data["git_head"] = "withheld for anonymous review"
+        data["export_note"] = (
+            "Review export. The Git commit is withheld for anonymity. "
+            "git_seed_sources_dirty and source_tree_sha256 are as recorded by the run."
+        )
+        text = json.dumps(data, indent=2, sort_keys=True) + "\n"
+        man.write_text(text, encoding="utf-8")
+        note = "manifest commit withheld"
+    print(f"anonymize: {len(cited)} bibliography entries kept; {note}")
 
 
 def check(root: Path, tarball: Path | None) -> int:
@@ -157,7 +182,11 @@ def check(root: Path, tarball: Path | None) -> int:
         if not (root / r).is_file():
             problems.append(f"missing required file {r}")
     for p in rel:
-        if p.name in FORBIDDEN_NAMES or p.suffix in FORBIDDEN_SUFFIXES:
+        if (
+            p.name in FORBIDDEN_NAMES
+            or p.name.startswith(FORBIDDEN_PREFIXES)
+            or p.suffix in FORBIDDEN_SUFFIXES
+        ):
             problems.append(f"forbidden file {p}")
         if FORBIDDEN_DIRS & set(p.parts[:-1]):
             problems.append(f"forbidden directory in {p}")
@@ -173,6 +202,8 @@ def check(root: Path, tarball: Path | None) -> int:
             continue
         for hit in find_tokens(text, words, strings):
             problems.append(f"identifying string in {r}: {hit!r}")
+        for hit in sorted(set(LOCAL_PATH.findall(text))):
+            problems.append(f"local path in {r}: {hit!r}")
     pdf = root / "paper" / "main-anon.pdf"
     if pdf.is_file():
         info = subprocess.run(
@@ -191,6 +222,8 @@ def check(root: Path, tarball: Path | None) -> int:
                 problems.append(f"PDF carries {key.decode()}")
         for hit in find_tokens(info + "\n" + body, words, strings):
             problems.append(f"identifying string in the PDF: {hit!r}")
+        for hit in sorted(set(LOCAL_PATH.findall(info + "\n" + body))):
+            problems.append(f"local path in the PDF: {hit!r}")
         if re.search(r"^\s*acknowledge?ments?\s*$", body, re.I | re.M):
             problems.append("PDF has an acknowledgment section")
     if tarball is not None:

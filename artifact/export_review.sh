@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
-# Build the review export of the SRDS seed from an ALLOWLIST, anonymize it, and check it.
+# Build the anonymous review package of the active paper ("When Can Dispatch Treat a
+# Rescue Assignment as Withdrawn?") from an ALLOWLIST, anonymize it, and check it.
 #
-#   artifact/out/review/        the exported tree
+#   artifact/out/review/        the package: the anonymous PDF, its LaTeX sources and
+#                               generated inputs, the synthetic fixture and its checker,
+#                               the fixture's tests, and the claim ledger and source log
 #   artifact/out/review.tar.gz  the same tree as a reproducible tarball (no user names,
 #                               fixed time stamps)
 #
-# Never exported: Git history, email drafts and methodology notes, the seed prompt,
-# private snapshots, downloaded third-party papers (research/cache/), graph caches
-# (graphify-out/), the locally excluded STE dictionary (paper/ste/dict.local.json),
-# author and acknowledgment files, the historical drafts and the legacy prototype.
+# The package's README.md and Makefile are artifact/README.md and artifact/export.mk.
+# Never exported: Git history, the author PDF and the author and acknowledgment files,
+# email drafts, methodology notes and task prompts, private snapshots and the migration
+# record, downloaded third-party papers (research/cache/), graph caches (graphify-out/),
+# the locally excluded STE dictionary (paper/ste/dict.local.json), the historical drafts
+# (paper/history/), the MANDATE seed's code and evidence, and the legacy prototype.
 # Run through `make export`, which first builds paper/build/main-anon.pdf.
 # The exit status is nonzero on any failure, including a failed anonymity check.
 set -euo pipefail
@@ -24,33 +29,24 @@ aux="paper/build/main-anon.aux"
 rm -rf "$dest" "$out/review.tar.gz"
 mkdir -p "$dest"
 
-# The allowlist: directories are copied with their files, minus caches.
+# The allowlist: directories are copied with their files, minus caches. paper/refs.bib is
+# not copied: check_export.py writes a copy with only the cited entries.
 allow=(
   LICENSE
   ruff-seed.toml
   requirements/seed.in
   requirements/seed.lock
-  spec/protocol.md
-  spec/tla/MandateSeed.tla
-  spec/tla/MandateSeed.cfg
-  spec/tla/MandateSeed_handover.cfg
-  spec/tla/MandateSeed_stall.cfg
-  spec/tla/MandateSeed_broken.cfg
-  spec/tla/README.md
-  spec/tla/run_tlc.sh
-  spec/tla/summarize.py
-  spec/tla/logs
-  src/mandate
-  sim
-  experiments
-  tests
-  research/positioning.md
-  research/claims.csv
-  research/roadmap.md
+  withdrawal
+  tests/pytest.ini
+  tests/test_withdrawal_fixture.py
+  research/withdrawal-claims.csv
+  research/withdrawal-sources.md
   paper/main.tex
   paper/main-anon.tex
   paper/sections
-  paper/generated
+  paper/generated/withdrawal_macros.tex
+  paper/generated/withdrawal_table.tex
+  paper/generated/seed_macros.tex
   paper/scripts/page_count.py
 )
 for p in "${allow[@]}"; do

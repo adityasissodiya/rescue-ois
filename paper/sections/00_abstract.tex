@@ -1,20 +1,19 @@
-Field devices that keep obeying an operator through a network outage cannot tell an
-isolated loyal operator from an attacker who holds that operator's credentials and has cut
-the links. We ask when command authority can expire and pass to a successor without
-overlapping acceptance of commands from different holders, and what interruption of
-legitimate service is unavoidable. The setting has $n$ officers, at most $f$ of them
-compromised ($n \ge 3f + 1$), a holder who may be hostile, trusted verifiers at the devices
-with clock error at most $\eps$, and a network that the adversary controls. This working
-seed contributes three things. First, definitions that separate what some isolated run
-lets a holder do (isolation reach) from what a loyal holder is guaranteed (fresh-command
-availability), and that measure removal from the instant withdrawals take effect. With
-them, a known indistinguishability argument shows that any isolation reach is also a
-hostile tenure in some run. Second,
-a candidate rule set, \sys{} seed-v0, with candidate arguments for exclusive succession,
-for a withdrawal-to-expiry bound of $H + 2\eps$ and for conditional availability. No
-person has reviewed these arguments. Third, executable evidence: a rule kernel, a
-deterministic simulator, an independent trace checker, \SeedScenarioCount{} directed
-scenarios with negative controls, and a small bounded TLA+ model. The evidence also
-weakens the case for novelty. Removal by quorum renewal and expiry is known, and our
-Byzantine adaptation of exclusive quorum leases behaves like \sys{} in every directed
-comparison we ran. We state the open questions and the experiments that would settle them.
+In about thirty Swedish rescue services, trained volunteers are alerted on their phones
+to nearby emergencies and may go there before professional crews arrive. The rescue
+service is meant to be able to withdraw a volunteer, for example when the incident
+becomes dangerous. In a published requirements study of this workflow, several
+volunteers said that withdrawals did not reach them and suspected that the text-only
+notice was not distinct enough. After speaking with rescue-service personnel, the
+authors concluded that these personnel could not reach the withdrawal function at all.
+The study does not attribute missed withdrawals to network faults. We ask what would
+remain once both defects are repaired: when communication is intermittent, what evidence
+allows dispatch to treat an accepted assignment as withdrawn for a particular
+operational decision, and what does waiting for that evidence cost? A hypothetical
+example gives two histories that the dispatch console cannot tell apart. In one, the
+volunteer has stood down and the reply is delayed. In the other, the notice was lost
+and the volunteer is still on the way. This is the familiar indistinguishability limit,
+not a new result. We separate delivery to the phone, the person's acknowledgment,
+independent evidence of behaviour and a change of coordinator; we check the example with
+a small synthetic fixture; and we propose an evaluation that compares the documented
+workflow with an ordinary repair and that could show that no new mechanism is needed.
+The draft reports no field data.

@@ -1,0 +1,87 @@
+\section{Introduction}
+\label{sec:intro}
+
+Many systems give one person at a time the authority to control devices at a distance. In
+electric distribution, an operator in a control centre opens and closes breakers in
+substations through a SCADA network. Links fail, so a device that must keep working
+during an outage must keep obeying a holder of authority whom the other officers cannot
+reach.
+
+The same property helps an attacker. A device that obeys an isolated holder cannot tell a
+link failure from an attack in which the adversary holds the holder's credentials and has
+cut the other links. In the 2015 attack on three Ukrainian distribution companies, the
+attackers stole credentials and issued commands through existing remote-access tools or
+from a station similar to an operator console~\cite{eisac2016ukraine}. We use this attack
+only as motivation. The report does not say how commands were authorized.
+
+We study the following question.
+\begin{quote}
+\emph{When an old authority holder can still present valid credentials to disconnected
+devices, under what conditions can authority expire and pass to a successor without
+overlapping acceptance of commands from different holders, and what interruption of
+legitimate service is unavoidable?}
+\end{quote}
+
+Standard tools answer parts of it. Byzantine replication gives a leader no authority
+without a quorum~\cite{castro1999pbft}, so it cannot serve an isolated holder.
+Intrusion-tolerant SCADA tolerates compromised servers but leaves a rogue operator out of
+its threat model~\cite{babay2018spire}. Revocation lists need a message to reach the
+device. Credentials that a quorum must keep renewing end without such a
+message~\cite{luo2004ursa}, and leases give one holder at a time when grantors only
+crash~\cite{vanrenesse2011nerio,gray1989leases}. The open part is how far these pieces go
+when the holder and some officers are hostile, and what any protocol must concede.
+
+\paragraph{What this seed contains}
+\begin{enumerate}
+  \item \emph{Definitions} (\cref{sec:model}). Acceptance is a verifier event. Removal is
+  measured from the instant withdrawals take effect. Isolation reach, which is
+  existential, is separate from fresh-command availability, which is universal and
+  conditional.
+  \item \emph{A limit for every protocol} (\cref{sec:limit}). Isolation reach at a
+  device implies equal hostile tenure in some run. This is the indistinguishability
+  argument behind CAP-style results~\cite{gilbert2002cap}. We restate it for authority
+  holders and do not claim the technique.
+  \item \emph{Candidate rules and arguments} (\cref{sec:rules,sec:arguments}). \sys{}
+  seed-v0 combines quorum-signed epoch grants with quorum-signed renewals that each device
+  checks against its clock. Candidate arguments give separation $g - 2\eps$ between
+  holders, no acceptance later than $H + 2\eps$ after withdrawal, and fresh-command
+  availability for $H - \Delta - \delta - 4\eps$ after an outage starts, under stated
+  assumptions.
+  \item \emph{Executable evidence} (\cref{sec:evidence}). A kernel, a simulator with
+  timestamped traces, a checker that shares no code with them, directed scenarios with
+  negative controls, comparison mechanisms and a bounded TLA+ model.
+  \item \emph{A positioning finding} (\cref{sec:memo}). Our Byzantine adaptation of
+  exclusive quorum leases matches \sys{} in every directed comparison. We therefore
+  claim no new mechanism \claim{C-NOVEL}.
+\end{enumerate}
+
+\paragraph{What this seed does not claim}
+It does not claim a new mechanism, reviewed proofs, a measurement of a real system,
+validation on a power grid or input from operators. \Cref{tab:claims} lists each claim,
+its evidence and its status.
+
+\begin{table}[t]
+\caption{Claims of this seed. ``Candidate'' means that no person has reviewed the
+argument. ``Bounded'' means a TLA+ check at the small bounds of \cref{sec:tla}.}
+\label{tab:claims}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.27\columnwidth}@{}}
+\toprule
+ID & Claim & Evidence and status \\
+\midrule
+C-LIM & Isolation reach $P$ implies hostile tenure $P$ in some run & \Cref{prp:limit}; candidate; known technique \\
+C-UNIQ & At most one valid grant per epoch & \Cref{lem:grant}; candidate; bounded; scenarios \\
+C-SEP & Acceptances of a later epoch come at least $g - 2\eps$ after those of an earlier epoch & \Cref{prp:order}; candidate; bounded; negative controls \\
+C-WTE & No acceptance of epoch $k$ after $t_W(k) + H + 2\eps$ & \Cref{prp:wte}; candidate; bounded ($\eps = 0$); scenarios \\
+C-AVAIL & Fresh commands accepted for $H - \Delta - \delta - 4\eps$ after an outage starts, under assumptions & \Cref{prp:avail}; candidate; one directed run \\
+C-SPLIT & A split vote stops service; recovery needs delivery, readiness and coordination & \Cref{sec:split}; fixtures; bounded reachability \\
+C-DEP & Part 1 of the draft's deputy proposition is false & Witness fixture (\cref{sec:scenarios}) \\
+C-CMP & Exclusive leases (\texttt{xl}) match \sys{} in our comparisons & \Cref{tab:comparison}; directed runs only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The rest of the paper follows the order of the list above. \Cref{sec:prior} describes the
+nearest approaches, and \cref{sec:discussion} discusses novelty, threats to validity and
+open questions.

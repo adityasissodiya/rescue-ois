@@ -1,0 +1,116 @@
+% Ending command authority at disconnected devices when the holder may be hostile.
+% Working seed for an SRDS-style submission (IEEE conference format). Not for submission.
+%
+% Builds (see BUILDING.md):
+%   main.tex       author build: names, affiliations and acknowledgment (authors.tex, acks.tex)
+%   main-anon.tex  review build: defines \seedanon and inputs this file; no names, no
+%                  acknowledgment, no author in the PDF metadata
+%
+% Numbers: every number that comes from a run is a macro or a table in generated/,
+% written by `make seed` (experiments/report.py) and `make tla` (spec/tla/summarize.py).
+% Do not type such numbers by hand.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+% IEEEtran has a proof environment of its own. Remove it, then load amsthm.
+\let\proof\relax
+\let\endproof\relax
+\usepackage{amsthm}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+
+\newif\ifanon
+\ifdefined\seedanon \anontrue \else \anonfalse \fi
+
+% PDF metadata: no dates, no trailer id, no pdfTeX file names; no author in the review build.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\hypersetup{
+  pdftitle={Ending Command Authority at Disconnected Devices When the Holder May Be Hostile},
+  pdfsubject={Working seed, not for submission},
+  pdfkeywords={authority expiry, succession, Byzantine faults, leases, verifiers},
+  pdfcreator={LaTeX},
+  pdfauthor={},
+}
+\ifanon\else
+  \input{authors_meta}
+\fi
+
+\theoremstyle{plain}
+\newtheorem{lem}{Candidate lemma}
+\newtheorem{prp}{Candidate proposition}
+\theoremstyle{definition}
+\newtheorem{dfn}{Definition}
+\crefname{lem}{Lemma}{Lemmas}
+\crefname{prp}{Proposition}{Propositions}
+\crefname{dfn}{Definition}{Definitions}
+% Every argument in this paper is a candidate: no person has reviewed it.
+\newenvironment{argument}[1][Candidate argument]{\begin{proof}[#1]}{\end{proof}}
+
+\definecolor{accept}{HTML}{3F6E9A}
+\definecolor{fence}{HTML}{B5651D}
+\definecolor{ink}{HTML}{1F2A44}
+\definecolor{warn}{HTML}{B03A2E}
+
+\newcommand{\sys}{\textsc{Mandate}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\grant}[1]{\mathsf{G}\langle #1\rangle}
+\newcommand{\renew}[1]{\mathsf{R}\langle #1\rangle}
+\newcommand{\cmd}[1]{\mathsf{C}\langle #1\rangle}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\claim}[1]{\textsf{[#1]}}  % an identifier in research/claims.csv
+
+\input{generated/seed_macros}
+\input{generated/tla_macros}
+
+\begin{document}
+
+\title{Ending Command Authority at Disconnected Devices\\
+When the Holder May Be Hostile\\
+{\large (working seed, not for submission)}}
+\ifanon
+  \author{\IEEEauthorblockN{Anonymous authors}\IEEEauthorblockA{Affiliation withheld for review}}
+\else
+  \input{authors}
+\fi
+\maketitle
+
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+authority expiry, succession, Byzantine faults, leases, threshold credentials, verifiers
+\end{IEEEkeywords}
+
+\input{sections/00_status}
+\input{sections/01_introduction}
+\input{sections/02_prior_work}
+\input{sections/03_model}
+\input{sections/04_limit}
+\input{sections/05_rules}
+\input{sections/06_arguments}
+\input{sections/07_evidence}
+\input{sections/08_discussion}
+\input{sections/09_conclusion}
+\label{end-of-main-text}
+
+\ifanon\else
+  \input{acks}
+\fi
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\appendices
+\input{sections/A_arguments}
+\input{sections/B_reproduction}
+
+\end{document}

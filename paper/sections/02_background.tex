@@ -1,0 +1,70 @@
+\section{Dispatch and Related Work}
+\label{sec:background}
+
+\subsection{The documented workflow}
+In the initiative that Pilemalm et al.\ studied, volunteers are not on call: they may
+answer any alert or ignore it~\cite{pilemalm2025digitalized}. About 30 of about 300
+Swedish rescue services used such volunteers, with an estimated 500 volunteers in all.
+Four parties matter for withdrawal.
+\begin{itemize}
+  \item \emph{Dispatch}: the operators who alert and withdraw volunteers. The study says
+  that the municipal rescue services are supposed to do both.
+  \item \emph{The dispatch service}: the back end that sends alerts and records replies.
+  In the study it belongs to the national public-safety answering point (PSAP), which
+  also develops the app.
+  \item \emph{The volunteer's phone}: the app shows a push notification with the type of
+  incident and the driving time. After acceptance it shows the address and other
+  details, and it receives later changes as push notices. Volunteers can turn
+  notifications off, or choose a loud ``urgent warning'' that overrides quiet mode.
+  \item \emph{The volunteer}: the person who decides whether to go, travels, and acts at
+  the site.
+\end{itemize}
+The study reports two gaps that matter here. The app records acceptances, but the rescue
+services' own operators cannot access them, so they do not know which volunteers
+accepted an alert or have been at the site. And, as \cref{sec:intro} describes, missed
+withdrawals are attributed to access and to attention. The study's
+first-priority requirements include a receipt of alert, a receipt of arrival at the
+site, and a withdrawal function that the rescue services can access and that is more
+distinct to volunteers. Its design proposal shows a withdrawal with ``a distinct
+signal''~\cite{pilemalm2025digitalized}.
+
+\subsection{Message meanings in an emergency-management standard}
+The OASIS standard for EDXL Resource Messaging defines sixteen messages with which the
+information systems of resource consumers and suppliers request, commit and release
+equipment, supplies, people and teams~\cite{oasis2009edxlrm}. Several are close to our
+question. \texttt{ReleaseResource} is used ``by authorities at the incident'' to release
+(demobilise) a resource. \texttt{RequestReturn} asks for a resource back, and
+\texttt{ResponseToRequestReturn} says ``whether the resource may be released.''
+\texttt{RequestResourceDeploymentStatus} can be sent ``to check the status of the
+resource after a `ReleaseResource' message''~\cite[Sec.~3]{oasis2009edxlrm}. A response
+names the message that preceded it, and a deployment status gives ``the general state
+of a resource if known.'' An acknowledgment in this standard is a receipt: it is
+handled by the distribution layer, and it ``is intended to inform the sender that the RM
+message has been received''~\cite[Sec.~3.3]{oasis2009edxlrm}. The standard thus already
+separates receipt, response and reported status. Its parties are organisations, not
+individual volunteers, and the sections we read do not say what evidence shows that a
+released resource has stood down.
+
+\subsection{A software precedent}
+ROS~2 actions separate accepting a cancellation from completing it~\cite{ros2actions}.
+When a client asks an action server to cancel a goal and the server accepts the
+request, the goal enters the \textsc{canceling} state. ``Whether or not a goal
+transitions to the CANCELED state is indicated by the status topic and the result
+service''~\cite{ros2actions}. The server may also reject the request. A withdrawal has
+the same structure, with a person in place of the server. Dispatch can know that a
+notice was sent, perhaps that it was delivered, and later what the volunteer reported.
+Completion is a separate fact.
+
+\subsection{Distributed-systems background}
+If two histories give a party the same inputs, the party cannot tell them apart, and any
+decision it takes is the same in both. This argument is behind the coordinated-attack
+problem~\cite{gray1978notes,halpern1990knowledge}. In the analysis of knowledge by
+Halpern and Moses, a party knows a fact only if the fact holds in every history
+consistent with what the party has observed~\cite{halpern1990knowledge}. The end-to-end
+argument~\cite{saltzer1984endtoend} explains why a device receipt is not enough: an
+acknowledgment of delivery says little about whether the recipient acted on the
+message, and only the end that acts, here the volunteer, can confirm that. Leases let a
+server reassign a resource after a known time without hearing from its
+holder~\cite{gray1989leases}. That works because the holder's software stops using the
+lease when it expires. A person who did not see a withdrawal does not stop on time, so
+a timer at dispatch does not by itself end an assignment.

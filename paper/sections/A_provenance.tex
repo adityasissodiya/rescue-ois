@@ -1,0 +1,24 @@
+\section{Provenance of This Draft}
+\label{app:provenance}
+
+This draft replaces a working seed of 24 November 2026, \emph{Ending Command Authority at
+Disconnected Devices When the Holder May Be Hostile}. That seed asked when devices may
+stop accepting commands from a holder of authority who may be hostile. It contained
+candidate rules with unreviewed arguments, among them a candidate bound of $H+2\varepsilon$
+from withdrawal to expiry; \SeedScenarioCount{} directed scenarios, checked by an
+independent trace checker; and a small bounded TLA+ model. All of this concerns machines
+that accept commands. None of it gives timing or behaviour data for volunteers, and this
+draft uses none of it as evidence.
+
+One comparison from the seed is worth keeping in a qualified form. Under the schedules
+tested, with one directed run per cell and synthetic integer times, the seed's rules
+(\textsc{Mandate} seed-v0) and an exclusive-lease comparator (\texttt{xl}) gave the same
+handover, post-withdrawal and isolation values. After a split vote for the same holder,
+\texttt{xl} continued and seed-v0 stalled. A known composition thus matched the seed's
+rules wherever they were compared, and the seed claimed no new mechanism.
+
+The seed's rule kernel, simulator, checker, scenarios, traces and model remain unchanged
+in the repository (\file{src/mandate/}, \file{sim/}, \file{experiments/}, \file{tests/},
+\file{spec/tla/}), with its claim ledger in \file{research/claims.csv}. Its paper is kept
+in \file{paper/history/2026-11-24-mandate-seed/}, and the repository's \file{README.md}
+gives the commands that rebuild its PDF.

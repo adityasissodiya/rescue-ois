@@ -7,7 +7,7 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "B", "UP"]
 
 [lint.isort]
-known-first-party = ["mandate", "sim", "experiments"]
+known-first-party = ["mandate", "sim", "experiments", "withdrawal"]
 
 [lint.pycodestyle]
 # The formatter wraps code at 88; prose in docstrings and comments may run to 100.

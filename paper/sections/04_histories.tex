@@ -1,0 +1,96 @@
+\section{Worked Histories}
+\label{sec:histories}
+
+The histories of \cref{sec:intro} are an illustration. We wrote them as a small synthetic
+fixture so that the statements about them can be checked by a program
+(\file{withdrawal/histories.json}). The fixture has \WdHistoryCount{} histories:
+\hist{H1} and \hist{H2}; a control \hist{C1}, in which the receipt and the volunteer's
+acknowledgment of version~2 arrive before the decision; and a negative control
+\hist{NC1}, in which the notice is lost and a repeated acceptance of version~1 arrives
+after the withdrawal was sent. Each history lists its messages with the tick at which
+each was sent and, if at all, delivered. A separate observation record holds the
+volunteer's outcome. We scripted that outcome; nobody observed it, and the console never
+reads it. Ticks only order events; they are not seconds. \Cref{fig:histories} draws
+\hist{H1} and \hist{H2}, and \cref{tab:histories} gives what the console records in all
+four.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=-0.37cm,font=\scriptsize,
+  msg/.style={-{Stealth[length=3.5pt]},semithick},
+  late/.style={msg,densely dashed},
+  lane/.style={draw=black!35},
+  lbl/.style={font=\tiny,inner sep=1pt}]
+\foreach \ox/\h in {0/H1,4.55/H2}{
+  \fill[black!8] (\ox-0.3,0.65) rectangle (\ox+0.3,6);
+  \node[font=\footnotesize\sffamily\bfseries,anchor=south west] at (\ox-0.35,-0.75) {\h};
+  \node[anchor=south] at (\ox,0.6) {Dispatch};
+  \node[anchor=south] at (\ox+1.6,0.6) {Phone};
+  \node[anchor=south] at (\ox+2.75,0.6) {Volunteer};
+  \foreach \x in {0,1.6,2.75} \draw[lane] (\ox+\x,0.65) -- (\ox+\x,9.5);
+  \draw[warn,densely dotted,thick] (\ox-0.35,6) -- (\ox+3.25,6);
+  \draw[msg] (\ox,1) -- node[lbl,above]{alert v1} (\ox+1.6,1);
+  \draw[msg] (\ox+1.6,2) -- node[lbl,above]{accept v1} (\ox,2);
+}
+\foreach \t in {1,...,9} \node[font=\tiny,text=black!50,anchor=east] at (-0.38,\t) {\t};
+% H1: delivered and read; both replies arrive at tick 9, after the decision.
+\draw[msg] (0,3) -- node[lbl,above,sloped]{withdrawal v2} (1.6,4);
+\draw[line width=1.6pt,black!45] (2.75,2.2) -- (2.75,4);
+\fill (2.75,4) circle (1.4pt);
+\node[lbl,fill=white,align=center,anchor=north] at (2.75,4.3) {reads,\\turns back};
+\draw[late] (1.6,4.2) -- (0.06,8.9);
+\draw[late] (1.6,5) -- (0.06,9.1);
+\node[lbl,align=left,anchor=west] at (0.62,8.3) {receipt, ack\\(delayed)};
+% H2: the notice is lost; the volunteer keeps going.
+\draw[semithick] (4.55,3) -- node[lbl,above,sloped]{withdrawal v2} (5.6,3.6);
+\node[font=\small] at (5.63,3.62) {$\times$};
+\node[lbl,align=left,anchor=west] at (5.75,3.75) {lost};
+\draw[line width=1.6pt,black!45] (7.3,2.2) -- (7.3,9.3);
+\node[lbl,fill=white,align=center,anchor=north] at (7.3,4.3) {still on\\the way};
+\end{tikzpicture}
+\caption{The two histories of the example (fixture \hist{WD-H1} and \hist{WD-H2}),
+time running down in ticks. The dotted line is the decision at tick~\WdDecisionTick.
+Shaded: what the dispatch console has recorded before the decision; it is the same in
+both. In \hist{H1} the device receipt and the acknowledgment arrive at tick 9, after
+the decision. In \hist{H2} the
+notice is lost. The thick line marks the volunteer travelling to the incident.}
+\label{fig:histories}
+\end{figure}
+
+\begin{table}[t]
+\caption{What the dispatch console records up to the decision at tick~\WdDecisionTick{}
+in the \WdHistoryCount{} synthetic histories. ``Evidence'' is the strongest evidence of
+the withdrawal under the matching rule of \cref{sec:model}. Generated from the fixture
+by \file{withdrawal/check.py}}
+\label{tab:histories}
+\centering\scriptsize
+\input{generated/withdrawal_table}\\[2pt]
+\parbox{\linewidth}{\raggedright\scriptsize $^{*}$Scripted in the fixture's observation
+record. The console never sees it.}
+\end{table}
+
+A standalone checker reads the fixture and runs \WdChecksRun{} checks; \WdChecksPassed{}
+of \WdChecksRun{} pass. They establish the following about the fixture, and nothing
+more.
+\begin{itemize}
+  \item Up to tick~\WdDecisionTick{}, the console records of \hist{H1} and \hist{H2} are
+  identical, their scripted outcomes differ, and under the matching rule the console
+  holds no evidence of the withdrawal in either.
+  \item Two simple console rules each decide the same way in \hist{H1} and \hist{H2}
+  and are each wrong in one of them. ``Withdrawn once the withdrawal is sent'' is wrong
+  in \hist{H2}. ``Still responding until acknowledged'' is wrong in \hist{H1}.
+  \item In the control \hist{C1}, the console records differ from those of the pair,
+  and they include an acknowledgment that names A-17 and version~2.
+  \item In the negative control \hist{NC1}, a reply arrives after the withdrawal was
+  sent, and the matching rule finds no evidence in it. A rule that counts any reply
+  about A-17 after the withdrawal as an acknowledgment would record the withdrawal as
+  confirmed while the scripted volunteer is still on the way.
+\end{itemize}
+The test suite also changes the fixture in four ways and requires the corresponding
+check to fail each time. It rejects two malformed fixtures: one in which a phone answers
+a notice that never reached it, and one in which a message is delivered before it is
+sent. The fixture says nothing about how often such histories occur,
+how long replies take, or what volunteers do. Its only role is to make the definitions
+of \cref{sec:model} concrete and auditable. It does not use the kernel or the simulator
+of the earlier seed (\cref{app:provenance}), whose events are signed commands and
+verifier acceptances.

@@ -1,27 +1,28 @@
-% Ending command authority at disconnected devices when the holder may be hostile.
-% Working seed for an SRDS-style submission (IEEE conference format). Not for submission.
+% When can dispatch treat a rescue assignment as withdrawn?
+% Working draft (IEEE conference format). Not for submission.
 %
-% Builds (see BUILDING.md):
+% Builds (see paper/BUILDING.md; in the review package, README.md):
 %   main.tex       author build: names, affiliations and acknowledgment (authors.tex, acks.tex)
 %   main-anon.tex  review build: defines \seedanon and inputs this file; no names, no
 %                  acknowledgment, no author in the PDF metadata
 %
-% Numbers: every number that comes from a run is a macro or a table in generated/,
-% written by `make seed` (experiments/report.py) and `make tla` (spec/tla/summarize.py).
-% Do not type such numbers by hand.
+% Numbers: every number that comes from a run is a macro or a table in generated/.
+% `make withdrawal` writes withdrawal_*.tex from withdrawal/histories.json, and
+% `make paper` and `make paper-anon` rewrite them when they are missing or stale;
+% `make seed` writes seed_macros.tex, used only by the provenance appendix. Do not type
+% such numbers by hand.
+%
+% The hostile-holder seed of 24 November 2026 that this draft replaces is kept unchanged
+% in history/2026-11-24-mandate-seed/.
 \documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
-% IEEEtran has a proof environment of its own. Remove it, then load amsthm.
-\let\proof\relax
-\let\endproof\relax
-\usepackage{amsthm}
 \usepackage{xcolor}
 \usepackage{cite}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \usepackage[nameinlink,noabbrev,capitalise]{cleveref}
 
@@ -33,9 +34,10 @@
 \pdftrailerid{}
 \pdfsuppressptexinfo=-1
 \hypersetup{
-  pdftitle={Ending Command Authority at Disconnected Devices When the Holder May Be Hostile},
-  pdfsubject={Working seed, not for submission},
-  pdfkeywords={authority expiry, succession, Byzantine faults, leases, verifiers},
+  pdftitle={When Can Dispatch Treat a Rescue Assignment as Withdrawn?},
+  pdfsubject={Working draft, not for submission},
+  pdfkeywords={volunteer dispatch, assignment withdrawal, acknowledgment, intermittent
+    communication, emergency response},
   pdfcreator={LaTeX},
   pdfauthor={},
 }
@@ -43,38 +45,18 @@
   \input{authors_meta}
 \fi
 
-\theoremstyle{plain}
-\newtheorem{lem}{Candidate lemma}
-\newtheorem{prp}{Candidate proposition}
-\theoremstyle{definition}
-\newtheorem{dfn}{Definition}
-\crefname{lem}{Lemma}{Lemmas}
-\crefname{prp}{Proposition}{Propositions}
-\crefname{dfn}{Definition}{Definitions}
-% Every argument in this paper is a candidate: no person has reviewed it.
-\newenvironment{argument}[1][Candidate argument]{\begin{proof}[#1]}{\end{proof}}
-
-\definecolor{accept}{HTML}{3F6E9A}
-\definecolor{fence}{HTML}{B5651D}
-\definecolor{ink}{HTML}{1F2A44}
 \definecolor{warn}{HTML}{B03A2E}
 
-\newcommand{\sys}{\textsc{Mandate}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\grant}[1]{\mathsf{G}\langle #1\rangle}
-\newcommand{\renew}[1]{\mathsf{R}\langle #1\rangle}
-\newcommand{\cmd}[1]{\mathsf{C}\langle #1\rangle}
 \newcommand{\file}[1]{\nolinkurl{#1}}
-\newcommand{\claim}[1]{\textsf{[#1]}}  % an identifier in research/claims.csv
+\newcommand{\hist}[1]{\textsf{#1}}  % a history of the fixture: H1, H2, C1, NC1
 
+\input{generated/withdrawal_macros}
 \input{generated/seed_macros}
-\input{generated/tla_macros}
 
 \begin{document}
 
-\title{Ending Command Authority at Disconnected Devices\\
-When the Holder May Be Hostile\\
-{\large (working seed, not for submission)}}
+\title{When Can Dispatch Treat a Rescue Assignment\\ as Withdrawn?\\
+{\large (working draft, not for submission)}}
 \ifanon
   \author{\IEEEauthorblockN{Anonymous authors}\IEEEauthorblockA{Affiliation withheld for review}}
 \else
@@ -87,19 +69,18 @@ When the Holder May Be Hostile\\
 \end{abstract}
 
 \begin{IEEEkeywords}
-authority expiry, succession, Byzantine faults, leases, threshold credentials, verifiers
+emergency dispatch, volunteer first responders, withdrawal, acknowledgment, intermittent
+communication, indistinguishability
 \end{IEEEkeywords}
 
 \input{sections/00_status}
 \input{sections/01_introduction}
-\input{sections/02_prior_work}
+\input{sections/02_background}
 \input{sections/03_model}
-\input{sections/04_limit}
-\input{sections/05_rules}
-\input{sections/06_arguments}
-\input{sections/07_evidence}
-\input{sections/08_discussion}
-\input{sections/09_conclusion}
+\input{sections/04_histories}
+\input{sections/05_evaluation}
+\input{sections/06_discussion}
+\input{sections/07_conclusion}
 \label{end-of-main-text}
 
 \ifanon\else
@@ -110,7 +91,7 @@ authority expiry, succession, Byzantine faults, leases, threshold credentials, v
 \bibliography{refs}
 
 \appendices
-\input{sections/A_arguments}
+\input{sections/A_provenance}
 \input{sections/B_reproduction}
 
 \end{document}
