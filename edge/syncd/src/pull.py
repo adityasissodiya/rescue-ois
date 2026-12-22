@@ -11,9 +11,9 @@ This module previously contained a loop that slept and then emitted
 nothing that happened and shared a namespace with the real evaluation harness
 output, so they were removed rather than left to be mistaken for measurements.
 
-For the one replication path that *is* implemented -- fetching the
-authoritative incident-journal prefix from core before a promotion -- see
-``src/bootstrap.py``.
+Two replication paths from core *are* implemented: fetching the authoritative
+incident-journal prefix before a promotion (``src/bootstrap.py``), and keeping
+a hospital's copy of the records it expects (``src/hospital.py``).
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ logger = logging.getLogger("syncd.pull")
 async def run() -> None:
     """No-op. Kept so the module remains importable and the gap stays visible.
 
-    Not started by ``main.py``: the lifespan wires only ``push`` (responder) and
-    ``forward`` (command).
+    Not started by ``main.py``: the lifespan wires only ``push`` (responder),
+    ``forward`` (command) and ``hospital`` (hospital).
     """
     logger.info("pull: core-to-edge baseline replication is not implemented; see bootstrap.py")

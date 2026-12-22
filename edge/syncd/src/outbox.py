@@ -7,18 +7,38 @@ from uuid import UUID
 
 import asyncpg
 
+# Event type a crew submits when its record is finished. The hospital's reader
+# uses the same value (edge/ops-api/src/routes/records.py).
+RECORD_FINISHED = "record_finished"
 
-async def fetch_unforwarded(conn: asyncpg.Connection, limit: int = 100) -> list[dict]:
+
+async def fetch_unforwarded(
+    conn: asyncpg.Connection, limit: int = 100, *, hold_until_finished: bool = False
+) -> list[dict]:
+    """Return the oldest unsent entries.
+
+    With hold_until_finished, entries of a record that has no RECORD_FINISHED
+    entry yet are left out. The query does this, not the caller, so held entries
+    cannot fill the batch and block a finished record. Entries added after the
+    finish are not held. An entry that closes a record sorts after entries with
+    the same time, so it never arrives before them.
+    """
     rows = await conn.fetch(
         """
-        SELECT id, incident_id, client_event_id, device_id, user_id,
-               event_type, payload, created_at
-        FROM outbox.device_outbox
-        WHERE forwarded_at IS NULL
-        ORDER BY created_at, id
+        SELECT o.id, o.incident_id, o.client_event_id, o.device_id, o.user_id,
+               o.event_type, o.payload, o.created_at
+        FROM outbox.device_outbox o
+        WHERE o.forwarded_at IS NULL
+          AND (NOT $2::boolean OR EXISTS (
+              SELECT 1 FROM outbox.device_outbox f
+              WHERE f.incident_id = o.incident_id AND f.event_type = $3
+          ))
+        ORDER BY o.created_at, (o.event_type = $3), o.id
         LIMIT $1
         """,
         limit,
+        hold_until_finished,
+        RECORD_FINISHED,
     )
     return [
         {

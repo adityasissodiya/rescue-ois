@@ -82,7 +82,7 @@ def _parse_ts(value: Any) -> datetime:
     return datetime.fromisoformat(text)
 
 
-async def _insert_page(conn: Any, incident_id: UUID, events: list[dict]) -> int:
+async def insert_page(conn: Any, incident_id: UUID, events: list[dict]) -> int:
     inserted = 0
     for ev in events:
         payload = ev["payload"]
@@ -151,7 +151,7 @@ async def bootstrap_journal_prefix(
             events = body.get("events") or []
             if events:
                 async with pool.acquire() as conn, conn.transaction():
-                    inserted_total += await _insert_page(conn, incident_uuid, events)
+                    inserted_total += await insert_page(conn, incident_uuid, events)
                 fetched += len(events)
 
             if not body.get("has_more"):

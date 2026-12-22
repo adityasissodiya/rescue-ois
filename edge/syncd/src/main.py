@@ -1,8 +1,8 @@
 """syncd FastAPI app + background tasks.
 
 Wires the accept HTTP router (used only when EDGE_ROLE=command) and starts
-push (responder) or forward (command) as background asyncio tasks based on
-role.
+push (responder), forward (command) or hospital (hospital) as a background
+asyncio task based on role.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from src import accept, forward, push
+from src import accept, forward, hospital, push
 from src.config import settings
 from src.db import close_pool, get_pool
 
@@ -30,6 +30,8 @@ async def lifespan(app: FastAPI):
     elif settings.edge_role == "command":
         await accept.init_epoch_cache()
         bg = asyncio.create_task(forward.run(), name="forward")
+    elif settings.edge_role == "hospital":
+        bg = asyncio.create_task(hospital.run(), name="hospital")
     try:
         yield
     finally:

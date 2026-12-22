@@ -1,7 +1,13 @@
 # Rescue OIS
 
-This branch, `withdrawal-draft`, holds the active SRDS paper, *When Can Dispatch Treat a
-Rescue Assignment as Withdrawn?* It asks what evidence lets dispatch treat a volunteer's
+This branch, `ecsa-2027`, adds two parts to the incident-information prototype: a switch
+that holds a record on the ambulance until the crew has finished it, and a reader for the
+hospital. [Ambulance Handover](#ambulance-handover) says how they work and how to run
+them. Everything else comes unchanged from the branch `withdrawal-draft`, and the rest of
+this page describes that branch.
+
+`withdrawal-draft` holds the SRDS paper *When Can Dispatch Treat a Rescue Assignment as
+Withdrawn?* It asks what evidence lets dispatch treat a volunteer's
 accepted assignment as withdrawn when communication is intermittent, and what waiting for
 that evidence costs. Its worked example uses synthetic, scripted histories, and its field
 evaluation is proposed, not carried out: the repository holds no field data.
@@ -10,6 +16,72 @@ The rest of the repository holds earlier work on command succession in rescue-se
 incident response over intermittent links: the MANDATE seed (historical, below), a
 succession testbed, an incident-information prototype, and the TCPS journal manuscript on
 `main` ([Other Work in This Repository](#other-work-in-this-repository)).
+
+## Ambulance Handover
+
+An ambulance crew writes a patient record, and a hospital reads it. One record is one
+`incident_id`. A responder edge plays the ambulance, the command edge and the core play the
+ambulance service's centre, and a new kind of node plays the hospital.
+
+| Part | What it does | Code |
+| --- | --- | --- |
+| Hold-until-finished switch | Off by default: every entry is sent as soon as it is saved. With `HOLD_UNTIL_FINISHED=true`, the entries stay on the ambulance until the crew submits an entry of the type `record_finished`. Then all of them are sent. Later entries are sent at once | `edge/syncd/src/outbox.py` |
+| Hospital reader | A node with `EDGE_ROLE=hospital` copies the records it expects from the core, once a second. Staff read the hospital's own copy, so what has arrived stays readable while the core is down | `edge/syncd/src/hospital.py`, `edge/ops-api/src/routes/records.py` |
+
+Start it with Docker, from a stopped stack. `BUILD=1` matters: without it, Compose reuses
+images of older code.
+
+```bash
+BUILD=1 HOSPITAL=1 HOLD_UNTIL_FINISHED=true ./scripts/dev-up.sh
+./scripts/run-migrations.sh
+./scripts/run-migrations.sh edge
+HOSPITAL=1 HOLD_UNTIL_FINISHED=true ./scripts/dev-up.sh   # again: the command edge needs its tables
+```
+
+Then play one handover:
+
+```bash
+R=$(uuidgen)
+entry() {
+  curl -s http://127.0.0.1:18101/api/events -H 'Content-Type: application/json' -d "{
+    \"client_event_id\": \"$(uuidgen)\", \"incident_id\": \"$R\", \"event_type\": \"$1\",
+    \"payload\": {}, \"device_id\": \"tablet\", \"user_id\": \"crew\",
+    \"occurred_at\": \"$(date -u +%FT%TZ)\"}"
+}
+curl -s -X PUT http://127.0.0.1:18301/api/records/$R   # the hospital expects the record
+entry observation                                      # the crew writes an entry
+sleep 5                                                # long enough for it to arrive
+curl -s http://127.0.0.1:18301/api/records/$R          # the hospital opens it: "nothing"
+entry record_finished                                  # the crew finishes the record
+sleep 5
+curl -s http://127.0.0.1:18301/api/records/$R          # now "finished", with both entries
+```
+
+Without `HOLD_UNTIL_FINISHED=true`, the first look says `unfinished` and shows the entry.
+
+What the hospital's answer means:
+
+- `status` is `nothing`, `unfinished` or `finished`. It describes the hospital's copy only:
+  `nothing` does not mean that the crew wrote nothing.
+- `last_contact_at` is the last time the core answered about this record. It does not say
+  when the ambulance last reached the core.
+- `first_opened_at` is the first time somebody opened the record, even if nothing was there.
+- Each entry has `written_at` (the crew's time) and `received_at` (its arrival at the
+  hospital). The ambulance keeps the time the centre confirmed it, in
+  `outbox.device_outbox.forwarded_at`.
+
+Records can also go straight to the hospital, without the centre. This needs only settings:
+start the hospital's `syncd` and `ops-api` with `EDGE_ROLE=command` and
+`CORE_BASE_URL=http://127.0.0.1:9` (an address that never answers), and the ambulance's
+`syncd` with `COMMAND_PEER_URL=http://syncd.edge-hosp:8000`. `last_contact_at` then stays
+empty. We tried this by hand with the core and the command edge stopped. No test covers it
+yet.
+
+Limits: the hospital must know the record's id in advance, there are no login checks, and
+all data is made up. Nothing here is evidence about real ambulances or patients.
+
+The tests in `edge/syncd/tests/test_ambulance_handover.py` run both release rules and a
+stopped core on the Docker stack. They need `RESCUE_OIS_INTEGRATION_TESTS=1`.
 
 ## Quick Start
 
@@ -89,6 +161,7 @@ dispatch.
 
 | Branch | What `paper/` holds |
 | --- | --- |
+| `ecsa-2027` | The same as `withdrawal-draft`, from which it was made on 22 December 2026 (commit `75d0a5f`). What is new is in the prototype: [Ambulance Handover](#ambulance-handover) |
 | `withdrawal-draft` | The active SRDS paper. Created from `0d12a41` on 6 December 2026 |
 | `srds-2027-seed` | The MANDATE seed of 24 November 2026 (commit `0d12a41`), made from `3ebd585`; pushed, not merged into `main` |
 | `main` | The TCPS journal manuscript (`acmart`), next to the code and data behind it. CI runs on pushes and pull requests to `main` |

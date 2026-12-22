@@ -5,12 +5,12 @@ from fastapi import FastAPI
 from pydantic_settings import BaseSettings
 
 from src.db import close_pool, get_pool
-from src.routes import api, files, tiles
+from src.routes import api, files, records, tiles
 
 
 class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://postgres:postgres@postgres:5432/rescue_ois_edge"
-    edge_role: Literal["command", "responder"] = "responder"
+    edge_role: Literal["command", "responder", "hospital"] = "responder"
     files_dir: str = "/data/files"
 
     class Config:
@@ -33,6 +33,7 @@ app = FastAPI(title="ops-api", lifespan=lifespan)
 app.state.settings = settings
 
 app.include_router(api.router)
+app.include_router(records.router)
 app.include_router(tiles.router)
 app.include_router(files.router)
 

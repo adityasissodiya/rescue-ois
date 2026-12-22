@@ -3,6 +3,7 @@
 Polls outbox.device_outbox, batches unforwarded entries, posts them to the
 command K430 syncd /accept/event-batch endpoint, marks rows forwarded once
 acked. Runs as an asyncio task started by main.py only when EDGE_ROLE=responder.
+With HOLD_UNTIL_FINISHED=true it leaves out records the crew has not finished.
 
 Command-epoch tracking (migration 005_command_epoch.sql): every push carries
 X-Command-Epoch with the responder's last-known command epoch. The first
@@ -49,7 +50,9 @@ _TIMEOUT = httpx.Timeout(10.0, connect=5.0, read=10.0, write=5.0, pool=5.0)
 async def _push_once(client: httpx.AsyncClient | None = None) -> int:
     pool = await get_pool(settings.database_url)
     async with pool.acquire() as conn:
-        rows = await fetch_unforwarded(conn, BATCH_SIZE)
+        rows = await fetch_unforwarded(
+            conn, BATCH_SIZE, hold_until_finished=settings.hold_until_finished
+        )
         if not rows:
             return 0
 

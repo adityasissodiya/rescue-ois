@@ -1,7 +1,7 @@
 """syncd runtime configuration.
 
 The single most important flag is EDGE_ROLE, which determines whether this
-daemon runs in command or responder mode. See architecture/sync-protocol.md.
+daemon runs in command, responder or hospital mode. See architecture/sync-protocol.md.
 """
 
 from typing import Literal
@@ -11,7 +11,7 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/rescue_ois_edge"
-    edge_role: Literal["command", "responder"] = "responder"
+    edge_role: Literal["command", "responder", "hospital"] = "responder"
     core_base_url: str = "https://core.rescue-ois.local"
     command_peer_url: str = ""
 
@@ -21,6 +21,13 @@ class Settings(BaseSettings):
     # core checks that a forwarded batch comes from the node that actually
     # holds the epoch -- not merely from something quoting the right number.
     node_id: str = ""
+
+    # Release rule on the vehicle that writes a record (responder role). One
+    # record is one incident_id. False: every entry is sent as soon as it is
+    # saved. True: the entries stay in the outbox until the crew has submitted
+    # a "record_finished" entry. The rule works at the sender, so it does not
+    # depend on which node COMMAND_PEER_URL points to.
+    hold_until_finished: bool = False
 
     # Command-authority lease (ADR-0004; fenced-promotion design decision).
     #
@@ -44,4 +51,4 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-ROLE: Literal["command", "responder"] = settings.edge_role
+ROLE: Literal["command", "responder", "hospital"] = settings.edge_role
