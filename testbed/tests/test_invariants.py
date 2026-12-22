@@ -6,8 +6,10 @@ import pytest
 
 from aas_testbed.experiments import search_config
 from aas_testbed.metrics import measure
+from aas_testbed.model import Kind, Record, Status
+from aas_testbed.network import PERSON_DEVICE, SERVER
 from aas_testbed.policies import POLICIES, make_policy
-from aas_testbed.sim import Config, simulate
+from aas_testbed.sim import Config, Heartbeat, Sim, simulate
 
 
 @pytest.mark.parametrize("policy", POLICIES)
@@ -58,6 +60,37 @@ def test_stale_heartbeat_reopens_a_and_acknowledged_timeout_does_not():
     acked = measure(simulate(replace(cfg, acked=True)))
     assert plain["overlap_s"] > 30
     assert acked["overlap_s"] == 0 and acked["residual"] == 0
+
+
+def _act(rid: str, kind: Kind, who: str, seq: int, t: float, **fields) -> Record:
+    return Record(rid, kind, who, PERSON_DEVICE[who], seq, t, t, **fields)
+
+
+@pytest.mark.parametrize("takeover_at", [58.0, 59.0, 59.5])
+def test_confirmation_survives_a_late_handover_near_the_window_edge(takeover_at):
+    # B activates at 12 under A's deputy rule, C appoints B again at `takeover_at`, and B
+    # decides at 60 (eps 1, so the in-doubt window is [59, 61]). A's handover to S at 5
+    # arrives only after the server has tried to confirm. Read as a reset, a takeover at
+    # exactly 59 once dropped A from the required signers, so the decision was confirmed
+    # and then turned in doubt when the handover arrived.
+    sim = Sim(Config(policy=make_policy("S4", timeout=8, primary_timeout=6), clock="zero",
+                     eps=1, case="none", settlement="closing"))
+    srv = sim.devices[SERVER]
+    d = _act("d", Kind.DECISION, "B", 2, 60, grant_ref="p")
+    for rec in [_act("g", Kind.GRANT, "C", 1, 0, subject="A"),
+                _act("r", Kind.RULE, "C", 2, 1, primary="A", subject="B", timeout=8),
+                _act("a", Kind.ACTIVATION, "B", 1, 12, rule="r", last_heard=2, subject="B"),
+                _act("p", Kind.TAKEOVER, "C", 3, takeover_at, subject="B"), d]:
+        srv.add(rec, rec.ts, 1)
+    srv.hb[(PERSON_DEVICE["B"], True)] = Heartbeat(62, 62, "B", 2, True)
+    sim.t = 63
+    sim._confirm()
+    confirmed = "d" in sim.confirmed
+    assert confirmed == (takeover_at < 59)
+    late = _act("h", Kind.HANDOVER, "A", 1, 5, subject="S")
+    srv.add(late, 70, 1)
+    if confirmed:
+        assert srv.verdict(d, 1).status is Status.AUTHORITATIVE
 
 
 def test_strict_settlement_never_settles_without_the_lost_commander():

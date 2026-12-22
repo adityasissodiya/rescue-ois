@@ -300,11 +300,14 @@ def required_signers(
     if mode != "closing":
         raise ValueError(f"unknown settlement mode {mode!r}")
     horizon = t + eps
-    # The latest unconditional act before the in-doubt window around t: nothing signed
-    # before it can change who held command at t, or whether t is close to a change.
+    # The latest unconditional act strictly before the in-doubt window around t: nothing
+    # signed before it can change who held command at t, or whether t is close to a change.
+    # An act exactly at t - eps is inside the window (classify counts |start - t| <= eps as
+    # near), so it cannot serve: a late record can turn it from a no-op into a change of
+    # holder next to t, and revoke a confirmed verdict.
     start = 0
     for i, seg in enumerate(segments):
-        if seg.start > t - eps:
+        if seg.start >= t - eps:
             break
         if seg.kind in UNCONDITIONAL_KINDS:
             start = i

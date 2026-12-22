@@ -89,6 +89,10 @@ def test_settlement_closing_drops_superseded_commander():
     assert "A" not in required_signers(150.0, segs, [], named, ORG, EPS, "closing")
     # Before the takeover, or within eps of it, A's records still matter.
     assert "A" in required_signers(100.2, segs, [], named, ORG, EPS, "closing")
+    # Exactly eps before the decision the takeover is still inside the in-doubt window,
+    # so it cannot drop A; only an act strictly before t - eps can.
+    assert "A" in required_signers(100.0 + EPS, segs, [], named, ORG, EPS, "closing")
+    assert "A" not in required_signers(100.1 + EPS, segs, [], named, ORG, EPS, "closing")
 
 
 def test_settlement_closing_keeps_primary_under_activation():
