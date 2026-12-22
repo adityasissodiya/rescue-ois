@@ -1,7 +1,7 @@
-"""Push device_outbox entries to the command vehicle (responder role).
+"""Push device_outbox entries to the command edge (responder role).
 
 Polls outbox.device_outbox, batches unforwarded entries, posts them to the
-command K430 syncd /accept/event-batch endpoint, marks rows forwarded once
+command edge's /accept/event-batch endpoint, marks rows forwarded once
 acked. Runs as an asyncio task started by main.py only when EDGE_ROLE=responder.
 With HOLD_UNTIL_FINISHED=true it leaves out records the crew has not finished.
 

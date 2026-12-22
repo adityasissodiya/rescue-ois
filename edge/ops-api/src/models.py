@@ -17,12 +17,6 @@ class FieldEdit(BaseModel):
     occurred_at: datetime
 
 
-class BootstrapResponse(BaseModel):
-    master_version: str
-    incident_id: UUID | None
-    last_event_seq: int | None
-
-
 class RecordEntry(BaseModel):
     event_seq: int
     event_type: str

@@ -1,7 +1,7 @@
 [project]
 name = "ops-api"
 version = "0.1.0"
-description = "Vehicle K430 ops API exposed to field tablets over the OPS-TABLET VLAN."
+description = "An edge node's API: the crew saves entries here, and hospital staff read records here."
 requires-python = ">=3.12"
 dependencies = [
     "fastapi",

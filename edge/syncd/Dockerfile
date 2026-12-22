@@ -1,9 +1,8 @@
 FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1
 WORKDIR /app
-# iproute2 provides `tc` for the Phase 5 netem evaluation harness.
-# The container needs CAP_NET_ADMIN at runtime for tc to apply qdisc
-# changes; see edge/docker-compose.yml syncd.cap_add.
+# iproute2 provides `tc`, which scripts/inject-partition.sh uses to cut a link.
+# It needs CAP_NET_ADMIN; see syncd.cap_add in edge/docker-compose.yml.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends iproute2 \
     && rm -rf /var/lib/apt/lists/*

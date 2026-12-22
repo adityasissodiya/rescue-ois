@@ -1,7 +1,6 @@
 -- 003_incident_journal.sql
--- Incident journal & state. Only populated on command-role K430.
--- Responder K430s leave these tables empty; they queue events in outbox.device_outbox
--- and forward to the command vehicle.
+-- Incident journal & state. Responder nodes leave these tables empty; they queue
+-- events in outbox.device_outbox and forward them to the command edge.
 
 CREATE TABLE incident.journal (
     id            UUID PRIMARY KEY,
@@ -23,5 +22,5 @@ CREATE TABLE incident.state (
     updated_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-COMMENT ON TABLE incident.journal IS 'Only populated on command-role K430.';
-COMMENT ON TABLE incident.state   IS 'Only populated on command-role K430.';
+COMMENT ON TABLE incident.journal IS 'Only populated on command-role nodes.';
+COMMENT ON TABLE incident.state   IS 'Only populated on command-role nodes.';

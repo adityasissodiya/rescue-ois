@@ -22,7 +22,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[3]
 NETWORK_NAME = "rescue-ois-net"
 RESP_OPS = os.environ.get("RESP_OPS", "http://127.0.0.1:18101")
+HOSP_OPS = os.environ.get("HOSP_OPS", "http://127.0.0.1:18301")
 CMD_SYNCD = os.environ.get("CMD_SYNCD", "http://127.0.0.1:18081")
+CORE_API = os.environ.get("CORE_API", "http://127.0.0.1:18000")
 EDGE_DB = "rescue_ois_edge"
 
 
@@ -89,52 +91,22 @@ def _wait_for_psql(container: str, db: str, timeout_s: float = 90.0) -> None:
     raise TimeoutError(f"{container}/{db} did not become ready: {last}")
 
 
-def _container_names() -> list[str]:
-    proc = _run(["docker", "ps", "--format", "{{.Names}}"])
-    return [line for line in proc.stdout.splitlines() if line]
-
-
-def _edge_schema_present(container: str) -> bool:
-    sql = """
-        SELECT EXISTS (
-            SELECT 1
-            FROM information_schema.columns
-            WHERE table_schema = 'incident'
-              AND table_name = 'journal'
-              AND column_name = 'client_event_id'
-        )
-    """
-    return _psql(container, "rescue_ois_edge", sql, check=False) == "t"
-
-
-def _core_schema_present() -> bool:
-    sql = """
-        SELECT EXISTS (
-            SELECT 1
-            FROM information_schema.columns
-            WHERE table_schema = 'master'
-              AND table_name = 'incident_events'
-              AND column_name = 'client_event_id'
-        )
-    """
-    return _psql("core-postgres-1", "rescue_ois", sql, check=False) == "t"
-
-
-def _ensure_stack_and_schema() -> None:
-    _run(["./scripts/dev-up.sh"], env={**os.environ, "RESPONDERS": "1"})
-    _wait_for_http(f"{RESP_OPS}/health")
-    _wait_for_psql("core-postgres-1", "rescue_ois")
-    for name in _container_names():
-        if name.startswith("edge-") and name.endswith("-postgres-1"):
-            _wait_for_psql(name, "rescue_ois_edge")
-    if not _core_schema_present():
-        _run(["./scripts/run-migrations.sh", "core"])
-    if any(
-        not _edge_schema_present(name)
-        for name in _container_names()
-        if name.startswith("edge-") and name.endswith("-postgres-1")
-    ):
-        _run(["./scripts/run-migrations.sh", "edge"])
+def _start_stack(*, hold: bool = False) -> None:
+    """Start the prototype from the current code, or change a running one."""
+    proc = _run(
+        ["./scripts/dev-up.sh"],
+        check=False,
+        env={
+            **os.environ,
+            "RESPONDERS": "1",
+            "HOSPITAL": "1",
+            "BUILD": "1",
+            "HOLD_UNTIL_FINISHED": "true" if hold else "false",
+        },
+    )
+    assert proc.returncode == 0, proc.stdout + "\n" + proc.stderr
+    for url in (CORE_API, CMD_SYNCD, RESP_OPS, HOSP_OPS):
+        _wait_for_http(f"{url}/health")
 
 
 def _reset_tables() -> None:
@@ -196,18 +168,16 @@ def _wait_for_count(container: str, sql: str, expected: int, timeout_s: float = 
 
 
 @pytest.mark.integration
-def test_responder_partition_outbox_accumulates_then_replays() -> None:
-    if os.environ.get("RESCUE_OIS_INTEGRATION_TESTS") != "1":
-        pytest.skip("set RESCUE_OIS_INTEGRATION_TESTS=1 to run Docker partition test")
-
-    _ensure_stack_and_schema()
+def test_responder_partition_outbox_accumulates_then_replays(tmp_path: Path) -> None:
+    _require_integration()
+    _start_stack()
     _reset_tables()
 
     incident_id = str(uuid.uuid4())
     event_count = 5
     responder_syncd = "edge-resp-1-syncd-1"
     aliases = _network_aliases(responder_syncd)
-    audit_path = ROOT / "artifacts" / "data" / "responder_partition_outbox.audit.jsonl"
+    audit_path = tmp_path / "partition_audit.jsonl"
     partition_proc: subprocess.Popen[str] | None = None
 
     try:
@@ -302,8 +272,8 @@ def _current_epoch() -> int:
     return int(_psql("edge-cmd-postgres-1", EDGE_DB, "SELECT epoch_id FROM incident.current_epoch") or "0")
 
 
-def _post_accept(incident_id: str, epoch_header: int | None, n: int = 1) -> tuple[int, dict]:
-    events = [
+def _new_events(incident_id: str, n: int) -> list[dict]:
+    return [
         {
             "id": str(uuid.uuid4()),
             "incident_id": incident_id,
@@ -316,6 +286,10 @@ def _post_accept(incident_id: str, epoch_header: int | None, n: int = 1) -> tupl
         }
         for i in range(n)
     ]
+
+
+def _send_batch(events: list[dict], epoch_header: int | None) -> tuple[int, dict]:
+    """Send a batch to the command edge, as an ambulance does."""
     data = json.dumps({"events": events}).encode("utf-8")
     headers = {"Content-Type": "application/json"}
     if epoch_header is not None:
@@ -328,6 +302,29 @@ def _post_accept(incident_id: str, epoch_header: int | None, n: int = 1) -> tupl
     except HTTPError as exc:
         raw = exc.read().decode("utf-8", errors="replace")
         return exc.code, (json.loads(raw) if raw.startswith("{") else {})
+
+
+def _post_accept(incident_id: str, epoch_header: int | None, n: int = 1) -> tuple[int, dict]:
+    return _send_batch(_new_events(incident_id, n), epoch_header)
+
+
+@pytest.mark.integration
+def test_batch_sent_twice_is_stored_once() -> None:
+    """An ambulance sends a batch again when the answer got lost. The command edge
+    recognises the entries by client_event_id and does not store them again."""
+    _require_integration()
+    incident = str(uuid.uuid4())
+    events = _new_events(incident, 3)
+
+    status, first = _send_batch(events, _current_epoch())
+    assert (status, first["accepted"], first["duplicates"]) == (200, 3, 0)
+    status, again = _send_batch(events, _current_epoch())
+    assert (status, again["accepted"], again["duplicates"]) == (200, 0, 3)
+    assert again["last_acked_seq"] == first["last_acked_seq"]
+    assert _count(
+        "edge-cmd-postgres-1",
+        f"SELECT count(*) FROM incident.journal WHERE incident_id = '{incident}'",
+    ) == 3
 
 
 @pytest.mark.integration
@@ -359,17 +356,13 @@ def test_stale_command_epoch_rejected_after_promotion() -> None:
 def test_promotion_record_required_before_new_command_accepts_events() -> None:
     """Acceptance is gated by the durable command_epoch record: a future epoch
     with no command_epoch row is rejected 409, so a writer cannot claim an epoch
-    that the promotion procedure (scripts/promote-responder.sh inserts the row)
-    never recorded."""
+    that no promotion ever recorded."""
     _require_integration()
     epoch = _current_epoch()
     incident = str(uuid.uuid4())
     status, body = _post_accept(incident, epoch + 1, n=1)
     assert status == 409
     assert body.get("detail", {}).get("reason") == "future_epoch"
-
-
-CORE_API = os.environ.get("CORE_API", "http://127.0.0.1:18000")
 
 
 def _core_batch(incident_id: str, seq: int, *, epoch: int | None = None, node_id: str | None = None) -> dict:
@@ -507,37 +500,72 @@ def test_forked_sequence_is_rejected_as_protocol_error_not_server_error() -> Non
 
 @pytest.mark.integration
 def test_crash_after_local_outbox_insert_before_forward_preserves_event() -> None:
-    """R2: an event accepted into the responder outbox survives a vehicle
-    (Postgres) power-cycle and forwards to the command journal exactly once.
-    Driven by scripts/evaluate-outbox-crash-restart.py, which exits non-zero on
-    any loss, duplicate, or non-contiguous sequence."""
+    """An entry saved in the ambulance's outbox survives a crash of its database
+    and then reaches the command journal exactly once, in order."""
     _require_integration()
-    proc = _run(
-        [
-            "python3", "scripts/evaluate-outbox-crash-restart.py",
-            "--events", "20",
-            "--artifact", "/tmp/eval_outbox_crash_restart.pytest.jsonl",
-        ],
-        check=False,
+    _start_stack()
+    _reset_tables()
+    incident_id = str(uuid.uuid4())
+    event_count = 20
+    unsent = (
+        "SELECT count(*) FROM outbox.device_outbox "
+        f"WHERE incident_id = '{incident_id}' AND forwarded_at IS NULL"
     )
-    assert proc.returncode == 0, proc.stdout + "\n" + proc.stderr
+    arrived = f"SELECT count(*) FROM incident.journal WHERE incident_id = '{incident_id}'"
+
+    _run(["docker", "stop", "edge-resp-1-syncd-1"])
+    try:
+        for index in range(event_count):
+            status, _ = _http_json(
+                "POST",
+                f"{RESP_OPS}/api/events",
+                {
+                    "client_event_id": str(uuid.uuid4()),
+                    "incident_id": incident_id,
+                    "event_type": "observation",
+                    "payload": {"i": index},
+                    "device_id": "tab-crash-test",
+                    "user_id": "pytest",
+                    "occurred_at": datetime.now(UTC).isoformat(),
+                },
+            )
+            assert status == 200
+        assert _count("edge-resp-1-postgres-1", unsent) == event_count
+        assert _count("edge-cmd-postgres-1", arrived) == 0
+
+        # A kill, not a restart: the database gets no chance to shut down cleanly.
+        _run(["docker", "kill", "edge-resp-1-postgres-1"])
+        _run(["docker", "start", "edge-resp-1-postgres-1"])
+        _wait_for_psql("edge-resp-1-postgres-1", EDGE_DB)
+        assert _count("edge-resp-1-postgres-1", unsent) == event_count
+    finally:
+        _run(["docker", "start", "edge-resp-1-postgres-1", "edge-resp-1-syncd-1"])
+
+    _wait_for_count("edge-cmd-postgres-1", arrived, event_count)
+    _wait_for_count("edge-resp-1-postgres-1", unsent, 0)
+    journal = _psql(
+        "edge-cmd-postgres-1",
+        EDGE_DB,
+        "SELECT json_agg(json_build_array(event_seq, payload->'i') ORDER BY event_seq) "
+        f"FROM incident.journal WHERE incident_id = '{incident_id}'",
+    )
+    assert json.loads(journal) == [[i + 1, i] for i in range(event_count)]
 
 
 @pytest.mark.xfail(
     reason="mid-flight crash injection (command append committed but ack lost before the "
     "outbox forwarded_at mark) is not automated; the idempotent-retry guarantee itself is "
-    "covered by client_event_id dedup (test_accept dedup path + duplicate_replay scenario)",
+    "covered by test_batch_sent_twice_is_stored_once",
     strict=True,
 )
 def test_crash_after_command_append_before_ack_does_not_duplicate_on_retry() -> None:
-    raise AssertionError("mid-flight ack-loss crash harness not implemented; dedup path covered elsewhere")
+    raise AssertionError("mid-flight ack-loss crash not implemented")
 
 
 @pytest.mark.xfail(
     reason="mid-flight crash injection before the forwarded_at mark is not automated; "
-    "post-restart re-forward de-duplication is exercised indirectly by the R2 outbox "
-    "durability test above",
+    "sending again after a crash is exercised indirectly by the outbox test above",
     strict=True,
 )
 def test_crash_before_forwarded_mark_retries_without_duplicate_journal_row() -> None:
-    raise AssertionError("mid-flight forwarded-mark crash harness not implemented; see R2 durability test")
+    raise AssertionError("mid-flight forwarded-mark crash not implemented")

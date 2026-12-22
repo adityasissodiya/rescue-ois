@@ -1,4 +1,4 @@
-"""Tablet-facing API: bootstrap, search, field-edit submission."""
+"""Crew-facing API: save an entry on this node."""
 
 import json
 from uuid import uuid4
@@ -9,26 +9,6 @@ from src.db import get_pool
 from src.models import FieldEdit
 
 router = APIRouter(prefix="/api", tags=["api"])
-
-
-@router.get("/bootstrap")
-async def get_bootstrap() -> dict:
-    """Return the initial bundle for a freshly-connected tablet.
-
-    On responder vehicles this is a thin wrapper that the harness drives
-    through the responder's syncd if a real bootstrap has been pulled.
-    """
-    return {
-        "master_version": "v1.0",
-        "incident_id": None,
-        "last_event_seq": 0,
-    }
-
-
-@router.get("/search")
-async def search(q: str) -> dict:
-    """Local search across cached sites/plans/hazards."""
-    return {"results": []}
 
 
 @router.post("/events")

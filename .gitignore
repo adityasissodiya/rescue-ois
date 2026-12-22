@@ -1,88 +1,30 @@
+# The plan, the sources and the notes. They stay on this computer.
+/private/
+/START-HERE.md
+
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
 *.egg-info/
-.eggs/
 .venv/
-.venv-eval/
-venv/
-env/
 .pytest_cache/
 .ruff_cache/
-.mypy_cache/
-.coverage
-htmlcov/
-dist/
 build/
+dist/
 
-# Kotlin / Gradle / Android
-.gradle/
-**/build/
-*.apk
-*.aab
-*.ap_
-*.dex
-local.properties
-captures/
-.externalNativeBuild/
-.cxx/
-
-# Docker
-*.pid
-
-# LaTeX build artifacts
-*.aux
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-*.toc
-*.lof
-*.lot
-*.out
-*.blg
-
-# Evaluation runtime artifacts
-artifacts/
-baseline/data/*.jsonl
+# Written by scripts/inject-partition.sh
 partition_audit.jsonl
 
-# Formal verification local outputs
-formal/tla/tlc_*.log
-formal/tla/states/
-formal/python/.hypothesis/
-
-# IDE
-.idea/
-.vscode/
-*.iml
-*.swp
-*.swo
-.DS_Store
-
-# Secrets — never commit
+# Secrets
 .env
 .env.*
-!.env.example
 *.pem
 *.key
 *.crt
-wg0*.conf
-!wg0*.conf.template
 
-# OS
+# Editors and systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
 Thumbs.db
-
-# Local pre-submission documents
-Rescue OIS Supervisor-Review Research Report.md
-Rescue OIS Whitepaper.html
-FACTUAL_EVIDENCE_REPORT.md
-
-# Downloaded third-party sources for the positioning record (never export)
-research/cache/
-
-# Pinned tool downloads (TLC jar); fetched by `make tla-tools`
-.tools/
-
-# Review export built by `make export` (never commit; rebuild instead)
-artifact/out/

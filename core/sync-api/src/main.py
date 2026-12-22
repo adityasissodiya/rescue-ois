@@ -4,12 +4,11 @@ from fastapi import FastAPI
 from pydantic_settings import BaseSettings
 
 from src.db import close_pool, get_pool
-from src.routes import packages, sync, tiles
+from src.routes import sync
 
 
 class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://postgres:postgres@postgres:5432/rescue_ois"
-    packages_dir: str = "/data/packages"
 
     class Config:
         env_file = ".env"
@@ -31,8 +30,6 @@ app = FastAPI(title="sync-api", lifespan=lifespan)
 app.state.settings = settings
 
 app.include_router(sync.router)
-app.include_router(tiles.router)
-app.include_router(packages.router)
 
 
 @app.get("/health")

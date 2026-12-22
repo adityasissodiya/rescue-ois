@@ -1,7 +1,7 @@
 [project]
 name = "syncd"
 version = "0.1.0"
-description = "Edge sync daemon: pull baseline from core, push outbox to command, accept events on command, forward journal to core."
+description = "Moves records between nodes: ambulance to command edge, command edge to core, core to hospital."
 requires-python = ">=3.12"
 dependencies = [
     "fastapi",

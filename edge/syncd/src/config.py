@@ -15,9 +15,8 @@ class Settings(BaseSettings):
     core_base_url: str = "https://core.rescue-ois.local"
     command_peer_url: str = ""
 
-    # Identity of this vehicle edge, e.g. "edge-cmd" or "edge-resp-1". Must
-    # match the node_id recorded against the command epoch at promotion time
-    # (scripts/promote-responder.sh passes the compose project name), because
+    # Identity of this edge, e.g. "edge-cmd" or "edge-resp-1". Must match the
+    # node_id recorded against the command epoch at promotion time, because
     # core checks that a forwarded batch comes from the node that actually
     # holds the epoch -- not merely from something quoting the right number.
     node_id: str = ""
@@ -29,7 +28,7 @@ class Settings(BaseSettings):
     # depend on which node COMMAND_PEER_URL points to.
     hold_until_finished: bool = False
 
-    # Command-authority lease (ADR-0004; fenced-promotion design decision).
+    # Command-authority lease, from the earlier work on changes of command.
     #
     # A command edge's write authority is not merely "I was promoted once" but
     # "I have renewed against the core witness recently enough". An isolated
@@ -39,11 +38,10 @@ class Settings(BaseSettings):
     # old command in exchange for bounding the window in which two edges can
     # both believe they hold authority.
     #
-    # The default matches the heartbeat timeout already documented in
-    # docs/runbooks/command-failover.md. It must comfortably exceed the
-    # forward-loop poll interval, so a brief core outage does not demote a
-    # healthy command edge: losing the backhaul is a different failure from
-    # losing authority.
+    # The window must comfortably exceed the forward-loop poll interval, so a
+    # brief core outage does not demote a healthy command edge. When core is
+    # away for longer than the window, the command edge refuses new entries
+    # and they wait on the ambulance.
     lease_window_s: float = 90.0
 
     class Config:

@@ -1,68 +1,88 @@
 #!/usr/bin/env bash
-# dev-up.sh - start core, command edge, N responder edges, and optionally a
-# hospital edge on a shared network.
+# dev-up.sh - start the centre (core and command edge), the ambulances and, on
+# request, a hospital. Creates the database tables the first time.
 #
 # Usage:
-#   ./scripts/dev-up.sh                 # 1 responder (default)
-#   RESPONDERS=3 ./scripts/dev-up.sh    # 3 responders, named edge-resp-1..3
-#   HOSPITAL=1 ./scripts/dev-up.sh      # also a hospital edge, named edge-hosp
-#   HOLD_UNTIL_FINISHED=true ./scripts/dev-up.sh   # responders hold each record
+#   ./scripts/dev-up.sh                 # the centre and 1 ambulance
+#   HOSPITAL=1 ./scripts/dev-up.sh      # also a hospital, named edge-hosp
+#   RESPONDERS=3 ./scripts/dev-up.sh    # 3 ambulances, named edge-resp-1..3
+#   HOLD_UNTIL_FINISHED=true ./scripts/dev-up.sh   # ambulances hold each record
 #                                       # until the crew has finished it
 #   BUILD=1 ./scripts/dev-up.sh         # rebuild the images first; without this,
 #                                       # Compose reuses images of older code
 #
-# All projects attach to the rescue-ois-net external network so service DNS
-# resolves across compose projects.
+# Run it again with other settings to change a running stack; the data stays.
+# Every node joins the network rescue-ois-net, so the nodes find each other by name.
 
 set -euo pipefail
 
 RESPONDERS="${RESPONDERS:-1}"
 NETWORK_NAME="rescue-ois-net"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+# edge NAME ROLE OPS_API_PORT SYNCD_PORT COMMAND_PEER_URL [arguments for "compose up"]
+edge() {
+    local name="$1" role="$2" ops_port="$3" syncd_port="$4" peer="$5"
+    shift 5
+    cd "$ROOT/edge"
+    EDGE_ROLE="$role" \
+    COMPOSE_PROJECT_NAME="$name" \
+    COMMAND_PEER_URL="$peer" \
+    CORE_BASE_URL="http://sync-api.core:8000" \
+    OPS_API_PORT="$ops_port" \
+    SYNCD_PORT="$syncd_port" \
+    docker compose -p "$name" up -d "$@"
+}
+
+start() {
+    cd "$ROOT/core"
+    SYNC_API_PORT="${SYNC_API_PORT:-18000}" docker compose -p core up -d "$@"
+    edge edge-cmd command "${CMD_OPS_API_PORT:-18080}" "${CMD_SYNCD_PORT:-18081}" "" "$@"
+    for i in $(seq 1 "$RESPONDERS"); do
+        edge "edge-resp-$i" responder "$((18100 + i))" "$((18200 + i))" \
+            "http://syncd.edge-cmd:8000" "$@"
+    done
+    if [[ "${HOSPITAL:-0}" == 1 ]]; then
+        edge edge-hosp hospital "${HOSP_OPS_API_PORT:-18301}" "${HOSP_SYNCD_PORT:-18401}" "" "$@"
+    fi
+}
+
+# Return only when every node answers, so the next command can use them.
+wait_for() {
+    local port tries
+    for port in "$@"; do
+        tries=0
+        until curl -sf -o /dev/null "http://127.0.0.1:$port/health"; do
+            tries=$((tries + 1))
+            if [[ "$tries" -ge 120 ]]; then
+                echo "Nothing answers on port $port. Look at the containers with: docker ps -a" >&2
+                exit 1
+            fi
+            sleep 0.5
+        done
+    done
+}
 
 if ! docker network inspect "$NETWORK_NAME" >/dev/null 2>&1; then
-    echo "Creating external network $NETWORK_NAME..."
-    docker network create "$NETWORK_NAME"
+    docker network create "$NETWORK_NAME" >/dev/null
 fi
 
-cd "$(dirname "$0")/.."
-ROOT="$(pwd)"
+# The databases come first: the command edge's syncd stops if it starts before
+# its tables exist.
+echo "Starting the databases..."
+start postgres
+"$ROOT/scripts/run-migrations.sh"
 
-echo "Starting core stack..."
-cd "$ROOT/core"
-SYNC_API_PORT="${SYNC_API_PORT:-18000}" docker compose -p core up -d ${BUILD:+--build}
-
-echo "Starting command edge..."
-cd "$ROOT/edge"
-EDGE_ROLE=command \
-COMPOSE_PROJECT_NAME=edge-cmd \
-COMMAND_PEER_URL="" \
-CORE_BASE_URL="http://sync-api.core:8000" \
-OPS_API_PORT="${CMD_OPS_API_PORT:-18080}" \
-SYNCD_PORT="${CMD_SYNCD_PORT:-18081}" \
-docker compose -p edge-cmd up -d ${BUILD:+--build}
-
+echo "Starting the services..."
+start ${BUILD:+--build}
+wait_for "${SYNC_API_PORT:-18000}" "${CMD_OPS_API_PORT:-18080}" "${CMD_SYNCD_PORT:-18081}"
 for i in $(seq 1 "$RESPONDERS"); do
-    echo "Starting responder edge $i..."
-    EDGE_ROLE=responder \
-    COMPOSE_PROJECT_NAME="edge-resp-$i" \
-    COMMAND_PEER_URL="http://syncd.edge-cmd:8000" \
-    CORE_BASE_URL="http://sync-api.core:8000" \
-    OPS_API_PORT="$((18100 + i))" \
-    SYNCD_PORT="$((18200 + i))" \
-    docker compose -p "edge-resp-$i" up -d ${BUILD:+--build}
+    wait_for "$((18100 + i))" "$((18200 + i))"
 done
 
 HOSPITAL_NOTE=""
 if [[ "${HOSPITAL:-0}" == 1 ]]; then
-    echo "Starting hospital edge..."
-    EDGE_ROLE=hospital \
-    COMPOSE_PROJECT_NAME=edge-hosp \
-    COMMAND_PEER_URL="" \
-    CORE_BASE_URL="http://sync-api.core:8000" \
-    OPS_API_PORT="${HOSP_OPS_API_PORT:-18301}" \
-    SYNCD_PORT="${HOSP_SYNCD_PORT:-18401}" \
-    docker compose -p edge-hosp up -d ${BUILD:+--build}
-    HOSPITAL_NOTE="1 hospital edge, "
+    wait_for "${HOSP_OPS_API_PORT:-18301}" "${HOSP_SYNCD_PORT:-18401}"
+    HOSPITAL_NOTE=" and the hospital (http://127.0.0.1:${HOSP_OPS_API_PORT:-18301})"
 fi
-
-echo "Up: 1 core, 1 command edge, $RESPONDERS responder edges, ${HOSPITAL_NOTE}network=$NETWORK_NAME"
+echo "Up: the centre, $RESPONDERS ambulance(s) (http://127.0.0.1:18101 is the first)$HOSPITAL_NOTE."

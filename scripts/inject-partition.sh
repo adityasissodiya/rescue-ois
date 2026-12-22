@@ -1,47 +1,27 @@
 #!/usr/bin/env bash
-# inject-partition.sh - partition injection for the evaluation harness.
+# inject-partition.sh - cut one link of the running prototype for a while.
 #
 # Usage:
-#   ./scripts/inject-partition.sh wan 60      # cut ONLY the command-to-core backhaul for 60s
-#   ./scripts/inject-partition.sh mesh 60     # detach a responder edge from the network for 60s
-#   ./scripts/inject-partition.sh cmd 60      # detach the COMMAND edge from the network for 60s
+#   ./scripts/inject-partition.sh mesh 60     # the ambulance is offline for 60 s
+#   ./scripts/inject-partition.sh wan 60      # the command edge cannot reach the core for 60 s
+#   ./scripts/inject-partition.sh cmd 60      # the command edge is offline for 60 s
 #
-# Three partition models, deliberately different:
+# The three cuts work differently, on purpose:
 #
-#   wan  - Surgical command-core WAN cut. Drops traffic between the command
-#          syncd and the regional core sync-api ONLY, using tc on the command
-#          syncd's eth0 (CAP_NET_ADMIN is already granted for the netem
-#          harness). The command edge keeps reaching its local Postgres and
-#          all responder edges throughout; only the backhaul link is down.
-#          This matches the V-F claim ("command-core WAN recovery only;
-#          responder-command and incident-journal paths remain available").
-#          A previous version used `docker network disconnect`, which also
-#          severed the command edge from its own Postgres and from every
-#          responder -- not a WAN partition. See git history.
+#   mesh - Detaches an ambulance's syncd from the network. The crew can still save
+#          entries, because ops-api and the database stay connected; nothing
+#          leaves the ambulance. RESPONDER_INDEX picks the ambulance (default 1).
 #
-#   mesh - Full detach of a responder edge from the bridge via
-#          `docker network disconnect`. Used by the command-local isolation
-#          harness, where the only requirement is that the responder syncd is
-#          unreachable from the command edge; the responder is not written to
-#          while isolated, so a full detach does not distort that measurement.
+#   wan  - Drops only the traffic between the command edge's syncd and the core,
+#          with tc on the syncd's eth0. The command edge still reaches its own
+#          database and the ambulances.
 #
-#   cmd  - Full detach of the COMMAND edge from the bridge. This is the
-#          primitive the two-edge fenced-promotion experiment needs: it
-#          isolates the incumbent command so a responder can be promoted
-#          around it, and so the incumbent's behaviour while unreachable
-#          (continuing to accept locally, then being refused on rejoin) can be
-#          measured rather than asserted.
+#   cmd  - Detaches the command edge's syncd from the network. This also cuts it off
+#          from its own database, which it reaches over the same network. Use `wan`
+#          to cut only the link to the core.
 #
-#          Note this severs the command edge from its own Postgres as well,
-#          because that container is reached over the same bridge. That is the
-#          intended semantics here -- a vehicle that has driven out of range
-#          loses every peer at once -- but it is why `wan` exists separately:
-#          `wan` cuts only the backhaul and deliberately leaves local storage
-#          reachable. Do not use `cmd` to measure backhaul-only recovery.
-#
-# Emits structured audit events to $RESCUE_OIS_PARTITION_AUDIT_PATH
-# (default partition_audit.jsonl). These records are intentionally separate
-# from the canonical evaluation metrics stream.
+# Each cut writes two lines to $RESCUE_OIS_PARTITION_AUDIT_PATH (default
+# partition_audit.jsonl): when it started, and when it ended.
 
 set -euo pipefail
 

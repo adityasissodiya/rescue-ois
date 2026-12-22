@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# dev-down.sh - tear down core, command edge, all responder edges, and the hospital edge.
+# dev-down.sh - stop every node of the prototype and delete its test data.
 
 set -euo pipefail
 
@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 
 cd "$ROOT/edge"
-for proj in $(docker compose ls --format json 2>/dev/null | python3 -c '
+for proj in $(docker compose ls -a --format json 2>/dev/null | python3 -c '
 import json, sys
 for p in json.load(sys.stdin):
     if p["Name"].startswith("edge-resp-") or p["Name"] in ("edge-cmd", "edge-hosp"):

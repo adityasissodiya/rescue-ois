@@ -26,8 +26,7 @@ rather than committed under this edge's own tenure. Rows this edge accepts
 after promotion carry its real epoch, so the journal records where authority
 changed hands.
 
-This module replaces the core-to-edge replication that ``pull.py`` previously
-only claimed to perform.
+The hospital reader (hospital.py) uses ``insert_page`` and ``PAGE_LIMIT``.
 """
 
 from __future__ import annotations

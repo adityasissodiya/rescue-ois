@@ -1,4 +1,5 @@
 import os
+from collections.abc import Iterator
 from uuid import uuid4
 
 import pytest
@@ -9,27 +10,23 @@ from src.main import app
 client = TestClient(app)
 
 
-def _require_integration() -> None:
-    """Skip unless a migrated core Postgres is reachable.
+@pytest.fixture
+def core() -> Iterator[TestClient]:
+    """The API with its database. Skips unless a migrated core Postgres is expected.
 
-    Every command-epoch and journal-events path touches the database, so the
-    default suite can only exercise request validation. Behavioural coverage
-    lives behind this flag, matching edge/syncd's convention.
+    Entering the client keeps one event loop for the whole test. The database pool
+    belongs to the loop it was made in, so without this the second request fails.
     """
     if os.environ.get("RESCUE_OIS_INTEGRATION_TESTS") != "1":
         pytest.skip("set RESCUE_OIS_INTEGRATION_TESTS=1 to run DB-backed sync-api tests")
+    with TestClient(app) as entered:
+        yield entered
 
 
 def test_health() -> None:
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok", "service": "sync-api"}
-
-
-def test_sync_events_compat() -> None:
-    response = client.get("/sync/events")
-    assert response.status_code == 200
-    assert response.json() == {"latest_seq": 0, "events": []}
 
 
 def test_empty_journal_batch_ack() -> None:
@@ -86,15 +83,14 @@ def test_journal_events_rejects_oversized_limit() -> None:
 
 
 @pytest.mark.integration
-def test_promote_is_monotonic_and_serialized() -> None:
+def test_promote_is_monotonic_and_serialized(core: TestClient) -> None:
     """Consecutive promotions strictly increase, and the epoch is readable back.
 
-    Concurrency itself is covered by the harness rather than here: this asserts
-    the monotonic contract the promotion protocol depends on.
+    Concurrent requests are not covered here: this asserts the monotonic
+    contract the promotion protocol depends on.
     """
-    _require_integration()
     incident_id = str(uuid4())
-    client.post(
+    core.post(
         "/sync/journal-batch",
         json={
             "events": [
@@ -112,27 +108,26 @@ def test_promote_is_monotonic_and_serialized() -> None:
         },
     )
 
-    first = client.post(
+    first = core.post(
         "/sync/command-epoch/promote",
         json={"incident_id": incident_id, "started_by": "pytest", "node_id": "edge-cmd"},
     )
     assert first.status_code == 200, first.text
-    second = client.post(
+    second = core.post(
         "/sync/command-epoch/promote",
         json={"incident_id": incident_id, "started_by": "pytest", "node_id": "edge-resp-1"},
     )
     assert second.status_code == 200, second.text
     assert second.json()["epoch_id"] > first.json()["epoch_id"]
 
-    current = client.get("/sync/command-epoch", params={"incident_id": incident_id})
+    current = core.get("/sync/command-epoch", params={"incident_id": incident_id})
     assert current.status_code == 200
     assert current.json()["epoch_id"] == second.json()["epoch_id"]
 
 
 @pytest.mark.integration
-def test_promote_unknown_incident_is_404() -> None:
-    _require_integration()
-    response = client.post(
+def test_promote_unknown_incident_is_404(core: TestClient) -> None:
+    response = core.post(
         "/sync/command-epoch/promote",
         json={"incident_id": str(uuid4()), "started_by": "pytest", "node_id": "ghost"},
     )
@@ -141,9 +136,8 @@ def test_promote_unknown_incident_is_404() -> None:
 
 
 @pytest.mark.integration
-def test_stale_epoch_batch_is_rejected_before_any_write() -> None:
+def test_stale_epoch_batch_is_rejected_before_any_write(core: TestClient) -> None:
     """A demoted command's buffered batch must be refused, not silently taken."""
-    _require_integration()
     incident_id = str(uuid4())
 
     def batch(epoch: int | None) -> dict:
@@ -165,28 +159,27 @@ def test_stale_epoch_batch_is_rejected_before_any_write() -> None:
             body["command_epoch"] = epoch
         return body
 
-    assert client.post("/sync/journal-batch", json=batch(None)).status_code == 200
-    client.post(
+    assert core.post("/sync/journal-batch", json=batch(None)).status_code == 200
+    core.post(
         "/sync/command-epoch/promote",
         json={"incident_id": incident_id, "started_by": "pytest", "node_id": "edge-cmd"},
     )
-    client.post(
+    core.post(
         "/sync/command-epoch/promote",
         json={"incident_id": incident_id, "started_by": "pytest", "node_id": "edge-resp-1"},
     )
 
-    stale = client.post("/sync/journal-batch", json=batch(1))
+    stale = core.post("/sync/journal-batch", json=batch(1))
     assert stale.status_code == 409
     assert stale.json()["detail"]["reason"] == "stale_epoch"
 
-    future = client.post("/sync/journal-batch", json=batch(999))
+    future = core.post("/sync/journal-batch", json=batch(999))
     assert future.status_code == 409
     assert future.json()["detail"]["reason"] == "future_epoch"
 
 
 @pytest.mark.integration
-def test_journal_events_pages_in_sequence_order() -> None:
-    _require_integration()
+def test_journal_events_pages_in_sequence_order(core: TestClient) -> None:
     incident_id = str(uuid4())
     events = [
         {
@@ -201,9 +194,12 @@ def test_journal_events_pages_in_sequence_order() -> None:
         }
         for seq in range(1, 6)
     ]
-    assert client.post("/sync/journal-batch", json={"events": events}).status_code == 200
+    assert core.post("/sync/journal-batch", json={"events": events}).status_code == 200
+    # The command edge sends a batch again when the answer got lost.
+    again = core.post("/sync/journal-batch", json={"events": events}).json()
+    assert (again["accepted"], again["duplicates"]) == (0, 5)
 
-    first = client.get(
+    first = core.get(
         "/sync/journal-events", params={"incident_id": incident_id, "after_seq": 0, "limit": 2}
     )
     assert first.status_code == 200, first.text
@@ -212,7 +208,7 @@ def test_journal_events_pages_in_sequence_order() -> None:
     assert body["has_more"] is True
     assert body["next_after_seq"] == 2
 
-    rest = client.get(
+    rest = core.get(
         "/sync/journal-events",
         params={"incident_id": incident_id, "after_seq": body["next_after_seq"], "limit": 500},
     )

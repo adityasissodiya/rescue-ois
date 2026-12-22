@@ -2,13 +2,12 @@
 
 The integration tests drive the Docker stack. edge-resp-1 is the ambulance,
 edge-cmd and core are the ambulance service's centre, and edge-hosp is the
-hospital. They are opt-in (RESCUE_OIS_INTEGRATION_TESTS=1), rebuild the images,
-and need either no running stack or one started with HOSPITAL=1.
+hospital. They are opt-in (RESCUE_OIS_INTEGRATION_TESTS=1), rebuild the images
+and start the stack themselves.
 """
 
 from __future__ import annotations
 
-import os
 import time
 import uuid
 from collections.abc import Callable
@@ -21,60 +20,23 @@ from src.outbox import RECORD_FINISHED
 from src.push import BATCH_SIZE
 
 from .test_partition_and_boundary_visibility import (
-    EDGE_DB,
+    HOSP_OPS,
     RESP_OPS,
-    _core_schema_present,
     _count,
     _http_json,
-    _psql,
     _require_integration,
     _run,
-    _wait_for_http,
-    _wait_for_psql,
+    _start_stack,
 )
 
-HOSP_OPS = os.environ.get("HOSP_OPS", "http://127.0.0.1:18301")
 AMBULANCE_DB = "edge-resp-1-postgres-1"
-EDGE_DBS = ("edge-cmd-postgres-1", AMBULANCE_DB, "edge-hosp-postgres-1")
 CORE_SYNC_API = "core-sync-api-1"
 
 
 def test_entries_are_not_held_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
-    """The existing experiments rely on every entry being sent at once."""
+    """Without the setting, every entry is sent at once."""
     monkeypatch.delenv("HOLD_UNTIL_FINISHED", raising=False)
     assert Settings().hold_until_finished is False
-
-
-def _start_stack(*, hold: bool) -> None:
-    def dev_up() -> None:
-        _run(
-            ["./scripts/dev-up.sh"],
-            env={
-                **os.environ,
-                "RESPONDERS": "1",
-                "HOSPITAL": "1",
-                "BUILD": "1",
-                "HOLD_UNTIL_FINISHED": "true" if hold else "false",
-            },
-        )
-
-    dev_up()
-    _wait_for_psql("core-postgres-1", "rescue_ois")
-    for container in EDGE_DBS:
-        _wait_for_psql(container, EDGE_DB)
-    if not _core_schema_present():
-        _run(["./scripts/run-migrations.sh", "core"])
-    migrated = {
-        _psql(container, EDGE_DB, "SELECT to_regclass('hospital.records') IS NOT NULL") == "t"
-        for container in EDGE_DBS
-    }
-    if migrated == {True, False}:
-        pytest.fail("only some edge databases are migrated; run ./scripts/dev-down.sh first")
-    if migrated == {False}:
-        _run(["./scripts/run-migrations.sh", "edge"])
-        dev_up()  # the command's syncd stops when it starts before its tables exist
-    for url in (RESP_OPS, HOSP_OPS):
-        _wait_for_http(f"{url}/health")
 
 
 def _write(record: str, event_type: str, index: int = 0) -> None:

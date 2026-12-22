@@ -1,7 +1,7 @@
 [project]
 name = "sync-api"
 version = "0.1.0"
-description = "Core sync API consumed by edge syncd: master baseline, incident bootstrap, tile/package serving."
+description = "The centre's API: takes in journal batches, serves them page by page, and issues command epochs."
 requires-python = ">=3.12"
 dependencies = [
     "fastapi",

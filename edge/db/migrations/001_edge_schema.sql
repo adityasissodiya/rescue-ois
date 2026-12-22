@@ -1,10 +1,8 @@
 -- 001_edge_schema.sql
--- Edge K430 database schemas. Cache holds replicated master subset, incident
--- holds the live journal (command role only), outbox holds field edits queued
--- for forwarding.
+-- Edge database schemas. incident holds the journal, outbox holds the entries
+-- queued for forwarding.
 
 CREATE EXTENSION IF NOT EXISTS postgis;
 
-CREATE SCHEMA IF NOT EXISTS cache;
 CREATE SCHEMA IF NOT EXISTS incident;
 CREATE SCHEMA IF NOT EXISTS outbox;

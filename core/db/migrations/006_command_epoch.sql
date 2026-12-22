@@ -15,7 +15,7 @@
 -- this tier. The edge-local table becomes a cache/fallback for when core is
 -- unreachable at startup; see edge/syncd/src/accept.py.
 --
--- Authority transfer remains operator-initiated (ADR-0004). This table records
+-- Authority transfer remains operator-initiated. This table records
 -- which tenure is current; it does not decide who should hold it.
 
 CREATE TABLE IF NOT EXISTS master.command_epoch (

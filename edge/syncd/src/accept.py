@@ -26,13 +26,9 @@ Resolution order for an incident's epoch is deliberately narrow:
 3. the edge-local ``incident.current_epoch`` view -- used when core returns
    404 (no epoch ever issued for this incident) or is unreachable.
 
-Step 3 is not merely a convenience. Falling back on 404 keeps the existing
-single-edge fencing experiment (``scripts/evaluate-fenced-promotion.py``)
-measuring exactly what it measured before: that harness mutates the local
-command_epoch table and restarts syncd, never promoting at core, so core has
-no epoch for its incident and the local table remains in control. Making core
-unconditionally authoritative would have silently turned that harness into a
-no-op and invalidated the paper's measured fenced-promotion result.
+Falling back on 404 lets a single command edge work without ever promoting at
+core: core then has no epoch for the incident, and the local table remains in
+control.
 
 Falling back when core is *unreachable* is the availability half of the same
 trade-off: a command edge that has lost its backhaul must keep accepting

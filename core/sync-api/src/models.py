@@ -28,8 +28,7 @@ class JournalBatch(BaseModel):
     # holding command_epoch: an epoch number alone does not establish who may
     # write, so without this two edges at the same epoch both pass.
     # Optional for backward compatibility, and only as trustworthy as the
-    # transport -- the emulation uses unauthenticated identifiers (see the
-    # paper's non-claims on WireGuard/mTLS).
+    # transport: the prototype has no login checks.
     node_id: str | None = None
 
 
@@ -59,12 +58,3 @@ class JournalEventsResponse(BaseModel):
     events: list[IncidentEvent]
     next_after_seq: int
     has_more: bool
-
-
-class BootstrapResponse(BaseModel):
-    incident_id: UUID
-    aoi_geojson: dict
-    plan_ids: list[str]
-    hazard_ids: list[str]
-    manifest_sha256: str
-    last_event_seq: int
