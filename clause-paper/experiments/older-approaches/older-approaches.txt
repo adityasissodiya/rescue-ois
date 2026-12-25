@@ -1,0 +1,16 @@
+Release 0.13.0: 22 clauses are announced as checked in the negotiation. By the source code, 2 of these checks look at something.
+  declared  calls 22 checked: 2 rightly, 20 wrongly; real checks not named: 0
+  by kind   calls  5 checked: 2 rightly,  3 wrongly; real checks not named: 0; not named at all: 17
+            wrongly: UsagePurpose (permission), AffiliatesRegion (permission), AffiliatesRegion (prohibition)
+  by test   calls  2 checked: 2 rightly,  0 wrongly; real checks not named: 0
+
+Release 0.12.4: 27 clauses are announced as checked in the negotiation. By the source code, 2 of these checks look at something.
+  declared  calls 27 checked: 2 rightly, 25 wrongly; real checks not named: 0
+  by kind   calls  5 checked: 2 rightly,  3 wrongly; real checks not named: 0; not named at all: 22
+            wrongly: UsagePurpose (permission), AffiliatesRegion (permission), AffiliatesRegion (prohibition)
+  by test   calls  2 checked: 2 rightly,  0 wrongly; real checks not named: 0
+
+Release 0.13.0, 32 different contracts on two complete connectors: 8 fail although nobody broke them (1.a, 1.b.i, 1.b.ii, 19, 20, 21, B, C).
+  declared  no place for such a warning: 0 of 8
+  by kind   no place for such a warning: 0 of 8
+  by test   warns of 8 of 8, false alarms: 0
