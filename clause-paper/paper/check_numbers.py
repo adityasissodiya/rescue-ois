@@ -26,6 +26,7 @@ docs = "public documents, read with care"; trust, asked = "connector's preview, 
 today, facts, both, other = (E[k] for k in ("preview of today", "preview + facts", "preview + facts + effect", "facts and effect of the other release"))
 d = lambda r: three(r, "deadlines: "); c = lambda r: three(r, "contracts: "); yes = {"yes": "delivered", "no": "refused"}
 Z = {r["reader"]: r for r in load("what-each-entry-adds/other-solutions.csv")}; z = lambda k: tuple(int(Z[k][f"{x}: {y}"]) for x in ("deadlines", "contracts") for y in ("right", "wrong")); names, listed, trial = z("names trusted"), z("correct list of checked clauses"), z("dry run")
+ran = [int(r["runs"]) for v in (new, old) for r in load(f"complete-connectors/results/observed-{v}.csv") if r["contract"] in on_new]; thrice = [x for x in ran if x == 3]; assert len(ran) == len(F) and set(ran) == {1, 3}
 nine = lambda file, reader: {(r["release"], r["contract"]) for r in load(file) if r["reader"] == reader and r["verdict"] == "wrong"}; ends = [r["observed on two complete connectors"] for r in F]; early8 = three(W["installed connector, asked 8 hours before the signature"])
 entry = {(r["release"], r["moment"]): r for r in load("deadlines/four-entries.csv") if r["clause"] == "DataUsageEndDurationDays"}; table_right, table_other = three(T["table for the installed release"]), three(T["table for the other release"]); banned = sum(r == "prohibition" for r, _ in forms)
 # the text also says that these things are the same, so they must be
@@ -49,6 +50,7 @@ rules = [
  f"of the {n(new, 'negotiation', 'named')} functions that the newer release names for the negotiation, they expect a no only from the {n(new, 'negotiation', 'look')} that look at a fact",
  f"The first set has {situations} situations with deadlines: four clauses, at the start of a delivery and while it runs, in two releases", f"({answers} answers in total)",
  f"The second set has {len(F)} test cases with whole contracts on complete connectors: {len(on_new)} contracts with the newer release, and {len(on_old)} of them also with the older one. They cover {len(covered)} of the {len(types)} types of clauses; the other {words[len(types) - len(covered)]} only decide",
+ f"{len(thrice)} cases ran three times, the others once",
  f"In {ends.count('agreed, keeps running')} cases, the delivery went on; {ends.count('refused in the negotiation')} contracts were refused, and {ends.count('agreed, started, then ended by the monitor')} deliveries were ended",
  f"Today's preview settles only {d(today)[0]} of the {situations} situations", f"Who trusts the names of the functions gets {names[1]} wrong. With the facts, all {d(facts)[0]} are right",
  f"the facts alone get {c(facts)[1]} of the {len(F)} cases wrong: {len(bans)} contain a ban and {len(wrong) - len(bans)} says ``no end date''. With the effect, all {c(both)[0]} are right",
