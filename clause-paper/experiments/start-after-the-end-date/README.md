@@ -23,3 +23,25 @@ All three are signed before END. The test waits until three seconds after END, a
 | `control-2036` | starts, keeps running | starts, keeps running | the same text in both releases |
 
 **Fair play.** The newer release does the right thing. The older one says in its source code that this check is a placeholder. The point is not that one release is bad. The point is that the preview of the start does not show the difference.
+
+## Result
+
+25 December 2026, 15:15 to 15:26 UTC, three pairs of runs. In each pair both releases got the same contracts with the same end date. `python3 compare.py` repeats the comparison from the logs, `results/observed.csv` has the details.
+
+| Contract | 0.12.4 | 0.13.0 |
+|---|---|---|
+| `use-until-END` | starts and keeps running. The partner reads the data | never starts. The partner gets nothing |
+| `delivery-until-END` | starts and keeps running. The partner reads the data | never starts. The partner gets nothing |
+| `control-2036` | starts and keeps running. The partner reads the data | starts and keeps running. The partner reads the data |
+
+**All six outcomes are as predicted, in all three pairs of runs.**
+
+**The step "the partner reads the data" is newer.** In the first two pairs the test stopped at the state of the delivery. For the third pair the partner also asks for the data, with its own prediction (`predicted-reading.csv`, committed before that run). All six answers are as predicted. In release 0.13.0 no request for one of the two refused contracts reached the provider's data.
+
+**One prediction was not right as it was written.** I predicted "the same text" for the preview of the start. The text differs in three points of form: the list of name spaces at the top, brackets around a list with a single entry, and the technical name of a helper, which is new after every start of the program. What the preview says about the clauses is the same: the same functions with the same values, no clause left out, no reason given. `results/previews.txt` shows text and content side by side. In the engine alone the text is the same word for word (`after-the-second-review/results/same-preview.txt`).
+
+**For the negotiation and for the running delivery, the content of the previews differs too.** So the example holds for the start of a delivery, and only for that.
+
+**What the partner reads when the start is refused** (0.13.0): "Cannot process TransferRequestMessage because agreement not found or not valid". The message names neither the clause nor the date. The connector uses the same words if there is no such contract at all (EDC 0.17.0, `TransferProcessProtocolServiceImpl.java`, lines 264 and 276). The provider's own log has the same sentence and no more.
+
+**Limits.** One connector in two releases, side by side. No running system was upgraded. Both connectors of a pair have the same release. The log of the program is in `results/console/`.

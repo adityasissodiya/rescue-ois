@@ -1,0 +1,21 @@
+281 test files in the project, 20 clause forms with a function that always gives the same answer
+
+20 files are the small tests of single functions. makers-own-tests/ counts what they expect: never a no.
+
+4 other files mention one of these clauses:
+  edc-extensions/cx-policy/src/test/java/org/eclipse/tractusx/edc/policy/cx/validator/AtomicConstraintValidatorTest.java
+      clauses: UsagePurpose
+      calls of evaluate(...): 0
+  edc-extensions/dcp/cx-dcp/src/test/java/org/eclipse/tractusx/edc/iam/dcp/cx/scope/CxCredentialScopeExtractorTest.java
+      clauses: UsagePurpose
+      calls of evaluate(...): 0
+  edc-tests/e2e/policy-tests/src/test/java/org/eclipse/tractusx/edc/tests/policy/PolicyDefinitionEndToEndTest.java
+      clauses: AffiliatesBpnl, AffiliatesRegion, ConfidentialInformationMeasures, ConfidentialInformationSharing, ContractReference, ContractTermination, DataFrequency, ExclusiveUsage, JurisdictionLocation, JurisdictionLocationReference, Liability, Precedence, UsagePurpose, VersionChanges, Warranty, WarrantyDefinition, WarrantyDurationMonths
+      calls of evaluate(...): 0
+  edc-tests/e2e-fixtures/src/testFixtures/java/org/eclipse/tractusx/edc/tests/helpers/PolicyHelperFunctions.java
+      clauses: UsagePurpose
+      calls of evaluate(...): 0
+
+Notes of the makers about a refused start:
+  edc-tests/e2e/dcp-tests/src/test/java/org/eclipse/tractusx/edc/tests/transfer/AbstractDcpConsumerPullTest.java:145
+      // TODO: Add test for transfer process with a contract policy that is not fulfilled

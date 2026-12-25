@@ -6,6 +6,8 @@
 | `complete-connectors/` | The same contracts between two complete connectors that exchange messages | Done on 25 December 2026. 32 of 32 contracts as predicted on 0.13.0, 4 of 4 on 0.12.4 |
 | `older-approaches/` | What the marking rules of older designs would have said about the same clauses | Done. A calculation on the saved results |
 | `makers-own-tests/` | Which of the announced checks the makers themselves test with an answer that must be no | Done. Reads the source code and runs nothing |
+| `after-the-second-review/` | Repeats the technical points of a second review: two contracts for which our sketch of the clause record is wrong, which code gives the answers, and where the previews of both releases are the same | Done. `./run.sh` repeats it in about half a minute |
+| `start-after-the-end-date/` | The same contract with an end date, on two complete connectors of each release. The partner asks for the data after that date | Done on 25 December 2026. Three pairs of runs, all outcomes as predicted. One remark on the text of the preview |
 
 ## Engine only
 
@@ -18,7 +20,7 @@ Expected last line: `all 8 files are the same as the saved results`. It needs Ja
 
 - `results/summary.csv` and `announced-or-real.csv`: what the connector announces, and what it does. The basis for Table 1.
 - `results/contracts.csv`: our 27 test contracts, for both releases, and for the new one after the two repairs.
-- `results/record-examples.txt`: the clause record of contracts A to D. The basis for the figure in section 5.
+- `results/record-examples.txt`: the clause record of contracts A to D. The basis for the figure in section 5. **The sketch asks at two fixed dates only and is wrong for some other end dates, see `after-the-second-review/`.**
 - `results/answers-*.csv`: all single answers with the reasons that the engine gives.
 - `official_examples.py`: turns the five worked examples of the official guidance into contracts. The guidance is protected, so the script reads it from the public repository. Its first lines say how.
 - `python3 run_all.py --contract my-contract.json` shows the clause record for any contract.

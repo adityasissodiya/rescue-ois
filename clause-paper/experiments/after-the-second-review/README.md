@@ -37,6 +37,14 @@ For the negotiation and for the running delivery the previews differ between the
 
 `start-after-the-end-date/` repeats the case with two complete connectors.
 
+## 4. Do other tests of the makers ask these functions?
+
+`other_tests.py` goes through all test files of release 0.13.0. Result: `results/other-tests-of-the-makers.txt`. It needs the released source code, so `run.sh` does not start it: `python3 other_tests.py <folder of the source code>`.
+
+`makers-own-tests/` had only counted the small test that belongs to each function. The reviewer rightly said that this cannot rule out other tests. **Of all 281 test files, four others mention one of the clauses, and none of them asks a function for its answer.** The search goes by names. A test that reaches a function in a roundabout way, without naming the clause, would be missed.
+
+At the place where a refused start of a delivery would be tested, the makers left a note that this test is still to be added.
+
 ## Who did what
 
-The reviewer proposed the cases of check 1, the remark about shared code, and the comparison of one function name between the releases. Ours: reading the compiled code of all 20 functions, and the comparison of the complete previews for all four deadlines.
+The reviewer proposed the cases of check 1, the remark about shared code, and the comparison of one function name between the releases. Ours: reading the compiled code of all 20 functions, the comparison of the complete previews for all four deadlines, and the search through all tests.

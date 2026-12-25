@@ -1,5 +1,6 @@
-"""Compares the logs in results/ with predicted.csv, and the previews of both releases with each other.
+"""Compares the logs in results/ with predicted.csv and predicted-reading.csv, and the previews of both releases with each other.
 Usage: python3 compare.py        Writes results/observed.csv and results/previews.txt. Exit code 1 if an outcome differs from the prediction.
+The partner tries to read the data in the third pair of runs only. The step was added after the first two pairs, with its own prediction.
 
 The previews are compared twice. "Text": exactly as the connector's interface returns them, as the prediction says.
 "Content": without three things of form, which are listed in previews.txt: the list of name spaces (@context), brackets around a list with
@@ -9,12 +10,14 @@ from collections import defaultdict
 from pathlib import Path
 here = Path(__file__).resolve().parent; releases = ("0.12.4", "0.13.0"); phases = {"transfer.process": "start of the delivery", "contract.negotiation": "negotiation", "policy.monitor": "while the delivery runs"}
 predicted = {r["contract"]: r for r in csv.DictReader((here / "predicted.csv").open())}
-seen, reason, preview, runs = defaultdict(list), defaultdict(set), {}, defaultdict(list)
+reading = {r["contract"]: r for r in csv.DictReader((here / "predicted-reading.csv").open())}
+seen, reads, reason, preview, runs = defaultdict(list), defaultdict(list), defaultdict(set), {}, defaultdict(list)
 for v in releases:
     end = None
     for r in csv.DictReader((here / "results" / f"start-after-the-end-date-{v}.tsv").open(), delimiter="\t", quoting=csv.QUOTE_NONE):
         if r["event"] == "end date of the contracts": end = r["value"]; runs[end].append(v)        # one end date for each pair of runs
         if r["event"] == "outcome": seen[r["contract"], v].append(r["value"])
+        if r["event"] == "reads the data": reads[r["contract"], v].append(r["value"].split(",")[0])
         if r["event"] in ("delivery", "running delivery") and " because: " in r["value"]:
             t = r["value"].split(" because: ", 1)[1]; reason[r["contract"], v].add(f"{r['side']}: " + ("; ".join(json.loads(t)["reason"]) if t.startswith("{") else t))
         if r["event"].startswith("complete preview for "): preview[end, r["contract"], r["event"].rsplit(" ", 1)[1], v] = json.loads(r["value"])
@@ -35,9 +38,10 @@ for v in releases: p = one(ends[0], v); lines.append(f"  {v}: @context = {json.d
 lines += ["", "The content of the preview of use-until-END for the start of the delivery, both releases:", json.dumps(content(preview[ends[-1], "use-until-END", "transfer.process", "0.13.0"]), indent=1)]
 (here / "results" / "previews.txt").write_text("\n".join(lines) + "\n")
 with (here / "results" / "observed.csv").open("w", newline="") as f:
-    w = csv.writer(f); w.writerow(["contract", "release", "predicted", "observed", "runs", "same", "reasons"])
+    w = csv.writer(f); w.writerow(["contract", "release", "predicted", "observed", "runs", "same", "predicted: partner reads the data", "observed: partner reads the data", "runs with this step", "same", "reasons"])
     for c, p in predicted.items():
         for v in releases:
-            o = " / ".join(sorted(set(seen[c, v]))) or "no result"; ok = o == p[v] and len(seen[c, v]) == len(runs); bad += not ok; w.writerow([c, v, p[v], o, len(seen[c, v]), "yes" if ok else "NO", " | ".join(sorted(reason[c, v]))])
-            print(f"{c:20}{v}  {'as predicted' if ok else 'DIFFERENT'} in {len(seen[c, v])} runs: {o}"); [print(f"{'':28}{x[:300]}") for x in sorted(reason[c, v])]
+            o = " / ".join(sorted(set(seen[c, v]))) or "no result"; ok = o == p[v] and len(seen[c, v]) == len(runs); d = " / ".join(sorted(set(reads[c, v]))) or "not tried"; ok2 = d == reading[c][v]; bad += (not ok) + (not ok2)
+            w.writerow([c, v, p[v], o, len(seen[c, v]), "yes" if ok else "NO", reading[c][v], d, len(reads[c, v]), "yes" if ok2 else "NO", " | ".join(sorted(reason[c, v]))])
+            print(f"{c:20}{v}  {'as predicted' if ok else 'DIFFERENT'} in {len(seen[c, v])} runs: {o}. Partner reads the data: {d} ({'as predicted' if ok2 else 'DIFFERENT'}, {len(reads[c, v])} run)"); [print(f"{'':28}{x[:300]}") for x in sorted(reason[c, v])]
 print(); print("\n".join(lines[:16])); sys.exit(1 if bad else 0)

@@ -1,7 +1,7 @@
-contract,release,predicted,observed,runs,same,reasons
-use-until-END,0.12.4,"starts, keeps running","starts, keeps running",1,yes,
-use-until-END,0.13.0,never starts,never starts,1,yes,consumer: Cannot process TransferRequestMessage because agreement not found or not valid
-delivery-until-END,0.12.4,"starts, keeps running","starts, keeps running",1,yes,
-delivery-until-END,0.13.0,never starts,never starts,1,yes,consumer: Cannot process TransferRequestMessage because agreement not found or not valid
-control-2036,0.12.4,"starts, keeps running","starts, keeps running",1,yes,
-control-2036,0.13.0,"starts, keeps running","starts, keeps running",1,yes,
+contract,release,predicted,observed,runs,same,predicted: partner reads the data,observed: partner reads the data,runs with this step,same,reasons
+use-until-END,0.12.4,"starts, keeps running","starts, keeps running",3,yes,yes,yes,1,yes,
+use-until-END,0.13.0,never starts,never starts,3,yes,no,no,1,yes,consumer: Cannot process TransferRequestMessage because agreement not found or not valid
+delivery-until-END,0.12.4,"starts, keeps running","starts, keeps running",3,yes,yes,yes,1,yes,
+delivery-until-END,0.13.0,never starts,never starts,3,yes,no,no,1,yes,consumer: Cannot process TransferRequestMessage because agreement not found or not valid
+control-2036,0.12.4,"starts, keeps running","starts, keeps running",3,yes,yes,yes,1,yes,
+control-2036,0.13.0,"starts, keeps running","starts, keeps running",3,yes,yes,yes,1,yes,

@@ -1,4 +1,4 @@
-1 pairs of runs. In each pair both releases got the same contracts, with the same end date: 2026-12-25T15:17:47Z
+3 pairs of runs. In each pair both releases got the same contracts, with the same end date: 2026-12-25T15:17:47Z, 2026-12-25T15:21:25Z, 2026-12-25T15:24:48Z
 
 contract            preview for               text        content
 use-until-END       start of the delivery     different   the same
@@ -12,8 +12,8 @@ control-2036        negotiation               different   different
 control-2036        while the delivery runs   different   different
 
 What differs in form, although the content is the same (control-2036, start of the delivery):
-  0.12.4: @context = ["https://w3id.org/catenax/2025/9/policy/context.jsonld", {"tx-auth": "https://w3id.org/tractusx/auth/", "@vocab": "https://w3id.org/edc/v0.0.1/ns/",  | a single entry stands without a list | helper = "AgreementRetirementValidator$$Lambda$2100/0x000076e20c9ce690"
-  0.13.0: @context = ["https://w3id.org/edc/connector/management/v2"] | a single entry stands in a list | helper = ["AgreementRetirementValidator$$Lambda/0x0000773ff4aedf60"]
+  0.12.4: @context = ["https://w3id.org/catenax/2025/9/policy/context.jsonld", {"tx-auth": "https://w3id.org/tractusx/auth/", "@vocab": "https://w3id.org/edc/v0.0.1/ns/",  | a single entry stands without a list | helper = "AgreementRetirementValidator$$Lambda$2100/0x000076e20c9ce690" and then "AgreementRetirementValidator$$Lambda$2114/0x0000792bb0a00210" and then "AgreementRetirementValidator$$Lambda$2104/0x00007054f0a08470"
+  0.13.0: @context = ["https://w3id.org/edc/connector/management/v2"] | a single entry stands in a list | helper = ["AgreementRetirementValidator$$Lambda/0x0000773ff4aedf60"] and then ["AgreementRetirementValidator$$Lambda/0x00007c10e4ac1c08"] and then ["AgreementRetirementValidator$$Lambda/0x000077127caedf60"]
 
 The content of the preview of use-until-END for the start of the delivery, both releases:
 {
@@ -61,7 +61,7 @@ The content of the preview of use-until-END for the start of the delivery, both 
        "functionParams": [
         "'https://w3id.org/catenax/2025/9/policy/DataUsageEndDate'",
         "EQ",
-        "'2026-12-25T15:17:47Z'"
+        "'2026-12-25T15:24:48Z'"
        ]
       }
      ]
