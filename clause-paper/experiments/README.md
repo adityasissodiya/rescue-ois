@@ -3,7 +3,9 @@
 | Folder | What it shows | State |
 |---|---|---|
 | `engine-only/` | What the policy engine and the clause checks of the connector answer, without the rest of the connector. Both maintained releases, sources unchanged | Done. `python3 run_all.py` repeats it in a few seconds |
-| `complete-connectors/` | The same contracts between two complete connectors that exchange messages | **Open. This decides what the paper may say** |
+| `complete-connectors/` | The same contracts between two complete connectors that exchange messages | Done on 25 December 2026. 32 of 32 contracts as predicted on 0.13.0, 4 of 4 on 0.12.4 |
+| `older-approaches/` | What the marking rules of older designs would have said about the same clauses | Done. A calculation on the saved results |
+| `makers-own-tests/` | Which of the announced checks the makers themselves test with an answer that must be no | Done. Reads the source code and runs nothing |
 
 ## Engine only
 

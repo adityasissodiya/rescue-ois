@@ -1,0 +1,33 @@
+Checks that release 0.13.0 announces for the negotiation, and the makers' own unit tests of them
+The column 'really' is our own earlier result. yes / no = tests in which the answer must be yes / no
+
+rule         clause                             really                        yes   no
+permission   FrameworkAgreement                 looks at partner and value     10   18
+permission   Membership                         looks at partner and value      2    6
+permission   UsagePurpose                       always yes                      1    0
+permission   ContractReference                  always yes                      1    0
+permission   AffiliatesRegion                   always yes                      0    0
+permission   AffiliatesBpnl                     always yes                      0    0
+permission   DataFrequency                      always yes                      1    0
+permission   VersionChanges                     always yes                      1    0
+permission   ContractTermination                always yes                      1    0
+permission   ConfidentialInformationMeasures    always yes                      1    0
+permission   ConfidentialInformationSharing     always yes                      1    0
+permission   ExclusiveUsage                     always yes                      1    0
+permission   Warranty                           always yes                      1    0
+permission   WarrantyDurationMonths             always yes                      1    0
+permission   WarrantyDefinition                 always yes                      1    0
+permission   Liability                          always yes                      1    0
+permission   JurisdictionLocation               always yes                      1    0
+permission   JurisdictionLocationReference      always yes                      1    0
+permission   Precedence                         always yes                      1    0
+prohibition  AffiliatesRegion                   always no                       1    0
+prohibition  AffiliatesBpnl                     always no                       1    0
+prohibition  UsageRestriction                   always no                       1    0
+
+announced: 22
+  always no                      3 checks | tested with both answers: 0 | only yes: 3 | only no: 0 | no test: 0
+  always yes                    17 checks | tested with both answers: 0 | only yes: 15 | only no: 0 | no test: 2
+  looks at partner and value     2 checks | tested with both answers: 2 | only yes: 0 | only no: 0 | no test: 0
+
+tested with both answers: FrameworkAgreement (looks at partner and value), Membership (looks at partner and value)
