@@ -45,6 +45,16 @@ For the negotiation and for the running delivery the previews differ between the
 
 At the place where a refused start of a delivery would be tested, the makers left a note that this test is still to be added.
 
+## 5. The same names, but how many of the functions look at something?
+
+`same_names_other_checks.py` counts this in the saved results of the engine test. Result: `results/same-names-other-checks.txt`.
+
+**At the start of a delivery, both releases say the same about all 29 clause forms and name the same 24 functions.** In release 0.12.4, 2 of these functions look at something. In release 0.13.0 it is 6. The four others are the deadlines.
+
+Over the whole life of a contract, the preview names 55 functions in the older release and 54 in the newer one. 8 and 16 of them look at something. So the number of named functions says nothing about the number of real checks.
+
+**"Left out" is no clear statement either.** While a delivery runs, release 0.13.0 leaves out the clause on the purpose and the clause "no end date". The first has no effect, the second ends the delivery. An expert could see a difference in the reasons: one is missing for the second clause.
+
 ## Who did what
 
-The reviewer proposed the cases of check 1, the remark about shared code, and the comparison of one function name between the releases. Ours: reading the compiled code of all 20 functions, the comparison of the complete previews for all four deadlines, and the search through all tests.
+The reviewer proposed the cases of check 1, the remark about shared code, and the comparison of one function name between the releases. Ours: reading the compiled code of all 20 functions, the comparison of the complete previews for all four deadlines, the search through all tests, and the count of check 5.

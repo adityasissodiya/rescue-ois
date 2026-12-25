@@ -40,7 +40,12 @@ All three are signed before END. The test waits until three seconds after END, a
 
 **One prediction was not right as it was written.** I predicted "the same text" for the preview of the start. The text differs in three points of form: the list of name spaces at the top, brackets around a list with a single entry, and the technical name of a helper, which is new after every start of the program. What the preview says about the clauses is the same: the same functions with the same values, no clause left out, no reason given. `results/previews.txt` shows text and content side by side. In the engine alone the text is the same word for word (`after-the-second-review/results/same-preview.txt`).
 
-**For the negotiation and for the running delivery, the content of the previews differs too.** So the example holds for the start of a delivery, and only for that.
+**For the other two moments the content of the previews differs too,** so the example holds for the start of a delivery, and only for that:
+
+- *In the negotiation*, the older release names a function for the end date, and this function always says yes. The newer one openly leaves the end date out.
+- *While the delivery runs* it is the other way round. The older release openly leaves the end date out, and the newer one names its function.
+
+So a careful reader of the older preview can learn that the date does not count while a delivery runs. For the start, the same reader would expect a refusal that does not come.
 
 **What the partner reads when the start is refused** (0.13.0): "Cannot process TransferRequestMessage because agreement not found or not valid". The message names neither the clause nor the date. The connector uses the same words if there is no such contract at all (EDC 0.17.0, `TransferProcessProtocolServiceImpl.java`, lines 264 and 276). The provider's own log has the same sentence and no more.
 

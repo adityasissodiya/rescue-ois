@@ -1,0 +1,12 @@
+Clause forms for which the preview names a function, and how many of these functions look at something
+
+moment              named 0.12.4  look   named 0.13.0  look   does the preview say the same for all clause forms?
+offer is listed                4     4              4     4   yes, for all 29. Same preview, other behaviour: ContractReference, UsagePurpose
+negotiation                   27     2             22     2   no, different for 5 of 29
+delivery starts               24     2             24     6   yes, for all 29. Same preview, other behaviour: DataProvisioningEndDate, DataProvisioningEndDurationDays, DataUsageEndDate, DataUsageEndDurationDays
+delivery runs                  0     0              4     4   no, different for 5 of 29
+together                      55     8             54    16
+
+"Left out" can have opposite effects. Release 0.13.0, while the delivery runs:
+  UsagePurpose            left out, effect: none. Reasons given: leftOperand 'UsagePurpose' is not bound to scope 'policy.monitor'; leftOperand 'UsagePurpose' is not bound to any function within scope 'policy.monitor'
+  DataUsageEndDefinition  left out, effect: the delivery is ended. Reasons given: leftOperand 'DataUsageEndDefinition' is not bound to any function within scope 'policy.monitor'
