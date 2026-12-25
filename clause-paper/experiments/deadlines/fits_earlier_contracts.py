@@ -33,7 +33,9 @@ for release in ("0.13.0", "0.12.4"):
         if r["contract"] == "contract" or r["contract"] not in contracts: print("left out:", release, r["contract"]) if r["contract"] != "contract" else None; continue
         says, why = outcome(release, contracts[r["contract"]]); same = says == r["observed"]; bad += not same
         rows.append({"release": release, "contract": r["contract"], "the four entries say": says, "because of": why, "observed on two complete connectors": r["observed"], "same": "yes" if same else "NO"})
-with (here / "results" / "fits-earlier-contracts.csv").open("w", newline="") as f: w = csv.DictWriter(f, list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
+if not official.exists(): print("The five protected contracts are not here, see engine-only/official_examples.py. All others are checked, and the saved table stays as it is.")
+else:
+  with (here / "results" / "fits-earlier-contracts.csv").open("w", newline="") as f: w = csv.DictWriter(f, list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
 for release in ("0.13.0", "0.12.4"): x = [r for r in rows if r["release"] == release]; print(f"{release}: {sum(r['same'] == 'yes' for r in x)} of {len(x)} contracts fit.", dict(Counter(r["observed on two complete connectors"] for r in x)))
 print("clause types covered:", len({c for i in {r["contract"] for r in rows} for _, c, _ in clauses(contracts[i])})); [print("DOES NOT FIT:", r) for r in rows if r["same"] == "NO"]
 if __name__ == "__main__": sys.exit(1 if bad else 0)

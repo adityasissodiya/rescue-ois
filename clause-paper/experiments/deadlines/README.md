@@ -134,6 +134,8 @@ The same holds for the duty of the provider to deliver for 30 days. The two cont
 
 **Yes.** Without any one of them, at least half of the situations stay open.
 
+> **Corrected later on 25 December 2026, after the third review.** This table was read too generously. The *moment* is already in the preview of today. The *release* is not a fact about the clause, it says for which software the description holds. And the 16 open situations without the *effect* came from a reader that we had told to be very careful. The fair comparison starts from the preview of today and is in `../what-each-entry-adds/`: two new entries, the facts and the effect, are enough. The numbers above are unchanged.
+
 ## Beyond deadlines
 
 *This looks back and is no prediction, because we knew the outcomes.* `fits_earlier_contracts.py` takes the entries of every clause and goes through the 36 outcomes that we had already seen on complete connectors: 32 contracts on release 0.13.0 and 4 on release 0.12.4, with 25 of the 27 clause types. **All 36 fit**, among them the seven contracts that release 0.13.0 refuses in the negotiation and the two whose delivery it ends.

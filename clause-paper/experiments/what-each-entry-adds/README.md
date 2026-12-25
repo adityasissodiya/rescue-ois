@@ -13,3 +13,20 @@ So this comparison starts from the preview of today and adds one entry at a time
 | 36 contracts | what happened to them on two complete connectors, 32 with release 0.13.0 and 4 with release 0.12.4, from `../complete-connectors/`. They cover 25 of the 27 clause types |
 
 **This looks back.** All results were known. The expected counts (`predicted.csv`) were still written down and committed before the script ran.
+
+# Result
+
+25 December 2026. All counts came out as expected (`results.csv`, each single contract in `contracts.csv`). `python3 compare.py` repeats it in a few seconds.
+
+| What the reader gets | 16 deadline situations: right / wrong / silent | 36 contracts: right / wrong / silent |
+|---|---|---|
+| the preview of today | 4 / 0 / 12 | 0 / 0 / 36 |
+| the preview and the facts | 16 / 0 / 0 | 27 / 9 / 0 |
+| the preview, the facts and the effect | **16 / 0 / 0** | **36 / 0 / 0** |
+| facts and effect of the other release | 0 / 16 / 0 | 32 / 4 / 0 |
+
+- **Two new entries are enough in our cases: the facts and the effect.** The moment is already in the preview of today. The release says for which software the description holds, so the installed connector should hand out the description itself.
+- **The effect matters for two kinds of clause.** With the facts alone, 9 of the 36 contracts are predicted wrongly: eight contain a ban, and one says "no end date".
+- **What this does not show:** that these are the only two entries that would do, or the smallest description, or that developers would fill them in correctly.
+
+The paper uses this table. The older list of four entries in `../deadlines/` stays as it was, with a note that points here.

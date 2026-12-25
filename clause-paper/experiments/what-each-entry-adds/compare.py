@@ -47,11 +47,15 @@ def contracts(how):
         a = how(r["release"], earlier.contracts[r["contract"]]); verdict = "silent" if a == SILENT else "right" if a == r["observed on two complete connectors"] else "wrong"; n[verdict] += 1; single.append([name, r["release"], r["contract"], a, r["observed on two complete connectors"], verdict])
     return n
 everybody = {"preview of today": (d_today, lambda v, c: life(v, c, "today")), "preview + facts": (d_facts, lambda v, c: life(v, c, "facts")), "preview + facts + effect": (d_both, lambda v, c: life(v, c, "both")), "facts and effect of the other release": (d_other, lambda v, c: life(v, c, "both", other[v]))}
-predicted = {r["reader"]: r for r in load(me / "predicted.csv")}; assert predicted.keys() == everybody.keys(); bad, single, out = 0, [], []
-print(f"\n{'':40}{'16 deadline situations':>26}{'36 contracts':>26}\n{'what the reader gets':40}" + f"{'right':>10}{'wrong':>8}{'silent':>8}" * 2 + "   as expected?")
+predicted = {r["reader"]: r for r in load(me / "predicted.csv")}; assert predicted.keys() == everybody.keys(); missing = {r["contract"] for r in load(me / "contracts.csv")} - set(earlier.contracts) if (me / "contracts.csv").exists() else set()    # the five protected contracts, if they are not here
+for r in load(me / "contracts.csv") if missing else []:                          # then the expected counts are smaller by exactly these five
+    if r["contract"] in missing: predicted[r["reader"]]["contracts: " + r["verdict"]] = int(predicted[r["reader"]]["contracts: " + r["verdict"]]) - 1
+bad, single, out = 0, [], []
+print(f"\n{'':40}{'16 deadline situations':>26}{str(len(earlier.rows)) + ' contracts':>26}\n{'what the reader gets':40}" + f"{'right':>10}{'wrong':>8}{'silent':>8}" * 2 + "   as expected?")
 for name, (d, k) in everybody.items():
     n, m = deadlines(d), contracts(k); got = [x[i] for x in (n, m) for i in ("right", "wrong", "silent")]; same = got == [int(x) for x in list(predicted[name].values())[1:]]; bad += not same
     out.append([name, *got, "yes" if same else "NO"]); print(f"{name:40}" + "".join(f"{g:>{10 if i % 3 == 0 else 8}}" for i, g in enumerate(got)) + f"   {'yes' if same else 'NO'}")
-with (me / "results.csv").open("w", newline="") as f: w = csv.writer(f, lineterminator="\n"); w.writerow([*list(next(iter(predicted.values())))[:7], "as expected"]); w.writerows(out)
-with (me / "contracts.csv").open("w", newline="") as f: w = csv.writer(f, lineterminator="\n"); w.writerow(["reader", "release", "contract", "the reader says", "observed on two complete connectors", "verdict"]); w.writerows(single)
+if not missing:
+  with (me / "results.csv").open("w", newline="") as f: w = csv.writer(f, lineterminator="\n"); w.writerow([*list(next(iter(predicted.values())))[:7], "as expected"]); w.writerows(out)
+  with (me / "contracts.csv").open("w", newline="") as f: w = csv.writer(f, lineterminator="\n"); w.writerow(["reader", "release", "contract", "the reader says", "observed on two complete connectors", "verdict"]); w.writerows(single)
 print("\nwrong with the facts alone:", ", ".join(f"{r[2]} ({r[1]})" for r in single if r[0] == "preview + facts" and r[5] == "wrong")); print("wrong with the other release:", ", ".join(f"{r[2]} ({r[1]})" for r in single if r[0].startswith("facts and effect of the other") and r[5] == "wrong")); sys.exit(1 if bad else 0)

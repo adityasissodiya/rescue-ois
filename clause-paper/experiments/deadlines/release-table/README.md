@@ -18,3 +18,18 @@
 The second reader also stands for a contract whose connector is updated after the signature. We compared two releases side by side and did not update a running connector.
 
 Predictions are fixed and committed before the first run.
+
+# Result
+
+25 December 2026. All as predicted (`results.csv`). The complete connectors give the same counts wherever they can be compared.
+
+| Reader | right | wrong | silent |
+|---|---|---|---|
+| has the table for the installed release | 16 | 0 | 0 |
+| has the table for the other release | 0 | 16 | 0 |
+| has both tables, but does not know the installed release | 0 | 0 | 16 |
+| gets facts, moment and effect from the installed connector, without a release number | 16 | 0 | 0 |
+
+**An ordinary table does as well as our entries, if it belongs to the installed release.** So the information counts, not our format. The table for the other release is wrong everywhere, and nothing warns its reader: for the start of a delivery, the preview is the same in both releases. That is the reason why the connector itself should hand out the description.
+
+*Test of the test:* a table that counts a period as "N times 24 hours" was noticed (12 right, 4 wrong, exit code 1).
