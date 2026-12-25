@@ -13,6 +13,8 @@ Question 1, for every clause that a release announces as checked in the negotiat
   The truth comes from the SOURCE CODE (a function is a placeholder if its comment says so), not from our own test.
   declared   "checked" if the software announces it. The rule behind Comuzzi and others 2009 and 2010, Foster and Spanoudakis
              2011, and the signed manifest of Huber and others 2022: a clause is compared with abilities that somebody declared.
+             We take the connector's own announcement as this declaration. A list written by hand could be better or worse. For Huber
+             an examiner confirms the list, and for the higher certificates tests the software, so such a list could be right.
   by kind    "checked" if the clause is of a kind that the Data Spaces Blueprint 3.0 (section 2.6) calls technically enforceable:
              credentials, purpose, geography. Only for clauses of these three kinds, all others are "not named".
   by test    "checked" only if the answer changed at least once in our test (rule 1 of our sketch).
