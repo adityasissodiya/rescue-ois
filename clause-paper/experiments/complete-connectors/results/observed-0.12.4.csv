@@ -1,0 +1,5 @@
+contract,text,predicted,observed,same,runs,reason at the provider,reason at the partner
+A,"control: framework agreement, purpose, use until 2036","agreed, keeps running","agreed, keeps running",yes,1,,
+B,"like A, and the data must not be passed on to others",refused in the negotiation,refused in the negotiation,yes,1,,"Failed to request contract to provider: {""@type"":""ContractNegotiationError"",""code"":""400"",""reason"":[""Contract offer is not valid: Policy in scope contract.negotiation not fulfilled: [Prohibition constraints: [Constraint 'https://w3id.org/catenax/2025/9/policy/UsageRestriction' IS_ALL_OF 'cx.thirdParty.forbidden:1']]""],""@context"":[""https://w3id.org/tractusx/auth/v1.0.0"",""https://w3id.org/catenax/2025/9/policy/context.jsonld"",""https://w3id.org/dspace/2025/1/context.jsonld"",""https://w3id.org/edc/dspace/v0.0.1""]}"
+C,"like A, but the data may be used without an end date","agreed, keeps running","agreed, keeps running",yes,1,,
+D,"like A, but the end date is reached after 30 seconds","agreed, keeps running","agreed, keeps running",yes,1,,
