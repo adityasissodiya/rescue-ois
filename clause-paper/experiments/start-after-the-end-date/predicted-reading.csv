@@ -1,0 +1,4 @@
+contract,0.12.4,0.13.0
+use-until-END,yes,no
+delivery-until-END,yes,no
+control-2036,yes,yes

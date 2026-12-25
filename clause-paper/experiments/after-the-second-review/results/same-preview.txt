@@ -1,0 +1,14 @@
+The complete preview of a contract with one deadline, release 0.12.4 against 0.13.0 (engine alone)
+
+DataUsageEndDate                 contract.negotiation  different
+DataUsageEndDate                 transfer.process      the same, all 45 lines
+DataUsageEndDate                 policy.monitor        different
+DataUsageEndDurationDays         contract.negotiation  different
+DataUsageEndDurationDays         transfer.process      the same, all 45 lines
+DataUsageEndDurationDays         policy.monitor        different
+DataProvisioningEndDate          contract.negotiation  different
+DataProvisioningEndDate          transfer.process      the same, all 50 lines
+DataProvisioningEndDate          policy.monitor        different
+DataProvisioningEndDurationDays  contract.negotiation  different
+DataProvisioningEndDurationDays  transfer.process      the same, all 50 lines
+DataProvisioningEndDurationDays  policy.monitor        different

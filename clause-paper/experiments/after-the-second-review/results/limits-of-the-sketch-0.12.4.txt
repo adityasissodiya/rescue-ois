@@ -1,0 +1,37 @@
+Prototype samples 2026-01-02T00:00:00Z and 2040-01-01T00:00:00Z
+
+A / 2036    signed 2026-01-01T00:00:00Z    DataUsageEndDate = 2036-01-01T00:00:00Z
+engine.validate true    negotiation true
+record transfer.process    announced, but always says yes
+record policy.monitor    not looked at
+time (UTC)              start    monitor
+2035-12-31T23:59:59Z    pass     pass
+2036-01-01T00:00:00Z    pass     pass
+2036-01-01T00:00:01Z    pass     pass
+
+A / 2050    signed 2026-01-01T00:00:00Z    DataUsageEndDate = 2050-01-01T00:00:00Z
+engine.validate true    negotiation true
+record transfer.process    announced, but always says yes
+record policy.monitor    not looked at
+time (UTC)              start    monitor
+2049-12-31T23:59:59Z    pass     pass
+2050-01-01T00:00:00Z    pass     pass
+2050-01-01T00:00:01Z    pass     pass
+
+18 / one day    signed 2026-01-01T00:00:00Z    DataUsageEndDurationDays = 1
+engine.validate true    negotiation true
+record transfer.process    announced, but always says yes
+record policy.monitor    not looked at
+time (UTC)              start    monitor
+2026-01-01T12:00:00Z    pass     pass
+2026-01-01T23:59:59Z    pass     pass
+2026-01-02T00:00:00Z    pass     pass
+2026-01-02T00:00:01Z    pass     pass
+
+18 / one day, late signing    signed 2026-01-01T23:59:00Z    DataUsageEndDurationDays = 1
+engine.validate true    negotiation true
+time (UTC)              start    monitor
+2026-01-01T23:59:59Z    pass     pass
+2026-01-02T00:00:00Z    pass     pass
+2026-01-02T00:00:01Z    pass     pass
+2026-01-02T23:59:00Z    pass     pass

@@ -1,0 +1,140 @@
+{
+ "END": "2026-12-25T15:21:25Z",
+ "contracts": [
+  {
+   "id": "use-until-END",
+   "text": "the partner may use the data until END (contract A with another date)",
+   "contract": {
+    "@context": [
+     "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+     "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+    ],
+    "@type": "Set",
+    "@id": "id",
+    "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+    "permission": [
+     {
+      "action": "use",
+      "constraint": [
+       {
+        "and": [
+         {
+          "leftOperand": "FrameworkAgreement",
+          "operator": "eq",
+          "rightOperand": "DataExchangeGovernance:1.0"
+         },
+         {
+          "leftOperand": "UsagePurpose",
+          "operator": "isAnyOf",
+          "rightOperand": [
+           "cx.circular.dpp:1"
+          ]
+         },
+         {
+          "leftOperand": "DataUsageEndDate",
+          "operator": "eq",
+          "rightOperand": "2026-12-25T15:21:25Z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "delivery-until-END",
+   "text": "the provider delivers until END (contract 23 with another date)",
+   "contract": {
+    "@context": [
+     "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+     "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+    ],
+    "@type": "Set",
+    "@id": "id",
+    "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+    "permission": [
+     {
+      "action": "use",
+      "constraint": [
+       {
+        "and": [
+         {
+          "leftOperand": "FrameworkAgreement",
+          "operator": "eq",
+          "rightOperand": "DataExchangeGovernance:1.0"
+         },
+         {
+          "leftOperand": "UsagePurpose",
+          "operator": "isAnyOf",
+          "rightOperand": [
+           "cx.circular.dpp:1"
+          ]
+         },
+         {
+          "leftOperand": "DataUsageEndDate",
+          "operator": "eq",
+          "rightOperand": "2036-01-01T00:00:00Z"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "obligation": [
+     {
+      "action": "use",
+      "constraint": [
+       {
+        "leftOperand": "DataProvisioningEndDate",
+        "operator": "eq",
+        "rightOperand": "2026-12-25T15:21:25Z"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "control-2036",
+   "text": "control: the partner may use the data until 2036 (contract A, unchanged)",
+   "contract": {
+    "@context": [
+     "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+     "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+    ],
+    "@type": "Set",
+    "@id": "id",
+    "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+    "permission": [
+     {
+      "action": "use",
+      "constraint": [
+       {
+        "and": [
+         {
+          "leftOperand": "FrameworkAgreement",
+          "operator": "eq",
+          "rightOperand": "DataExchangeGovernance:1.0"
+         },
+         {
+          "leftOperand": "UsagePurpose",
+          "operator": "isAnyOf",
+          "rightOperand": [
+           "cx.circular.dpp:1"
+          ]
+         },
+         {
+          "leftOperand": "DataUsageEndDate",
+          "operator": "eq",
+          "rightOperand": "2036-01-01T00:00:00Z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

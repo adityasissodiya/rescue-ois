@@ -1,0 +1,14 @@
+Release 0.13.0: the preview of the negotiation names a function for 22 clause forms
+  16  always yes  BaseConstraintFunction                             always returns true
+   3  always no   BaseConstraintFunction                             always returns true
+   1  looks       FrameworkAgreementConstraintFunction               141 steps, not a constant
+   1  looks       MembershipCredentialConstraintFunction             64 steps, not a constant
+   1  always yes  WarrantyDurationMonthsConstraintFunction           always returns true
+Release 0.12.4: the preview of the negotiation names a function for 27 clause forms
+  19  always yes  BaseConstraintFunction                             always returns true
+   3  always no   BaseConstraintFunction                             always returns true
+   1  looks       FrameworkAgreementConstraintFunction               141 steps, not a constant
+   1  looks       MembershipCredentialConstraintFunction             64 steps, not a constant
+   1  always yes  WarrantyDurationMonthsConstraintFunction           always returns true
+   1  always yes  DataUsageEndDurationDaysConstraintFunction         always returns true
+   1  always yes  DataProvisioningEndDurationDaysConstraintFunction  always returns true

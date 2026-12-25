@@ -7,6 +7,7 @@
 
 package org.eclipse.tractusx.edc.tests.policy;
 
+import com.sun.net.httpserver.HttpServer;
 import jakarta.json.Json;
 import jakarta.json.JsonObject;
 import org.eclipse.edc.connector.controlplane.contract.spi.types.negotiation.ContractNegotiation;
@@ -27,6 +28,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import java.io.IOException;
 import java.io.StringReader;
+import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -38,6 +40,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 
 import static jakarta.json.Json.createObjectBuilder;
@@ -58,7 +61,8 @@ import static org.eclipse.tractusx.edc.tests.runtimes.Runtimes.pgRuntime;
 
 /**
  * Two complete connectors sign contracts. Then the end date passes. Only then does the partner ask for the data.
- * Does the delivery start? And what did the provider's own connector say beforehand about the start?
+ * Does the delivery start, and can the partner then read the data? And what did the provider's own connector say beforehand
+ * about the start?
  * <p>
  * The test does not know what should happen. It writes down what it sees, one line per event, in
  * build/start-after-the-end-date.tsv. It fails only when it could not look, for example when the end date had passed
@@ -96,6 +100,10 @@ public class StartAfterTheEndDateTest {
 
     @RegisterExtension
     private static final RuntimeExtension PROVIDER_RUNTIME = pgRuntime(PROVIDER, POSTGRES);
+
+    /** The provider's data: a small web server that answers every request with the same words, and counts the requests. */
+    private static final AtomicInteger REQUESTS = new AtomicInteger();
+    private static final HttpServer DATA = dataOfTheProvider();
 
     @BeforeEach
     void setup() {
@@ -136,7 +144,7 @@ public class StartAfterTheEndDateTest {
         var assetId = UUID.randomUUID().toString();
         PROVIDER.createAsset(assetId, Map.of(), Map.of(
                 "name", "transfer-test",
-                "baseUrl", "http://localhost:8080",
+                "baseUrl", "http://localhost:" + DATA.getAddress().getPort() + "/data",
                 "type", "HttpData",
                 "contentType", "application/json",
                 "proxyQueryParams", "true"));
@@ -184,8 +192,15 @@ public class StartAfterTheEndDateTest {
             throw new IllegalStateException("contract " + id + ": nothing can be concluded");
         }
         if (state.equals("TERMINATED")) {
+            note(id, "consumer", "reads the data", "no, there is no delivery. Requests that reached the provider's data so far: " + REQUESTS.get());
             note(id, "both", "outcome", "never starts");
             return;
+        }
+        try {
+            var answer = CONSUMER.data().pullDataRequest(CONSUMER.edrs().waitForEdr(transferId), Map.of()).extract();
+            note(id, "consumer", "reads the data", (answer.statusCode() == 200 ? "yes" : "no") + ", answer " + answer.statusCode() + ": " + answer.body().asString() + ". Requests that reached the provider's data so far: " + REQUESTS.get());
+        } catch (AssertionError | RuntimeException e) {
+            note(id, "consumer", "reads the data", "unknown, the test could not ask: " + e);
         }
         var stopped = watch(id, "running delivery", Duration.ofSeconds(20), List.of("TERMINATED"), () -> consumerTransfers.findById(transferId), atProvider);
         note(id, "both", "outcome", stopped == null ? "starts, keeps running" : "starts, then ended by the monitor");
@@ -224,6 +239,24 @@ public class StartAfterTheEndDateTest {
         var line = String.join("\t", RUN, Instant.now().truncatedTo(ChronoUnit.MILLIS).toString(), id, side, event, String.valueOf(value).replaceAll("\\s+", " ")) + "\n";
         Files.writeString(LOG, line, StandardOpenOption.APPEND);
         System.out.print("START-AFTER-THE-END-DATE " + line);
+    }
+
+    private static HttpServer dataOfTheProvider() {
+        try {
+            var server = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
+            server.createContext("/data", request -> {
+                REQUESTS.incrementAndGet();
+                var words = "the data of the battery passport".getBytes(StandardCharsets.UTF_8);
+                request.sendResponseHeaders(200, words.length);
+                try (var out = request.getResponseBody()) {
+                    out.write(words);
+                }
+            });
+            server.start();
+            return server;
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     private static JsonObject httpDataDestination() {
