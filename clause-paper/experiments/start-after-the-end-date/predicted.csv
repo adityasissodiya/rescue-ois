@@ -1,0 +1,4 @@
+contract,0.12.4,0.13.0,preview for the start
+use-until-END,"starts, keeps running",never starts,the same text in both releases
+delivery-until-END,"starts, keeps running",never starts,the same text in both releases
+control-2036,"starts, keeps running","starts, keeps running",the same text in both releases
