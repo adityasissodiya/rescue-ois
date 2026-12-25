@@ -1,0 +1,9 @@
+release,clause,statement,why,source
+0.12.4,DataUsageEndDate,not enforced,"The manual lists the clause and leaves the field for its effect empty. The notes of the newer release name the checks for the end of the use as implemented there. So the older one has none","manual 0.12.4, 02_policies.md, lines 63, 65, 66; notes of release 0.13.0, pull request 2668"
+0.12.4,DataUsageEndDurationDays,not enforced,the same,"manual 0.12.4, line 62; notes of release 0.13.0, pull request 2668"
+0.12.4,DataProvisioningEndDate,nothing,"The manual leaves the field empty, and no note mentions the clause","manual 0.12.4, line 68"
+0.12.4,DataProvisioningEndDurationDays,nothing,the same,"manual 0.12.4, line 67"
+0.13.0,DataUsageEndDate,enforced,"The notes say so. They do not say when the date is checked. In favour of the documents we read: at the start and while the delivery runs","notes of release 0.13.0, pull request 2668; manual 0.13.0, line 51 (empty)"
+0.13.0,DataUsageEndDurationDays,enforced,"The notes say so. The clause counts in days from the moment of the signature. It does not say whether the last day ends at midnight or at the hour of the signature","notes of release 0.13.0, pull request 2668; text of the clause in the guidance on contracts, section 5.2.2 b; manual 0.13.0, line 53 (empty)"
+0.13.0,DataProvisioningEndDate,nothing,"The manual leaves the field empty. The notes speak only of the use of the data","manual 0.13.0, line 55"
+0.13.0,DataProvisioningEndDurationDays,nothing,the same,"manual 0.13.0, line 54"
