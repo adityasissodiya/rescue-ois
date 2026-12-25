@@ -10,7 +10,8 @@
 | `start-after-the-end-date/` | The same contract with an end date, on two complete connectors of each release. The partner asks for the data after that date | Done on 25 December 2026. Three pairs of runs, all outcomes as predicted. One remark on the text of the preview |
 | `deadlines/` | **The use case of the paper: a contract for 30 days.** Who can tell two companies before they sign what will happen to a contract with a deadline? Compares the connector's preview, the public documents, a preview with four more entries, and asking the connector. Engine alone and two complete connectors | Done on 25 December 2026. All as predicted |
 | `deadlines/release-table/` | Would an ordinary table for each release do as well? Yes, for the installed release: 16 of 16. With the table for the other release, all 16 go wrong |
-| `what-each-entry-adds/` | **The comparison in the paper.** What do the facts and the effect add to the preview of today? Looks back at 16 deadline situations and 36 contracts |
+| `what-each-entry-adds/` | **The comparison in the paper.** What do the facts and the effect add to the preview of today? And how far do simpler solutions get: a list of the clauses that are checked, a trial run? Looks back at 16 deadline situations and 36 contracts | Done. All counts as expected |
+| `where-in-the-code/` | File and line for each statement of the paper about the released code and the manuals | Done. A script looks them up in the sources |
 
 ## Engine only
 

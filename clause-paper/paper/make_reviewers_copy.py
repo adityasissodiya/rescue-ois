@@ -4,7 +4,7 @@ Uploading it is the author's task."""
 import getpass, gzip, io, re, socket, subprocess, sys, zipfile
 from pathlib import Path
 me = Path(__file__).resolve().parent; X = me.parent / "experiments"; git = lambda *a: subprocess.run(["git", "-C", str(X), *a], capture_output=True, text=True, check=True).stdout
-FOLDERS = {"engine-only": "engine-only", "complete-connectors": "complete-connectors", "start-after-the-end-date": "start-after-the-end-date", "deadlines": "deadlines", "what-each-entry-adds": "what-each-entry-adds", "makers-own-tests": "makers-own-tests", "after-the-second-review": "further-checks"}
+FOLDERS = {"engine-only": "engine-only", "complete-connectors": "complete-connectors", "start-after-the-end-date": "start-after-the-end-date", "deadlines": "deadlines", "what-each-entry-adds": "what-each-entry-adds", "makers-own-tests": "makers-own-tests", "where-in-the-code": "where-in-the-code", "after-the-second-review": "further-checks"}
 home = str(Path.home())
 REPLACE = [(re.compile(re.escape(home) + r"/clause-external"), "/path/to/connectors"), (re.compile(r"file://" + re.escape(home) + r"[^\s\"']*"), "file:///path/on/this/computer"), (re.compile(re.escape(home)), "/path/to/home"), (re.compile("after-the-second-review"), "further-checks"), (re.compile("Checks after the second review"), "Further checks"), (re.compile(r"\b(second|third) review\b"), r"\1 internal review")]
 words = {getpass.getuser(), socket.gethostname(), git("config", "user.name").strip(), git("config", "user.email").strip(), Path(git("rev-parse", "--show-toplevel").strip()).name, "/home/", "/media/", "thesis", "ambulance", "supervisor", "rescue"}

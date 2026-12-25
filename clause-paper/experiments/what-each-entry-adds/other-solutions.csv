@@ -1,0 +1,4 @@
+reader,deadlines: right,deadlines: wrong,contracts: right,contracts: wrong,as expected
+names trusted,8,8,27,9,yes
+correct list of checked clauses,12,4,27,9,yes
+dry run,16,0,36,0,yes

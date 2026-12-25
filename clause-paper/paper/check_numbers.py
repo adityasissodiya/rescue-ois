@@ -25,36 +25,46 @@ tests = (X / "makers-own-tests/what-the-makers-test.txt").read_text()
 docs = "public documents, read with care"; trust, asked = "connector's preview, names taken at their word", "installed connector, asked at the signature"; words = {2: "two", 3: "three", 4: "four", 5: "Five", 8: "eight"}; three = lambda r, a="": tuple(int(r[a + k]) for k in ("right", "wrong", "silent"))
 today, facts, both, other = (E[k] for k in ("preview of today", "preview + facts", "preview + facts + effect", "facts and effect of the other release"))
 d = lambda r: three(r, "deadlines: "); c = lambda r: three(r, "contracts: "); yes = {"yes": "delivered", "no": "refused"}
+Z = {r["reader"]: r for r in load("what-each-entry-adds/other-solutions.csv")}; z = lambda k: tuple(int(Z[k][f"{x}: {y}"]) for x in ("deadlines", "contracts") for y in ("right", "wrong")); names, listed, trial = z("names trusted"), z("correct list of checked clauses"), z("dry run")
+nine = lambda file, reader: {(r["release"], r["contract"]) for r in load(file) if r["reader"] == reader and r["verdict"] == "wrong"}; ends = [r["observed on two complete connectors"] for r in F]; early8 = three(W["installed connector, asked 8 hours before the signature"])
+entry = {(r["release"], r["moment"]): r for r in load("deadlines/four-entries.csv") if r["clause"] == "DataUsageEndDurationDays"}; table_right, table_other = three(T["table for the installed release"]), three(T["table for the other release"]); banned = sum(r == "prohibition" for r, _ in forms)
+# the text also says that these things are the same, so they must be
 assert start_same and early == 16.75 and situations == sum(d(today)) and len(F) == sum(c(today)) and "2 " in tests
+assert nine("what-each-entry-adds/contracts.csv", "preview + facts") == nine("what-each-entry-adds/other-solutions-contracts.csv", "correct list of checked clauses") == nine("what-each-entry-adds/other-solutions-contracts.csv", "names trusted")
+assert names[:2] == three(W[trust])[:2] and trial[:2] == three(W[asked])[:2] and n(old, "delivery starts", "forms") - n(old, "delivery starts", "named") == n(new, "delivery starts", "forms") - n(new, "delivery starts", "named")
+assert entry[old, "running"]["when: asked at this moment"] == "no" and all(entry[new, "running"][k] == entry[new, "start"][k] for k in ("facts looked at",)) and midnight.strftime("%d %B, %H:%M") == "14 April, 00:00"
 # ---------------------------------------------------------------- where they stand in the text
 rules = [
- f"the same preview for all {len(forms)} clause forms of the standard and name the same {n(old, 'delivery starts', 'named')} functions. But only {n(old, 'delivery starts', 'look')} of these functions look at any fact in the older release, and {n(new, 'delivery starts', 'look')} in the newer one",
- "the contract for 30 days did not end in the older release, and in the newer one it ended almost 17 hours before 30 full days had passed",
- f"these two entries predicted all {d(both)[0]} deadline situations and all {c(both)[0]} contract outcomes on complete connectors. Today's preview settled {d(today)[0]} of the {situations} situations and none of the {len(F)} outcomes",
- f"in {words[runs.copy().pop()]} runs of each release",
- f"The standard has {len(types)} types of clauses", f"so we count {len(forms)} clause forms",
+ f"the same preview for all {len(forms)} clause forms of the standard and name the same {n(old, 'delivery starts', 'named')} functions. But many are placeholders whose answer never changes. Only {n(old, 'delivery starts', 'look')} look at a fact, such as the date, in the older release, and {n(new, 'delivery starts', 'look')} in the newer one",
+ "the contract for 30 days did not end in the older release, and ended almost 17 hours before 30 full days had passed in the newer one",
+ f"tell the outcome in all {d(both)[0]} deadline situations and all {c(both)[0]} cases with whole contracts, today's preview only in {d(today)[0]} situations",
+ f"{words[runs.copy().pop()]} runs of each release",
+ f"The standard has {len(types)} types of clauses", f"so we count {len(forms)} clause forms, {banned} of them bans",
  f"Clause forms (of {len(forms)}) for which the preview names a function",
- f"the two releases give the same preview for all {len(forms)} clause forms and name the same {n(new, 'delivery starts', 'named')} functions. In the older release, {n(old, 'delivery starts', 'look')} of them look at a fact, in the newer one {n(new, 'delivery starts', 'look')}. The {words[n(new, 'delivery starts', 'look') - n(old, 'delivery starts', 'look')]} others",
- "after midnight on 14 April, almost 17 hours before 30 times 24 hours had passed", "went on delivering after day 30",
+ f"the two releases give the same preview for all {len(forms)} clause forms: both name the same {n(new, 'delivery starts', 'named')} functions and leave {n(new, 'delivery starts', 'forms') - n(new, 'delivery starts', 'named')} forms out",
+ f"In the older release, {n(old, 'delivery starts', 'look')} of the functions look at a fact, in the newer one {n(new, 'delivery starts', 'look')}. The {n(new, 'delivery starts', 'look') - n(old, 'delivery starts', 'look')} additional ones are for deadlines",
+ "just after midnight on 14 April, almost 17 hours before 30 times 24 hours had passed", "went on delivering after day 30",
  f"the newer release names a function for {n(new, 'negotiation', 'named')} clause forms. Only {n(new, 'negotiation', 'look')} of these functions look at a fact. The other {n(new, 'negotiation', 'yes') + n(new, 'negotiation', 'no')} return a fixed value",
- f"For {n(new, 'negotiation', 'yes')} clause forms, it lets the contract pass. For the other {n(new, 'negotiation', 'no')}, all of them bans, it blocks",
- f"of the {n(new, 'negotiation', 'named')} functions that the newer release names for the negotiation, the project's own tests expect a no only from the {n(new, 'negotiation', 'look')} that look at a fact",
- f"It has {situations} situations: four deadline clauses, at the start of a delivery and while it runs, in two releases", f"({answers} answers in total)",
- f"The second set has {len(F)} outcomes on complete connectors: {len(on_new)} contracts with the newer release, and {len(on_old)} of them also with the older one. They cover {len(covered)} of the {len(types)} types of clauses. The other {words[len(types) - len(covered)]} types",
- f"The preview of today settles {d(today)[0]} of the {situations} deadline situations, and the manuals and release notes settle {three(W[docs])[0]}", f"trusts the names gets {three(W[trust])[1]} of the {situations} situations wrong", f"The preview settles none of the {len(F)} outcomes",
- f"With the facts, all {d(facts)[0]} are right", f"{c(facts)[1]} of the {len(F)} outcomes are predicted wrongly, {len(bans)} of them because of a ban and {len(wrong) - len(bans)} because of ``no end date''. With the effect, all {c(both)[0]} are right",
- f"With the right table, all {three(T['table for the installed release'])[0]} situations are right", f"With the table for the other release, all {three(T['table for the other release'])[1]} are wrong", f"the {len(F)} outcomes were already known",
- f"All {three(W[asked])[0]} situations were right, but only for the day of signing", f"When we asked eight hours before signing, {three(W['installed connector, asked 8 hours before the signature'])[1]} situations went wrong",
+ f"For {n(new, 'negotiation', 'yes')} clause forms, the placeholder lets the contract pass. The other {n(new, 'negotiation', 'no')} are the bans",
+ f"of the {n(new, 'negotiation', 'named')} functions that the newer release names for the negotiation, they expect a no only from the {n(new, 'negotiation', 'look')} that look at a fact",
+ f"The first set has {situations} situations with deadlines: four clauses, at the start of a delivery and while it runs, in two releases", f"({answers} answers in total)",
+ f"The second set has {len(F)} test cases with whole contracts on complete connectors: {len(on_new)} contracts with the newer release, and {len(on_old)} of them also with the older one. They cover {len(covered)} of the {len(types)} types of clauses; the other {words[len(types) - len(covered)]} only decide",
+ f"In {ends.count('agreed, keeps running')} cases, the delivery went on; {ends.count('refused in the negotiation')} contracts were refused, and {ends.count('agreed, started, then ended by the monitor')} deliveries were ended",
+ f"Today's preview settles only {d(today)[0]} of the {situations} situations", f"Who trusts the names of the functions gets {names[1]} wrong. With the facts, all {d(facts)[0]} are right",
+ f"the facts alone get {c(facts)[1]} of the {len(F)} cases wrong: {len(bans)} contain a ban and {len(wrong) - len(bans)} says ``no end date''. With the effect, all {c(both)[0]} are right",
+ f"Even a list without mistakes gets {listed[1]} situations wrong, because it does not say how days are counted, and the same {listed[3]} cases",
+ f"With the right one, all {table_right[0]} situations are right", f"With the one for the other release, all {table_other[1]} are wrong",
+ f"when we asked eight hours before signing, {early8[1]} situations went wrong",
  f"{words[len(five)]} of the {len(on_new)} contracts follow worked examples",
- "& 16 deadline situations & 36 contract outcomes".replace("16", str(situations)).replace("36", str(len(F))),
+ f"& {situations} situations & {len(F)} cases & installed",
  *[f"{m} & {n(old, p, 'named')} & {n(old, p, 'look')} & {n(new, p, 'named')} & {n(new, p, 'look')}" for m, p in (("Offer is listed", "offer is listed"), ("Negotiation", "negotiation"), ("Start of a delivery", "delivery starts"), ("Delivery runs", "delivery runs"))],
- *[f"{name} & " + " & ".join(map(str, d(r) + c(r))) for name, r in (("Preview of today", today), ("Preview with facts", facts), ("Preview with facts and effect", both), ("The same, but of the other release", other))],
- *[f"{name} & " + " & ".join(map(str, three(T[r]))) + " & (deadlines only)" for name, r in (("Handwritten table, installed release", "table for the installed release"), ("Handwritten table, other release", "table for the other release"))],
- *[f"{name} & " + " & ".join(map(str, three(W[r]))) + " & (deadlines only)" for name, r in (("Manuals and release notes", docs), ("Asking the connector, right day", asked), ("Asking it eight hours before signing", "installed connector, asked 8 hours before the signature"))],
+ *[f"{name} & " + " & ".join(map(str, r)) for name, r in (("Preview of today", d(today)[:2] + c(today)[:2]), ("The same, names trusted", names), ("List of checked clauses", listed), ("Trial run on the right day", trial), ("Preview with facts", d(facts)[:2] + c(facts)[:2]), (r"\dots with facts and effect", d(both)[:2] + c(both)[:2]))],
+ *[f"{name} & {r[0]} & {r[1]} & -- & --" for name, r in (("Manuals, release notes", three(W[docs])), ("Right table on deadlines", table_right))],
  *[f"{a} & at {t} & " + " & ".join(yes[O[k, f"start, 14 April {t}", v]["observed"]] for v in (old, new)) for a, k, t in (("Use for 30 days", "use-30-days", "09:00"), ("", "use-30-days", "16:46"), ("Use until 14 April, 16:45", "use-until-date", "09:00"), ("", "use-until-date", "16:46"))],
- "no new delivery from 14 April, 00:00"]
+ f"Facts (new) & {entry[old, 'start']['facts looked at']} & {entry[new, 'start']['facts looked at']} Effect (new) & {entry[old, 'start']['effect']} & {entry[new, 'start']['effect']}", f"Effect (new) & {entry[old, 'running']['effect']} & {entry[new, 'running']['effect']}",
+ "no data from 14 April, 00:00"]
 # numbers that are not results: the story, names of releases, sources, layout
-story = [r"30 days", r"30 times 24 hours", r"15 March( at 16:45)?", r"14 April( at 09:00)?", r"at 09:00", r"after 16:45", r"control contract until 2036", r"0\.13\.0", r"0\.12\.4", r"After 30 Days", r"``?EQ|\"'30'\"", r"the first of the 30", r"about the 30 days", r"for the 30 days", r"for our 30 days", r"the 30$"]
+story = [r"30 days", r"30 times 24 hours", r"15 March( at 16:45)?", r"14 April( at 09:00)?", r"at 09:00", r"after 16:45", r"which runs until 2036", r"0\.13\.0 of August 2026", r"0\.12\.4, the December 2026 update", r"After 30 Days", r"``?EQ|\"'30'\"", r"the first of the 30"]
 def plain(tex):
     t = re.sub(r"(?<!\\)%.*", "", tex); t = t[t.index(r"\title{"):t.index(r"\bibliographystyle")]
     t = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", " ", t, flags=re.S)

@@ -30,3 +30,17 @@ So this comparison starts from the preview of today and adds one entry at a time
 - **What this does not show:** that these are the only two entries that would do, or the smallest description, or that developers would fill them in correctly.
 
 The paper uses this table. The older list of four entries in `../deadlines/` stays as it was, with a note that points here.
+
+# Three simpler solutions
+
+A strict test reader of the first draft asked how far simpler solutions get. `other_solutions.py` looks back at the same two sets. The expected counts (`predicted-other-solutions.csv`) were written down and committed before it ran, and all came out as expected (`other-solutions.csv`, single contracts in `other-solutions-contracts.csv`).
+
+| What the reader gets | 16 deadline situations: right / wrong | 36 cases with whole contracts: right / wrong |
+|---|---|---|
+| today's preview, and the reader trusts the names of the functions | 8 / 8 | 27 / 9 |
+| a list without mistakes of the clauses that a release checks | 12 / 4 | 27 / 9 |
+| a dry run: the policy engine is asked about the contract on the right day | 16 / 0 | 36 / 0 |
+
+- **The list** is our reading of an idea from older designs: which rules can this component enforce? It fails for clauses in days, because it does not say how days are counted, and for bans and "no end date", because it does not say what happens.
+- **The dry run** is always right on the day of signing. Asked eight hours earlier, it is wrong in 4 of the 16 situations (`../deadlines/results/who-can-tell.csv`). It also gives no hint that nobody looks at a clause.
+- For the 36 cases, the dry run is a real forecast: its answers were our predictions for the complete connectors.
