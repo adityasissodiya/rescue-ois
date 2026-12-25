@@ -1,0 +1,43 @@
+=== A: agreed, keeps running   (3 runs, all with the same outcome and, apart from dates, the same words)
+  clauses of the offer: permission FrameworkAgreement; permission UsagePurpose; permission DataUsageEndDate
+  clauses of the signed contract: the same on both sides
+  announced for contract.negotiation: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = left out
+  announced for transfer.process: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction
+  announced for policy.monitor: permission FrameworkAgreement = left out; permission UsagePurpose = left out; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction
+  the provider went through: REQUESTED > AGREED > VERIFIED > FINALIZED > INITIAL > STARTED
+                   was told: no reason
+  the partner  went through: INITIAL > REQUESTED > AGREED > VERIFIED > FINALIZED > STARTUP_REQUESTED > STARTED
+                   was told: no reason
+
+=== B: refused in the negotiation   (3 runs, all with the same outcome and, apart from dates, the same words)
+  clauses of the offer: permission FrameworkAgreement; permission UsagePurpose; permission DataUsageEndDate; prohibition UsageRestriction
+  announced for contract.negotiation: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = left out; prohibition UsageRestriction = checked by UsageRestrictionConstraintFunction
+  announced for transfer.process: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction; prohibition UsageRestriction = checked by UsageRestrictionConstraintFunction
+  announced for policy.monitor: permission FrameworkAgreement = left out; permission UsagePurpose = left out; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction; prohibition UsageRestriction = left out
+  the provider went through: no record of it
+                   was told: no reason
+  the partner  went through: INITIAL > REQUESTING > TERMINATED
+                   was told: Failed to request contract to provider: {"@type":"ContractNegotiationError","code":"400","reason":["Contract offer is not valid: Policy in scope contract.negotiation not fulfilled: [Prohibition constraints: [Constraint 'https://w3id.org/catenax/2025/9/policy/UsageRestriction' IS_ALL_OF 'cx.thirdParty.forbidden:1']]"],"@context":["https://w3id.org/tractusx/auth/v1.0.0","https://w3id.org/catenax/2025/9/policy/context.jsonld","https://w3id.org/dspace/2025/1/context.jsonld","https://w3id.org/edc/dspace/v0.0.1"]}
+
+=== C: agreed, started, then ended by the monitor   (3 runs, all with the same outcome and, apart from dates, the same words)
+  clauses of the offer: permission FrameworkAgreement; permission UsagePurpose; permission DataUsageEndDefinition
+  clauses of the signed contract: the same on both sides
+  announced for contract.negotiation: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDefinition = left out
+  announced for transfer.process: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDefinition = checked by DataUsageEndDefinitionConstraintFunction
+  announced for policy.monitor: permission FrameworkAgreement = left out; permission UsagePurpose = left out; permission DataUsageEndDefinition = left out
+  the provider went through: REQUESTED > AGREEING > VERIFIED > FINALIZED > INITIAL > STARTED > TERMINATING > TERMINATED
+                   was told: Policy in scope policy.monitor not fulfilled: [Permission constraints: [And constraint: [Constraint 'https://w3id.org/catenax/2025/9/policy/DataUsageEndDefinition' EQ 'cx.dataUsageEnd.unlimited:1']], Permission constraints: [And constraint: [Constraint 'https://w3id.org/catenax/2025/9/policy/DataUsageEndDefinition' EQ 'cx.dataUsageEnd.unlimited:1']]]
+  the partner  went through: INITIAL > REQUESTED > VERIFIED > FINALIZED > STARTUP_REQUESTED > STARTED > TERMINATING_REQUESTED > TERMINATED
+                   was told: [{"@value":"Policy in scope policy.monitor not fulfilled: [Permission constraints: [And constraint: [Constraint 'https://w3id.org/catenax/2025/9/policy/DataUsageEndDefinition' EQ 'cx.dataUsageEnd.unlimited:1']], Permission constraints: [And constraint: [Constraint 'https://w3id.org/catenax/2025/9/policy/DataUsageEndDefinition' EQ 'cx.dataUsageEnd.unlimited:1']]]"}]
+
+=== D: agreed, started, then ended by the monitor   (3 runs, all with the same outcome and, apart from dates, the same words)
+  clauses of the offer: permission FrameworkAgreement; permission UsagePurpose; permission DataUsageEndDate
+  clauses of the signed contract: the same on both sides
+  announced for contract.negotiation: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = left out
+  announced for transfer.process: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction
+  announced for policy.monitor: permission FrameworkAgreement = left out; permission UsagePurpose = left out; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction
+  the provider went through: REQUESTED > AGREEING > AGREED > VERIFIED > FINALIZING > FINALIZED > INITIAL > STARTED > TERMINATING > TERMINATED
+                   was told: Policy in scope policy.monitor not fulfilled: [Permission constraints: [And constraint: [Constraint 'https://w3id.org/catenax/2025/9/policy/DataUsageEndDate' EQ '2026-12-25T11:21:44Z']]]
+  the partner  went through: INITIAL > REQUESTING > REQUESTED > AGREED > VERIFYING > VERIFIED > FINALIZED > STARTUP_REQUESTED > STARTED > TERMINATING_REQUESTED > TERMINATED
+                   was told: [{"@value":"Policy in scope policy.monitor not fulfilled: [Permission constraints: [And constraint: [Constraint 'https://w3id.org/catenax/2025/9/policy/DataUsageEndDate' EQ '2026-12-25T11:21:44Z']]]"}]
+

@@ -1,0 +1,43 @@
+=== A: agreed, keeps running   (1 runs, all with the same outcome and, apart from dates, the same words)
+  clauses of the offer: permission FrameworkAgreement; permission UsagePurpose; permission DataUsageEndDate
+  clauses of the signed contract: the same on both sides
+  announced for contract.negotiation: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction
+  announced for transfer.process: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction
+  announced for policy.monitor: permission FrameworkAgreement = left out; permission UsagePurpose = left out; permission DataUsageEndDate = left out
+  the provider went through: REQUESTED > AGREED > VERIFIED > FINALIZED > INITIAL > STARTING > STARTED
+                   was told: no reason
+  the partner  went through: INITIAL > REQUESTING > REQUESTED > AGREED > VERIFIED > FINALIZED > STARTED
+                   was told: no reason
+
+=== B: refused in the negotiation   (1 runs, all with the same outcome and, apart from dates, the same words)
+  clauses of the offer: permission FrameworkAgreement; permission UsagePurpose; permission DataUsageEndDate; prohibition UsageRestriction
+  announced for contract.negotiation: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction; prohibition UsageRestriction = checked by UsageRestrictionConstraintFunction
+  announced for transfer.process: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction; prohibition UsageRestriction = checked by UsageRestrictionConstraintFunction
+  announced for policy.monitor: permission FrameworkAgreement = left out; permission UsagePurpose = left out; permission DataUsageEndDate = left out; prohibition UsageRestriction = left out
+  the provider went through: no record of it
+                   was told: no reason
+  the partner  went through: INITIAL > TERMINATED
+                   was told: Failed to request contract to provider: {"@type":"ContractNegotiationError","code":"400","reason":["Contract offer is not valid: Policy in scope contract.negotiation not fulfilled: [Prohibition constraints: [Constraint 'https://w3id.org/catenax/2025/9/policy/UsageRestriction' IS_ALL_OF 'cx.thirdParty.forbidden:1']]"],"@context":["https://w3id.org/tractusx/auth/v1.0.0","https://w3id.org/catenax/2025/9/policy/context.jsonld","https://w3id.org/dspace/2025/1/context.jsonld","https://w3id.org/edc/dspace/v0.0.1"]}
+
+=== C: agreed, keeps running   (1 runs, all with the same outcome and, apart from dates, the same words)
+  clauses of the offer: permission FrameworkAgreement; permission UsagePurpose; permission DataUsageEndDefinition
+  clauses of the signed contract: the same on both sides
+  announced for contract.negotiation: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDefinition = checked by DataUsageEndDefinitionConstraintFunction
+  announced for transfer.process: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDefinition = checked by DataUsageEndDefinitionConstraintFunction
+  announced for policy.monitor: permission FrameworkAgreement = left out; permission UsagePurpose = left out; permission DataUsageEndDefinition = left out
+  the provider went through: REQUESTED > AGREED > VERIFIED > FINALIZED > INITIAL > STARTED
+                   was told: no reason
+  the partner  went through: INITIAL > REQUESTED > AGREED > VERIFIED > FINALIZED > STARTED
+                   was told: no reason
+
+=== D: agreed, keeps running   (1 runs, all with the same outcome and, apart from dates, the same words)
+  clauses of the offer: permission FrameworkAgreement; permission UsagePurpose; permission DataUsageEndDate
+  clauses of the signed contract: the same on both sides
+  announced for contract.negotiation: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction
+  announced for transfer.process: permission FrameworkAgreement = checked by FrameworkAgreementConstraintFunction; permission UsagePurpose = checked by UsagePurposeConstraintFunction; permission DataUsageEndDate = checked by DataUsageEndDateConstraintFunction
+  announced for policy.monitor: permission FrameworkAgreement = left out; permission UsagePurpose = left out; permission DataUsageEndDate = left out
+  the provider went through: REQUESTED > AGREED > VERIFIED > FINALIZED > INITIAL > STARTED
+                   was told: no reason
+  the partner  went through: INITIAL > REQUESTED > AGREED > VERIFIED > FINALIZED > STARTED
+                   was told: no reason
+

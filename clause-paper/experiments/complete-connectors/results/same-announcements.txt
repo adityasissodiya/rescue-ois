@@ -1,0 +1,11 @@
+0.13.0: 81 pairs of clause and phase seen on the complete connector, 81 announced as in the engine-only test, 0 differently, 0 not in that test
+50 of them announced as checks. By the engine-only test the answer of 38 never changes
+  negotiation: 22 announced, 20 never change
+  delivery starts: 24 announced, 18 never change
+  delivery runs: 4 announced, 0 never change
+
+0.12.4: 15 pairs of clause and phase seen on the complete connector, 15 announced as in the engine-only test, 0 differently, 0 not in that test
+10 of them announced as checks. By the engine-only test the answer of 8 never changes
+  negotiation: 5 announced, 4 never change
+  delivery starts: 5 announced, 4 never change
+  delivery runs: 0 announced, 0 never change

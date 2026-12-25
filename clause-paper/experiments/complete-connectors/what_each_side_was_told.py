@@ -7,7 +7,9 @@ For each contract: the states that each side went through, every reason that was
 announced before. Also checks two things that would change the meaning of a result: does every run tell the same story, and
 does the signed contract hold the same clauses as the offer? Reads the log of ClauseLifecycleEndToEndTest, changes nothing.
 """
-import csv, sys
+import csv, re, sys
+
+no_dates = lambda words: tuple(re.sub(r"\d{4}-\d\d-\d\dT[\d:.]+Z", "<date>", w) for w in words)   # contract D gets a new end date in every run
 
 def main(path, wanted):
     runs = {}
@@ -20,8 +22,8 @@ def main(path, wanted):
             for side in ("provider", "consumer"):
                 steps = [(r["event"], *(r["value"].split(" because: ", 1) + [""])[:2]) for r in rows if r["side"] == side and r["event"] in ("offer", "negotiation", "delivery", "running delivery")]
                 story.append((side, tuple(dict.fromkeys(f"{state}" for _, state, _ in steps)), tuple(dict.fromkeys(why for *_, why in steps if why))))
-            stories.setdefault((next((r["value"] for r in rows if r["event"] == "outcome"), "no outcome"), story[0][2], story[1][2]), []).append((run, rows, story))
-        print(f"=== {contract}: {' / '.join(k[0] for k in stories)}   ({sum(map(len, stories.values()))} runs, {'all with the same outcome and the same words' if len(stories) == 1 else 'NOT all the same'})")
+            stories.setdefault((next((r["value"] for r in rows if r["event"] == "outcome"), "no outcome"), no_dates(story[0][2]), no_dates(story[1][2])), []).append((run, rows, story))
+        print(f"=== {contract}: {' / '.join(k[0] for k in stories)}   ({sum(map(len, stories.values()))} runs, {'all with the same outcome and, apart from dates, the same words' if len(stories) == 1 else 'NOT all the same'})")
         run, rows, story = list(stories.values())[-1][-1]
         said = {(r["side"], r["event"]): r["value"] for r in rows}
         offer = said.get(("provider", "clauses of the offer"), ""); signed = {s: said.get((s, "clauses of the signed contract")) for s in ("provider", "consumer")}

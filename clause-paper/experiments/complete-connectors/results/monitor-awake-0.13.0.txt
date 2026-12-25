@@ -1,0 +1,61 @@
+221 rounds of the monitor in 6 console logs
+
+run 2026-12-25T11:15:50Z
+  contract  outcome                                      watched  rounds  looked at / running  this delivery looked at  refused after
+  A         agreed, keeps running                           62 s      13          1 / 1        yes                      -
+  B         refused in the negotiation                   no delivery, nothing to look at
+  C         agreed, started, then ended by the monitor      11 s       2          2 / 2        yes                      7 s
+  D         agreed, started, then ended by the monitor      27 s       5          2 / 2        yes                      24 s
+
+run 2026-12-25T11:18:41Z
+  contract  outcome                                      watched  rounds  looked at / running  this delivery looked at  refused after
+  13        agreed, keeps running                           23 s       4          1 / 1        yes                      -
+  14        agreed, keeps running                           22 s       4          2 / 2        yes                      -
+  15        agreed, keeps running                           23 s       5          3 / 3        yes                      -
+  16        agreed, keeps running                           22 s       5          4 / 4        yes                      -
+  17        agreed, keeps running                           23 s       5          5 / 5        yes                      -
+  18        agreed, keeps running                           23 s       4          6 / 6        yes                      -
+  19        refused in the negotiation                   no delivery, nothing to look at
+  20        refused in the negotiation                   no delivery, nothing to look at
+  21        refused in the negotiation                   no delivery, nothing to look at
+  22        agreed, keeps running                           22 s       5          7 / 7        yes                      -
+  23        agreed, keeps running                           22 s       5          8 / 8        yes                      -
+
+run 2026-12-25T11:16:18Z
+  contract  outcome                                      watched  rounds  looked at / running  this delivery looked at  refused after
+  A         agreed, keeps running                           62 s      12          1 / 1        yes                      -
+  B         refused in the negotiation                   no delivery, nothing to look at
+  C         agreed, started, then ended by the monitor      12 s       2          2 / 2        yes                      9 s
+  D         agreed, started, then ended by the monitor      27 s       6          2 / 2        yes                      25 s
+
+run 2026-12-25T11:19:21Z
+  contract  outcome                                      watched  rounds  looked at / running  this delivery looked at  refused after
+  A         agreed, keeps running                           63 s      12          1 / 1        yes                      -
+  B         refused in the negotiation                   no delivery, nothing to look at
+  C         agreed, started, then ended by the monitor      12 s       2          2 / 2        yes                      9 s
+  D         agreed, started, then ended by the monitor      26 s       5          2 / 2        yes                      22 s
+
+run 2026-12-25T11:16:56Z
+  contract  outcome                                      watched  rounds  looked at / running  this delivery looked at  refused after
+  01        agreed, keeps running                           22 s       4          1 / 1        yes                      -
+  02        agreed, keeps running                           23 s       4          2 / 2        yes                      -
+  03        agreed, keeps running                           23 s       4          3 / 3        yes                      -
+  04        agreed, keeps running                           23 s       4          4 / 4        yes                      -
+  05        agreed, keeps running                           22 s       4          5 / 5        yes                      -
+  06        agreed, keeps running                           22 s       4          6 / 6        yes                      -
+  07        agreed, keeps running                           23 s       5          7 / 7        yes                      -
+  08        agreed, keeps running                           23 s       5          8 / 8        yes                      -
+  09        agreed, keeps running                           23 s       4          9 / 9        yes                      -
+  10        agreed, keeps running                           23 s       4         10 / 10       yes                      -
+  11        agreed, keeps running                           22 s       4         11 / 11       yes                      -
+  12        agreed, keeps running                           23 s       4         12 / 12       yes                      -
+
+run 2026-12-25T11:23:44Z
+  contract  outcome                                      watched  rounds  looked at / running  this delivery looked at  refused after
+  1.a       refused in the negotiation                   no delivery, nothing to look at
+  1.b.i     refused in the negotiation                   no delivery, nothing to look at
+  1.b.ii    refused in the negotiation                   no delivery, nothing to look at
+  2.a       agreed, keeps running                           22 s       4          1 / 1        yes                      -
+  2.b       agreed, keeps running                           22 s       5          2 / 2        yes                      -
+
+the monitor looked at every delivery that we watched

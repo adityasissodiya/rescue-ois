@@ -1,0 +1,30 @@
+function,clause,answer,comment calls it a placeholder that always returns true,tests ask for its answer,and expect true,and expect false
+AffiliatesBpnlPermissionConstraintFunction,AffiliatesBpnl,never changes,yes,0,0,0
+AffiliatesBpnlProhibitionConstraintFunction,AffiliatesBpnl,never changes,yes,1,1,0
+AffiliatesRegionPermissionConstraintFunction,AffiliatesRegion,never changes,yes,0,0,0
+AffiliatesRegionProhibitionConstraintFunction,AffiliatesRegion,never changes,yes,1,1,0
+BusinessPartnerGroupConstraintFunction,BusinessPartnerGroup,changes,no,2,2,0
+BusinessPartnerNumberConstraintFunction,BusinessPartnerNumber,changes,no,5,2,3
+ConfidentialInformationMeasuresConstraintFunction,ConfidentialInformationMeasures,never changes,yes,1,1,0
+ConfidentialInformationSharingConstraintFunction,ConfidentialInformationSharing,never changes,yes,1,1,0
+ContractReferenceConstraintFunction,ContractReference,never changes,yes,1,1,0
+ContractTerminationConstraintFunction,ContractTermination,never changes,yes,1,1,0
+DataFrequencyConstraintFunction,DataFrequency,never changes,yes,1,1,0
+DataProvisioningEndDateConstraintFunction,DataProvisioningEndDate,changes,no,0,0,0
+DataProvisioningEndDurationDaysConstraintFunction,DataProvisioningEndDurationDays,changes,no,0,0,0
+DataUsageEndDateConstraintFunction,DataUsageEndDate,changes,no,0,0,0
+DataUsageEndDefinitionConstraintFunction,DataUsageEndDefinition,never changes,yes,1,1,0
+DataUsageEndDurationDaysConstraintFunction,DataUsageEndDurationDays,changes,no,0,0,0
+ExcludingUsageConstraintFunction,ExclusiveUsage,never changes,yes,1,1,0
+FrameworkAgreementConstraintFunction,FrameworkAgreement,changes,no,28,2,3
+JurisdictionLocationConstraintFunction,JurisdictionLocation,never changes,yes,1,1,0
+JurisdictionLocationReferenceConstraintFunction,JurisdictionLocationReference,never changes,yes,1,1,0
+LiabilityConstraintFunction,Liability,never changes,yes,1,1,0
+MembershipCredentialConstraintFunction,Membership,changes,no,8,0,0
+PrecedenceConstraintFunction,Precedence,never changes,yes,1,1,0
+UsagePurposeConstraintFunction,UsagePurpose,never changes,yes,1,1,0
+UsageRestrictionConstraintFunction,UsageRestriction,never changes,yes,1,1,0
+VersionChangesConstraintFunction,VersionChanges,never changes,yes,1,1,0
+WarrantyConstraintFunction,Warranty,never changes,yes,1,1,0
+WarrantyDefinitionConstraintFunction,WarrantyDefinition,never changes,yes,1,1,0
+WarrantyDurationMonthsConstraintFunction,WarrantyDurationMonths,never changes,yes,1,1,0
