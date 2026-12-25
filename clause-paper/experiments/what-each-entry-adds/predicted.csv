@@ -1,0 +1,5 @@
+reader,deadlines: right,deadlines: wrong,deadlines: silent,contracts: right,contracts: wrong,contracts: silent
+preview of today,4,0,12,0,0,36
+preview + facts,16,0,0,27,9,0
+preview + facts + effect,16,0,0,36,0,0
+facts and effect of the other release,0,16,0,32,4,0

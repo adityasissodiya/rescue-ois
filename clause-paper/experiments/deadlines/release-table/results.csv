@@ -1,0 +1,5 @@
+reader,right,wrong,silent,as predicted,complete: right,complete: wrong,complete: silent
+table for the installed release,16,0,0,yes,16,0,0
+table for the other release,0,16,0,yes,0,16,0
+"tables for both releases, installed release not known",0,0,16,yes,0,0,16
+"three entries handed out by the installed connector, release not named",16,0,0,yes,16,0,0
