@@ -1,0 +1,13 @@
+reader,right,wrong,silent,as predicted,answers: right,"answers: said yes, but refused","answers: said no, but delivered",answers: silent
+"connector's preview, read with care",4,0,12,yes,252,0,0,756
+"connector's preview, names taken at their word",8,8,0,yes,780,96,132,0
+"public documents, read with care",6,0,10,yes,408,0,0,600
+"public documents, clause taken at its word",4,12,0,yes,648,96,264,0
+preview with the four entries,16,0,0,yes,1008,0,0,0
+"installed connector, asked at the signature",16,0,0,yes,1008,0,0,0
+"installed connector, asked 8 hours before the signature",12,4,0,yes,988,0,20,0
+our old sketch,12,4,0,yes,912,72,24,0
+four entries without: which facts,4,0,12,yes,252,0,0,756
+four entries without: when,8,0,8,yes,648,0,0,360
+four entries without: which effect,0,0,16,yes,144,0,0,864
+four entries without: which release,0,0,16,yes,288,0,0,720

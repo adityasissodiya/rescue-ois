@@ -1,0 +1,10 @@
+reader,right,wrong,silent,the same count as with the engine alone
+"connector's preview, read with care",4,0,12,yes
+"connector's preview, names taken at their word",8,8,0,yes
+"public documents, read with care",6,0,10,yes
+"public documents, clause taken at its word",4,12,0,yes
+preview with the four entries,16,0,0,yes
+four entries without: which facts,4,0,12,yes
+four entries without: when,8,0,8,yes
+four entries without: which effect,0,0,16,yes
+four entries without: which release,0,0,16,yes

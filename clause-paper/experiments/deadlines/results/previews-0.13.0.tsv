@@ -1,0 +1,13 @@
+clause	moment	left out	function	reasons
+DataUsageEndDate	negotiation	yes	null	leftOperand 'DataUsageEndDate' is not bound to scope 'contract.negotiation'; leftOperand 'DataUsageEndDate' is not bound to any function within scope 'contract.negotiation'
+DataUsageEndDate	start	no	DataUsageEndDateConstraintFunction	
+DataUsageEndDate	running	no	DataUsageEndDateConstraintFunction	
+DataProvisioningEndDate	negotiation	yes	null	leftOperand 'DataProvisioningEndDate' is not bound to scope 'contract.negotiation'; leftOperand 'DataProvisioningEndDate' is not bound to any function within scope 'contract.negotiation'
+DataProvisioningEndDate	start	no	DataProvisioningEndDateConstraintFunction	
+DataProvisioningEndDate	running	no	DataProvisioningEndDateConstraintFunction	
+DataUsageEndDurationDays	negotiation	yes	null	leftOperand 'DataUsageEndDurationDays' is not bound to scope 'contract.negotiation'; leftOperand 'DataUsageEndDurationDays' is not bound to any function within scope 'contract.negotiation'
+DataUsageEndDurationDays	start	no	DataUsageEndDurationDaysConstraintFunction	
+DataUsageEndDurationDays	running	no	DataUsageEndDurationDaysConstraintFunction	
+DataProvisioningEndDurationDays	negotiation	yes	null	leftOperand 'DataProvisioningEndDurationDays' is not bound to scope 'contract.negotiation'; leftOperand 'DataProvisioningEndDurationDays' is not bound to any function within scope 'contract.negotiation'
+DataProvisioningEndDurationDays	start	no	DataProvisioningEndDurationDaysConstraintFunction	
+DataProvisioningEndDurationDays	running	no	DataProvisioningEndDurationDaysConstraintFunction	

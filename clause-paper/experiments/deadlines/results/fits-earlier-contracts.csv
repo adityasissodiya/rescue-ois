@@ -1,0 +1,37 @@
+release,contract,the four entries say,because of,observed on two complete connectors,same
+0.13.0,A,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,B,refused in the negotiation,UsageRestriction: always no,refused in the negotiation,yes
+0.13.0,C,"agreed, started, then ended by the monitor",DataUsageEndDefinition: always no,"agreed, started, then ended by the monitor",yes
+0.13.0,D,"agreed, started, then ended by the monitor",DataUsageEndDate: looks at date and value,"agreed, started, then ended by the monitor",yes
+0.13.0,01,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,02,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,03,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,04,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,05,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,06,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,07,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,08,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,09,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,10,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,11,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,12,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,13,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,14,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,15,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,16,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,17,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,18,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,19,refused in the negotiation,AffiliatesRegion: always no,refused in the negotiation,yes
+0.13.0,20,refused in the negotiation,AffiliatesBpnl: always no,refused in the negotiation,yes
+0.13.0,21,refused in the negotiation,UsageRestriction: always no,refused in the negotiation,yes
+0.13.0,22,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,23,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,1.a,refused in the negotiation,UsageRestriction: always no,refused in the negotiation,yes
+0.13.0,1.b.i,refused in the negotiation,UsageRestriction: always no,refused in the negotiation,yes
+0.13.0,1.b.ii,refused in the negotiation,UsageRestriction: always no,refused in the negotiation,yes
+0.13.0,2.a,"agreed, keeps running",,"agreed, keeps running",yes
+0.13.0,2.b,"agreed, keeps running",,"agreed, keeps running",yes
+0.12.4,A,"agreed, keeps running",,"agreed, keeps running",yes
+0.12.4,B,refused in the negotiation,UsageRestriction: always no,refused in the negotiation,yes
+0.12.4,C,"agreed, keeps running",,"agreed, keeps running",yes
+0.12.4,D,"agreed, keeps running",,"agreed, keeps running",yes

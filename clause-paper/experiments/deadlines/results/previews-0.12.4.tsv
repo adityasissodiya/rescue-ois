@@ -1,0 +1,13 @@
+clause	moment	left out	function	reasons
+DataUsageEndDate	negotiation	no	DataUsageEndDateConstraintFunction	
+DataUsageEndDate	start	no	DataUsageEndDateConstraintFunction	
+DataUsageEndDate	running	yes	null	leftOperand 'DataUsageEndDate' is not bound to scope 'policy.monitor'; leftOperand 'DataUsageEndDate' is not bound to any function within scope 'policy.monitor'
+DataProvisioningEndDate	negotiation	no	DataProvisioningEndDateConstraintFunction	
+DataProvisioningEndDate	start	no	DataProvisioningEndDateConstraintFunction	
+DataProvisioningEndDate	running	yes	null	leftOperand 'DataProvisioningEndDate' is not bound to scope 'policy.monitor'; leftOperand 'DataProvisioningEndDate' is not bound to any function within scope 'policy.monitor'
+DataUsageEndDurationDays	negotiation	no	DataUsageEndDurationDaysConstraintFunction	
+DataUsageEndDurationDays	start	no	DataUsageEndDurationDaysConstraintFunction	
+DataUsageEndDurationDays	running	yes	null	leftOperand 'DataUsageEndDurationDays' is not bound to scope 'policy.monitor'; leftOperand 'DataUsageEndDurationDays' is not bound to any function within scope 'policy.monitor'
+DataProvisioningEndDurationDays	negotiation	no	DataProvisioningEndDurationDaysConstraintFunction	
+DataProvisioningEndDurationDays	start	no	DataProvisioningEndDurationDaysConstraintFunction	
+DataProvisioningEndDurationDays	running	yes	null	leftOperand 'DataProvisioningEndDurationDays' is not bound to scope 'policy.monitor'; leftOperand 'DataProvisioningEndDurationDays' is not bound to any function within scope 'policy.monitor'

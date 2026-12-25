@@ -8,6 +8,7 @@
 | `makers-own-tests/` | Which of the announced checks the makers themselves test with an answer that must be no | Done. Reads the source code and runs nothing |
 | `after-the-second-review/` | Repeats the technical points of a second review: two contracts for which our sketch of the clause record is wrong, which code gives the answers, and where the previews of both releases are the same | Done. `./run.sh` repeats it in about half a minute |
 | `start-after-the-end-date/` | The same contract with an end date, on two complete connectors of each release. The partner asks for the data after that date | Done on 25 December 2026. Three pairs of runs, all outcomes as predicted. One remark on the text of the preview |
+| `deadlines/` | **The use case of the paper: a contract for 30 days.** Who can tell two companies before they sign what will happen to a contract with a deadline? Compares the connector's preview, the public documents, a preview with four more entries, and asking the connector. Engine alone and two complete connectors | Done on 25 December 2026. All as predicted |
 
 ## Engine only
 

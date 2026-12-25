@@ -1,0 +1,25 @@
+clause	value	moment	the sketch says
+DataUsageEndDate	2027-09-30T23:59:59Z	start	checked
+DataUsageEndDate	2027-09-30T23:59:59Z	running	checked
+DataUsageEndDate	2027-12-31T18:00:00+01:00	start	checked
+DataUsageEndDate	2027-12-31T18:00:00+01:00	running	checked
+DataProvisioningEndDate	2027-10-15T12:00:00Z	start	checked
+DataProvisioningEndDate	2027-10-15T12:00:00Z	running	checked
+DataProvisioningEndDate	2028-02-29T09:00:00+01:00	start	checked
+DataProvisioningEndDate	2028-02-29T09:00:00+01:00	running	checked
+DataUsageEndDurationDays	1	start	always refuses
+DataUsageEndDurationDays	1	running	always refuses
+DataUsageEndDurationDays	2	start	checked
+DataUsageEndDurationDays	2	running	checked
+DataUsageEndDurationDays	30	start	checked
+DataUsageEndDurationDays	30	running	checked
+DataUsageEndDurationDays	365	start	checked
+DataUsageEndDurationDays	365	running	checked
+DataProvisioningEndDurationDays	1	start	always refuses
+DataProvisioningEndDurationDays	1	running	always refuses
+DataProvisioningEndDurationDays	2	start	checked
+DataProvisioningEndDurationDays	2	running	checked
+DataProvisioningEndDurationDays	30	start	checked
+DataProvisioningEndDurationDays	30	running	checked
+DataProvisioningEndDurationDays	365	start	checked
+DataProvisioningEndDurationDays	365	running	checked

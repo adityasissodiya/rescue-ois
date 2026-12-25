@@ -1,0 +1,25 @@
+clause	value	moment	the sketch says
+DataUsageEndDate	2027-09-30T23:59:59Z	start	announced, but always says yes
+DataUsageEndDate	2027-09-30T23:59:59Z	running	not looked at
+DataUsageEndDate	2027-12-31T18:00:00+01:00	start	announced, but always says yes
+DataUsageEndDate	2027-12-31T18:00:00+01:00	running	not looked at
+DataProvisioningEndDate	2027-10-15T12:00:00Z	start	announced, but always says yes
+DataProvisioningEndDate	2027-10-15T12:00:00Z	running	not looked at
+DataProvisioningEndDate	2028-02-29T09:00:00+01:00	start	announced, but always says yes
+DataProvisioningEndDate	2028-02-29T09:00:00+01:00	running	not looked at
+DataUsageEndDurationDays	1	start	announced, but always says yes
+DataUsageEndDurationDays	1	running	not looked at
+DataUsageEndDurationDays	2	start	announced, but always says yes
+DataUsageEndDurationDays	2	running	not looked at
+DataUsageEndDurationDays	30	start	announced, but always says yes
+DataUsageEndDurationDays	30	running	not looked at
+DataUsageEndDurationDays	365	start	announced, but always says yes
+DataUsageEndDurationDays	365	running	not looked at
+DataProvisioningEndDurationDays	1	start	announced, but always says yes
+DataProvisioningEndDurationDays	1	running	not looked at
+DataProvisioningEndDurationDays	2	start	announced, but always says yes
+DataProvisioningEndDurationDays	2	running	not looked at
+DataProvisioningEndDurationDays	30	start	announced, but always says yes
+DataProvisioningEndDurationDays	30	running	not looked at
+DataProvisioningEndDurationDays	365	start	announced, but always says yes
+DataProvisioningEndDurationDays	365	running	not looked at
