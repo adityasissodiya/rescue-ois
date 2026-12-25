@@ -1,0 +1,17 @@
+rule,clause,phase,0.12.4,0.13.0,another answer in at least one situation
+permission,UsagePurpose,offer is listed,crashes,always no,yes
+permission,ContractReference,offer is listed,crashes,always no,yes
+permission,DataUsageEndDurationDays,negotiation,always yes,left out,no
+permission,DataUsageEndDurationDays,delivery starts,always yes,looks at date and value,yes
+permission,DataUsageEndDurationDays,delivery runs,left out,looks at date and value,yes
+permission,DataUsageEndDate,negotiation,always yes,left out,no
+permission,DataUsageEndDate,delivery starts,always yes,looks at date and value,yes
+permission,DataUsageEndDate,delivery runs,left out,looks at date and value,yes
+permission,DataUsageEndDefinition,negotiation,always yes,left out,no
+permission,DataUsageEndDefinition,delivery runs,left out,always no,yes
+obligation,DataProvisioningEndDurationDays,negotiation,always yes,left out,no
+obligation,DataProvisioningEndDurationDays,delivery starts,always yes,looks at date and value,yes
+obligation,DataProvisioningEndDurationDays,delivery runs,left out,looks at date and value,yes
+obligation,DataProvisioningEndDate,negotiation,always yes,left out,no
+obligation,DataProvisioningEndDate,delivery starts,always yes,looks at date and value,yes
+obligation,DataProvisioningEndDate,delivery runs,left out,looks at date and value,yes

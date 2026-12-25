@@ -1,0 +1,36 @@
+Release 0.13.0
+
+Contract A: NAMES MISSING (UsagePurpose)
+  rule         clause                           value                              | in the negotiation              | at the start                    | while the delivery runs         | who answers for it
+  permission   FrameworkAgreement               DataExchangeGovernance:1.0         | checked                         | checked                         | not looked at                   | the provider's connector
+  permission   UsagePurpose                     cx.circular.dpp:1                  | announced, but always says yes  | announced, but always says yes  | not looked at                   | NOBODY YET
+  permission   DataUsageEndDate                 2036-01-01T00:00:00Z               | not looked at                   | checked                         | checked                         | the provider's connector
+
+Contract B: DO NOT OFFER (UsageRestriction: can never be agreed; UsageRestriction: can be agreed, but the delivery never starts)
+  rule         clause                           value                              | in the negotiation              | at the start                    | while the delivery runs         | who answers for it
+  permission   FrameworkAgreement               DataExchangeGovernance:1.0         | checked                         | checked                         | not looked at                   | the provider's connector
+  permission   UsagePurpose                     cx.circular.dpp:1                  | announced, but always says yes  | announced, but always says yes  | not looked at                   | NOBODY YET
+  permission   DataUsageEndDate                 2036-01-01T00:00:00Z               | not looked at                   | checked                         | checked                         | the provider's connector
+  prohibition  UsageRestriction                 cx.thirdParty.forbidden:1          | always refuses                  | always refuses                  | not looked at                   | NOBODY YET
+
+Contract C: DO NOT OFFER (DataUsageEndDefinition: the running delivery will be ended)
+  rule         clause                           value                              | in the negotiation              | at the start                    | while the delivery runs         | who answers for it
+  permission   FrameworkAgreement               DataExchangeGovernance:1.0         | checked                         | checked                         | not looked at                   | the provider's connector
+  permission   UsagePurpose                     cx.circular.dpp:1                  | announced, but always says yes  | announced, but always says yes  | not looked at                   | NOBODY YET
+  permission   DataUsageEndDefinition           cx.dataUsageEnd.unlimited:1        | not looked at                   | announced, but always says yes  | always refuses                  | NOBODY YET
+
+Contract D: NAMES MISSING (UsagePurpose)
+  rule         clause                           value                              | in the negotiation              | at the start                    | while the delivery runs         | who answers for it
+  permission   FrameworkAgreement               DataExchangeGovernance:1.0         | checked                         | checked                         | not looked at                   | the provider's connector
+  permission   UsagePurpose                     cx.circular.dpp:1                  | announced, but always says yes  | announced, but always says yes  | not looked at                   | NOBODY YET
+  permission   DataUsageEndDate                 2026-01-02T00:00:30Z               | not looked at                   | checked                         | checked                         | the provider's connector
+
+
+Release 0.12.4
+
+Contract D: NAMES MISSING (UsagePurpose, DataUsageEndDate)
+  rule         clause                           value                              | in the negotiation              | at the start                    | while the delivery runs         | who answers for it
+  permission   FrameworkAgreement               DataExchangeGovernance:1.0         | checked                         | checked                         | not looked at                   | the provider's connector
+  permission   UsagePurpose                     cx.circular.dpp:1                  | announced, but always says yes  | announced, but always says yes  | not looked at                   | NOBODY YET
+  permission   DataUsageEndDate                 2026-01-02T00:00:30Z               | announced, but always says yes  | announced, but always says yes  | not looked at                   | NOBODY YET
+

@@ -1,0 +1,51 @@
+# The experiments
+
+| Folder | What it shows | State |
+|---|---|---|
+| `engine-only/` | What the policy engine and the clause checks of the connector answer, without the rest of the connector. Both maintained releases, sources unchanged | Done. `python3 run_all.py` repeats it in a few seconds |
+| `complete-connectors/` | The same contracts between two complete connectors that exchange messages | **Open. This decides what the paper may say** |
+
+## Engine only
+
+```
+cd engine-only
+python3 run_all.py
+```
+
+Expected last line: `all 8 files are the same as the saved results`. It needs Java 17 or newer and Python 3.9 or newer.
+
+- `results/summary.csv` and `announced-or-real.csv`: what the connector announces, and what it does. The basis for Table 1.
+- `results/contracts.csv`: our 27 test contracts, for both releases, and for the new one after the two repairs.
+- `results/record-examples.txt`: the clause record of contracts A to D. The basis for the figure in section 5.
+- `results/answers-*.csv`: all single answers with the reasons that the engine gives.
+- `official_examples.py`: turns the five worked examples of the official guidance into contracts. The guidance is protected, so the script reads it from the public repository. Its first lines say how.
+- `python3 run_all.py --contract my-contract.json` shows the clause record for any contract.
+- `build.py` builds the two jar files again from the released sources. You need it only if you change a test program in `src/`.
+
+**What is ours, and what is not.** Unchanged: the engine, the clause checks, and the code with which the connector registers them. Ours: the test programs; a list with one known partner in place of the partner directory; empty copies of annotations and of a few interfaces. Not covered: the web interface and the messages between two connectors.
+
+## Two complete connectors
+
+`complete-connectors/README.md` has the steps.
+
+| Contract | One clause differs from A | Predicted for 0.13.0 | Predicted for 0.12.4 |
+|---|---|---|---|
+| A | nothing: general rules accepted, passport purpose, use until 2036 | agreed, keeps running | the same |
+| B | plus "do not pass the data on" | refused in the negotiation | the same |
+| C | no end date instead of 2036 | agreed, started, then ended by the monitor | agreed, keeps running |
+| D | the end date is reached after 30 seconds | agreed, started, then ended by the monitor, **at that date** | agreed, keeps running, **past the date** |
+
+A shows that the set-up works. D shows that the monitor is awake: without D, a surviving A would prove nothing. All predictions were fixed on 25 December 2026, before any complete run (`complete-connectors/predicted.csv`).
+
+### What the result means
+
+| Result on 0.13.0 | Then |
+|---|---|
+| A to D as predicted | Findings 2 and 3 in `brief.md` hold for complete connectors. Go on |
+| B is agreed | Something on the way changes or skips the ban. Compare "clauses of the offer" with "clauses of the signed contract" in the log. Drop claim 6, or say what compensates for it |
+| B cannot be offered | Some check at the creation is stricter than we saw. Report its message. Claim 6 becomes smaller: the connector does warn |
+| C keeps running, D ends | Something protects contracts without an end date. Find it in the log. Drop claim 7 |
+| D keeps running, or A ends | The set-up is wrong. **Nothing can be concluded.** Repair the set-up first |
+| B and C both work | The heart of the paper is then finding 1 alone: announced, but not checked. That may be too thin. Stop and talk to the author |
+
+A timeout is never a result.

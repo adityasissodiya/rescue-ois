@@ -1,0 +1,1312 @@
+[
+ {
+  "id": "A",
+  "group": "first",
+  "text": "control: framework agreement, purpose, use until 2036",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "B",
+  "group": "first",
+  "text": "like A, and the data must not be passed on to others",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "prohibition": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "leftOperand": "UsageRestriction",
+       "operator": "isAllOf",
+       "rightOperand": [
+        "cx.thirdParty.forbidden:1"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "C",
+  "group": "first",
+  "text": "like A, but the data may be used without an end date",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDefinition",
+         "operator": "eq",
+         "rightOperand": "cx.dataUsageEnd.unlimited:1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "D",
+  "group": "first",
+  "text": "like A, but the end date is reached after 30 seconds",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "NOW+30s"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "01",
+  "group": "every",
+  "text": "permission Membership: the partner is a member of the data space",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "Membership",
+         "operator": "eq",
+         "rightOperand": "active"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "02",
+  "group": "every",
+  "text": "permission ContractReference: another contract also applies",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "ContractReference",
+         "operator": "isAllOf",
+         "rightOperand": [
+          "ContractID250620197"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "03",
+  "group": "every",
+  "text": "permission AffiliatesRegion: affiliated companies in these regions may use the data",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "AffiliatesRegion",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.region.europe:1",
+          "cx.region.northAmerica:1"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "04",
+  "group": "every",
+  "text": "permission AffiliatesBpnl: these affiliated companies may use the data",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "AffiliatesBpnl",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "BPNL012345678910"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "05",
+  "group": "every",
+  "text": "permission DataFrequency: the data is delivered once",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "DataFrequency",
+         "operator": "eq",
+         "rightOperand": "cx.dataFrequency.once:1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "06",
+  "group": "every",
+  "text": "permission VersionChanges: smaller changes of the data format are allowed",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "VersionChanges",
+         "operator": "eq",
+         "rightOperand": "cx.versionChanges.minor:1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "07",
+  "group": "every",
+  "text": "permission ContractTermination: the data may be kept after the contract ends",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "ContractTermination",
+         "operator": "eq",
+         "rightOperand": "cx.data.keeping:1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "08",
+  "group": "every",
+  "text": "permission ConfidentialInformationMeasures: protect confidential information",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "ConfidentialInformationMeasures",
+         "operator": "eq",
+         "rightOperand": "cx.confidentiality.measures:1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "09",
+  "group": "every",
+  "text": "permission ConfidentialInformationSharing: confidential information may go to these groups of companies",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "ConfidentialInformationSharing",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.sharing.affiliates:1",
+          "cx.sharing.managedLegalEntity:1"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "10",
+  "group": "every",
+  "text": "permission ExclusiveUsage: only this partner may use the data",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "ExclusiveUsage",
+         "operator": "eq",
+         "rightOperand": "cx.exclusiveUsage.dataConsumer:1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "11",
+  "group": "every",
+  "text": "permission Warranty: no warranty",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "Warranty",
+         "operator": "eq",
+         "rightOperand": "cx.warranty.none:1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "12",
+  "group": "every",
+  "text": "permission WarrantyDurationMonths: warranty for this many months",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "WarrantyDurationMonths",
+         "operator": "eq",
+         "rightOperand": "12"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "13",
+  "group": "every",
+  "text": "permission WarrantyDefinition: warranty until the contract ends",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "WarrantyDefinition",
+         "operator": "eq",
+         "rightOperand": "cx.warranty.contractEndDate:1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "14",
+  "group": "every",
+  "text": "permission Liability: who pays for which kind of mistake",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "Liability",
+         "operator": "eq",
+         "rightOperand": "cx.grossNegligence:1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "15",
+  "group": "every",
+  "text": "permission JurisdictionLocation: the court of this place decides",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "JurisdictionLocation",
+         "operator": "eq",
+         "rightOperand": "Munich"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "16",
+  "group": "every",
+  "text": "permission JurisdictionLocationReference: the court at the receiver's place decides",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "JurisdictionLocationReference",
+         "operator": "eq",
+         "rightOperand": "cx.location.dataConsumer:1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "17",
+  "group": "every",
+  "text": "permission Precedence: which text wins when two contradict each other",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        },
+        {
+         "leftOperand": "Precedence",
+         "operator": "eq",
+         "rightOperand": "cx.precedence.contractReference:1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "18",
+  "group": "every",
+  "text": "permission DataUsageEndDurationDays: the data may be used for this many days",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDurationDays",
+         "operator": "eq",
+         "rightOperand": "3650"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "19",
+  "group": "every",
+  "text": "prohibition AffiliatesRegion: affiliated companies in these regions must not use the data",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "prohibition": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "leftOperand": "AffiliatesRegion",
+       "operator": "isAnyOf",
+       "rightOperand": [
+        "cx.region.europe:1",
+        "cx.region.northAmerica:1"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "20",
+  "group": "every",
+  "text": "prohibition AffiliatesBpnl: these affiliated companies must not use the data",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "prohibition": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "leftOperand": "AffiliatesBpnl",
+       "operator": "isAnyOf",
+       "rightOperand": [
+        "BPNL012345678910"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "21",
+  "group": "every",
+  "text": "prohibition UsageRestriction: the data must not be altered",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "prohibition": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "leftOperand": "UsageRestriction",
+       "operator": "isAllOf",
+       "rightOperand": [
+        "cx.manipulation.forbidden:1"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "22",
+  "group": "every",
+  "text": "obligation DataProvisioningEndDurationDays: the provider delivers for this many days",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "obligation": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "leftOperand": "DataProvisioningEndDurationDays",
+       "operator": "eq",
+       "rightOperand": "3650"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "23",
+  "group": "every",
+  "text": "obligation DataProvisioningEndDate: the provider delivers until this date",
+  "contract": {
+   "@context": [
+    "https://w3id.org/dspace/2025/1/odrl-profile.jsonld",
+    "https://w3id.org/catenax/2025/9/policy/context.jsonld"
+   ],
+   "@type": "Set",
+   "@id": "id",
+   "profile": "https://w3id.org/catenax/2025/9/policy/schema/policy-schema.json",
+   "permission": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "and": [
+        {
+         "leftOperand": "FrameworkAgreement",
+         "operator": "eq",
+         "rightOperand": "DataExchangeGovernance:1.0"
+        },
+        {
+         "leftOperand": "UsagePurpose",
+         "operator": "isAnyOf",
+         "rightOperand": [
+          "cx.circular.dpp:1"
+         ]
+        },
+        {
+         "leftOperand": "DataUsageEndDate",
+         "operator": "eq",
+         "rightOperand": "2036-01-01T00:00:00Z"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "obligation": [
+    {
+     "action": "use",
+     "constraint": [
+      {
+       "leftOperand": "DataProvisioningEndDate",
+       "operator": "eq",
+       "rightOperand": "2036-01-01T00:00:00Z"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

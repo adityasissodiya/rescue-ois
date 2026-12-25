@@ -1,0 +1,1 @@
+package com.fasterxml.jackson.annotation; public @interface JsonTypeInfo { Id use(); As include() default As.PROPERTY; String property() default ""; enum Id {NAME,CLASS} enum As {PROPERTY,EXISTING_PROPERTY} }

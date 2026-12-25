@@ -1,0 +1,33 @@
+contract,text,0.13.0,0.12.4
+A,"control: framework agreement, purpose, use until 2036","agreed, keeps running","agreed, keeps running"
+B,"like A, and the data must not be passed on to others",refused in the negotiation,refused in the negotiation
+C,"like A, but the data may be used without an end date","agreed, started, then ended by the monitor","agreed, keeps running"
+D,"like A, but the end date is reached after 30 seconds","agreed, started, then ended by the monitor","agreed, keeps running"
+01,permission Membership: the partner is a member of the data space,"agreed, keeps running","agreed, keeps running"
+02,permission ContractReference: another contract also applies,"agreed, keeps running","agreed, keeps running"
+03,permission AffiliatesRegion: affiliated companies in these regions may use the data,"agreed, keeps running","agreed, keeps running"
+04,permission AffiliatesBpnl: these affiliated companies may use the data,"agreed, keeps running","agreed, keeps running"
+05,permission DataFrequency: the data is delivered once,"agreed, keeps running","agreed, keeps running"
+06,permission VersionChanges: smaller changes of the data format are allowed,"agreed, keeps running","agreed, keeps running"
+07,permission ContractTermination: the data may be kept after the contract ends,"agreed, keeps running","agreed, keeps running"
+08,permission ConfidentialInformationMeasures: protect confidential information,"agreed, keeps running","agreed, keeps running"
+09,permission ConfidentialInformationSharing: confidential information may go to these groups of companies,"agreed, keeps running","agreed, keeps running"
+10,permission ExclusiveUsage: only this partner may use the data,"agreed, keeps running","agreed, keeps running"
+11,permission Warranty: no warranty,"agreed, keeps running","agreed, keeps running"
+12,permission WarrantyDurationMonths: warranty for this many months,"agreed, keeps running","agreed, keeps running"
+13,permission WarrantyDefinition: warranty until the contract ends,"agreed, keeps running","agreed, keeps running"
+14,permission Liability: who pays for which kind of mistake,"agreed, keeps running","agreed, keeps running"
+15,permission JurisdictionLocation: the court of this place decides,"agreed, keeps running","agreed, keeps running"
+16,permission JurisdictionLocationReference: the court at the receiver's place decides,"agreed, keeps running","agreed, keeps running"
+17,permission Precedence: which text wins when two contradict each other,"agreed, keeps running","agreed, keeps running"
+18,permission DataUsageEndDurationDays: the data may be used for this many days,"agreed, keeps running","agreed, keeps running"
+19,prohibition AffiliatesRegion: affiliated companies in these regions must not use the data,refused in the negotiation,refused in the negotiation
+20,prohibition AffiliatesBpnl: these affiliated companies must not use the data,refused in the negotiation,refused in the negotiation
+21,prohibition UsageRestriction: the data must not be altered,refused in the negotiation,refused in the negotiation
+22,obligation DataProvisioningEndDurationDays: the provider delivers for this many days,"agreed, keeps running","agreed, keeps running"
+23,obligation DataProvisioningEndDate: the provider delivers until this date,"agreed, keeps running","agreed, keeps running"
+1.a,official example 1.a: one contract for everything,refused in the negotiation,refused in the negotiation
+1.b.i,"official example 1.b.i: 1.a plus another contract, this one wins",refused in the negotiation,refused in the negotiation
+1.b.ii,"official example 1.b.ii: 1.a plus another contract, the other one wins",refused in the negotiation,refused in the negotiation
+2.a,official example 2.a: the other contract has all terms,"agreed, keeps running","agreed, keeps running"
+2.b,official example 2.b: 2.a with a few clauses more,"agreed, keeps running","agreed, keeps running"

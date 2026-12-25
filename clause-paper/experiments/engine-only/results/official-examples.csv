@@ -1,0 +1,16 @@
+release,example,clauses,bans,creation,outcome,announced checks,of these: real,record
+0.13.0,1.a,15,2,allowed,refused in the negotiation,27,4,DO NOT OFFER
+0.13.0,1.b.i,17,2,allowed,refused in the negotiation,31,4,DO NOT OFFER
+0.13.0,1.b.ii,17,2,allowed,refused in the negotiation,31,4,DO NOT OFFER
+0.13.0,2.a,3,0,allowed,"agreed, keeps running",6,2,NAMES MISSING
+0.13.0,2.b,5,0,allowed,"agreed, keeps running",10,4,NAMES MISSING
+0.12.4,1.a,15,2,allowed,refused in the negotiation,28,2,DO NOT OFFER
+0.12.4,1.b.i,17,2,allowed,refused in the negotiation,32,2,DO NOT OFFER
+0.12.4,1.b.ii,17,2,allowed,refused in the negotiation,32,2,DO NOT OFFER
+0.12.4,2.a,3,0,allowed,"agreed, keeps running",6,2,NAMES MISSING
+0.12.4,2.b,5,0,allowed,"agreed, keeps running",10,4,NAMES MISSING
+0.13.0 after two repairs,1.a,15,2,allowed,"agreed, keeps running",28,4,NAMES MISSING
+0.13.0 after two repairs,1.b.i,17,2,allowed,"agreed, keeps running",32,4,NAMES MISSING
+0.13.0 after two repairs,1.b.ii,17,2,allowed,"agreed, keeps running",32,4,NAMES MISSING
+0.13.0 after two repairs,2.a,3,0,allowed,"agreed, keeps running",6,2,NAMES MISSING
+0.13.0 after two repairs,2.b,5,0,allowed,"agreed, keeps running",10,4,NAMES MISSING

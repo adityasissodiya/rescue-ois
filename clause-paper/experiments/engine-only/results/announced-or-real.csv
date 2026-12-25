@@ -1,0 +1,233 @@
+release,rule,clause,phase,announced,by,real,reason given
+0.13.0,permission,FrameworkAgreement,offer is listed,will be checked,FrameworkAgreementConstraintFunction,looks at partner and value,
+0.13.0,permission,FrameworkAgreement,negotiation,will be checked,FrameworkAgreementConstraintFunction,looks at partner and value,
+0.13.0,permission,FrameworkAgreement,delivery starts,will be checked,FrameworkAgreementConstraintFunction,looks at partner and value,
+0.13.0,permission,FrameworkAgreement,delivery runs,left out,,left out,leftOperand 'FrameworkAgreement' is not bound to scope 'policy.monitor'; leftOperand 'FrameworkAgreement' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,Membership,offer is listed,will be checked,MembershipCredentialConstraintFunction,looks at partner and value,
+0.13.0,permission,Membership,negotiation,will be checked,MembershipCredentialConstraintFunction,looks at partner and value,
+0.13.0,permission,Membership,delivery starts,will be checked,MembershipCredentialConstraintFunction,looks at partner and value,
+0.13.0,permission,Membership,delivery runs,left out,,left out,leftOperand 'Membership' is not bound to scope 'policy.monitor'; leftOperand 'Membership' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,BusinessPartnerNumber,offer is listed,will be checked,BusinessPartnerNumberConstraintFunction,looks at partner and value,
+0.13.0,permission,BusinessPartnerNumber,negotiation,left out,,left out,leftOperand 'BusinessPartnerNumber' is not bound to scope 'contract.negotiation'; leftOperand 'BusinessPartnerNumber' is not bound to any function within scope 'contract.negotiation'
+0.13.0,permission,BusinessPartnerNumber,delivery starts,left out,,left out,leftOperand 'BusinessPartnerNumber' is not bound to scope 'transfer.process'; leftOperand 'BusinessPartnerNumber' is not bound to any function within scope 'transfer.process'
+0.13.0,permission,BusinessPartnerNumber,delivery runs,left out,,left out,leftOperand 'BusinessPartnerNumber' is not bound to scope 'policy.monitor'; leftOperand 'BusinessPartnerNumber' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,BusinessPartnerGroup,offer is listed,will be checked,BusinessPartnerGroupConstraintFunction,looks at partner and value,
+0.13.0,permission,BusinessPartnerGroup,negotiation,left out,,left out,leftOperand 'BusinessPartnerGroup' is not bound to scope 'contract.negotiation'; leftOperand 'BusinessPartnerGroup' is not bound to any function within scope 'contract.negotiation'
+0.13.0,permission,BusinessPartnerGroup,delivery starts,left out,,left out,leftOperand 'BusinessPartnerGroup' is not bound to scope 'transfer.process'; leftOperand 'BusinessPartnerGroup' is not bound to any function within scope 'transfer.process'
+0.13.0,permission,BusinessPartnerGroup,delivery runs,left out,,left out,leftOperand 'BusinessPartnerGroup' is not bound to scope 'policy.monitor'; leftOperand 'BusinessPartnerGroup' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,UsagePurpose,offer is listed,left out,,always no,leftOperand 'UsagePurpose' is not bound to any function within scope 'catalog'
+0.13.0,permission,UsagePurpose,negotiation,will be checked,UsagePurposeConstraintFunction,always yes,
+0.13.0,permission,UsagePurpose,delivery starts,will be checked,UsagePurposeConstraintFunction,always yes,
+0.13.0,permission,UsagePurpose,delivery runs,left out,,left out,leftOperand 'UsagePurpose' is not bound to scope 'policy.monitor'; leftOperand 'UsagePurpose' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,ContractReference,offer is listed,left out,,always no,leftOperand 'ContractReference' is not bound to any function within scope 'catalog'
+0.13.0,permission,ContractReference,negotiation,will be checked,ContractReferenceConstraintFunction,always yes,
+0.13.0,permission,ContractReference,delivery starts,will be checked,ContractReferenceConstraintFunction,always yes,
+0.13.0,permission,ContractReference,delivery runs,left out,,left out,leftOperand 'ContractReference' is not bound to scope 'policy.monitor'; leftOperand 'ContractReference' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,AffiliatesRegion,offer is listed,left out,,left out,leftOperand 'AffiliatesRegion' is not bound to scope 'catalog'; leftOperand 'AffiliatesRegion' is not bound to any function within scope 'catalog'
+0.13.0,permission,AffiliatesRegion,negotiation,will be checked,AffiliatesRegionPermissionConstraintFunction,always yes,
+0.13.0,permission,AffiliatesRegion,delivery starts,will be checked,AffiliatesRegionPermissionConstraintFunction,always yes,
+0.13.0,permission,AffiliatesRegion,delivery runs,left out,,left out,leftOperand 'AffiliatesRegion' is not bound to scope 'policy.monitor'; leftOperand 'AffiliatesRegion' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,AffiliatesBpnl,offer is listed,left out,,left out,leftOperand 'AffiliatesBpnl' is not bound to scope 'catalog'; leftOperand 'AffiliatesBpnl' is not bound to any function within scope 'catalog'
+0.13.0,permission,AffiliatesBpnl,negotiation,will be checked,AffiliatesBpnlPermissionConstraintFunction,always yes,
+0.13.0,permission,AffiliatesBpnl,delivery starts,will be checked,AffiliatesBpnlPermissionConstraintFunction,always yes,
+0.13.0,permission,AffiliatesBpnl,delivery runs,left out,,left out,leftOperand 'AffiliatesBpnl' is not bound to scope 'policy.monitor'; leftOperand 'AffiliatesBpnl' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,DataFrequency,offer is listed,left out,,left out,leftOperand 'DataFrequency' is not bound to scope 'catalog'; leftOperand 'DataFrequency' is not bound to any function within scope 'catalog'
+0.13.0,permission,DataFrequency,negotiation,will be checked,DataFrequencyConstraintFunction,always yes,
+0.13.0,permission,DataFrequency,delivery starts,will be checked,DataFrequencyConstraintFunction,always yes,
+0.13.0,permission,DataFrequency,delivery runs,left out,,left out,leftOperand 'DataFrequency' is not bound to scope 'policy.monitor'; leftOperand 'DataFrequency' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,VersionChanges,offer is listed,left out,,left out,leftOperand 'VersionChanges' is not bound to scope 'catalog'; leftOperand 'VersionChanges' is not bound to any function within scope 'catalog'
+0.13.0,permission,VersionChanges,negotiation,will be checked,VersionChangesConstraintFunction,always yes,
+0.13.0,permission,VersionChanges,delivery starts,will be checked,VersionChangesConstraintFunction,always yes,
+0.13.0,permission,VersionChanges,delivery runs,left out,,left out,leftOperand 'VersionChanges' is not bound to scope 'policy.monitor'; leftOperand 'VersionChanges' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,ContractTermination,offer is listed,left out,,left out,leftOperand 'ContractTermination' is not bound to scope 'catalog'; leftOperand 'ContractTermination' is not bound to any function within scope 'catalog'
+0.13.0,permission,ContractTermination,negotiation,will be checked,ContractTerminationConstraintFunction,always yes,
+0.13.0,permission,ContractTermination,delivery starts,left out,ContractTerminationConstraintFunction,left out,leftOperand 'ContractTermination' is not bound to scope 'transfer.process'
+0.13.0,permission,ContractTermination,delivery runs,left out,,left out,leftOperand 'ContractTermination' is not bound to scope 'policy.monitor'; leftOperand 'ContractTermination' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,ConfidentialInformationMeasures,offer is listed,left out,,left out,leftOperand 'ConfidentialInformationMeasures' is not bound to scope 'catalog'; leftOperand 'ConfidentialInformationMeasures' is not bound to any function within scope 'catalog'
+0.13.0,permission,ConfidentialInformationMeasures,negotiation,will be checked,ConfidentialInformationMeasuresConstraintFunction,always yes,
+0.13.0,permission,ConfidentialInformationMeasures,delivery starts,left out,ConfidentialInformationMeasuresConstraintFunction,left out,leftOperand 'ConfidentialInformationMeasures' is not bound to scope 'transfer.process'
+0.13.0,permission,ConfidentialInformationMeasures,delivery runs,left out,,left out,leftOperand 'ConfidentialInformationMeasures' is not bound to scope 'policy.monitor'; leftOperand 'ConfidentialInformationMeasures' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,ConfidentialInformationSharing,offer is listed,left out,,left out,leftOperand 'ConfidentialInformationSharing' is not bound to scope 'catalog'; leftOperand 'ConfidentialInformationSharing' is not bound to any function within scope 'catalog'
+0.13.0,permission,ConfidentialInformationSharing,negotiation,will be checked,ConfidentialInformationSharingConstraintFunction,always yes,
+0.13.0,permission,ConfidentialInformationSharing,delivery starts,left out,ConfidentialInformationSharingConstraintFunction,left out,leftOperand 'ConfidentialInformationSharing' is not bound to scope 'transfer.process'
+0.13.0,permission,ConfidentialInformationSharing,delivery runs,left out,,left out,leftOperand 'ConfidentialInformationSharing' is not bound to scope 'policy.monitor'; leftOperand 'ConfidentialInformationSharing' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,ExclusiveUsage,offer is listed,left out,,left out,leftOperand 'ExclusiveUsage' is not bound to scope 'catalog'; leftOperand 'ExclusiveUsage' is not bound to any function within scope 'catalog'
+0.13.0,permission,ExclusiveUsage,negotiation,will be checked,ExcludingUsageConstraintFunction,always yes,
+0.13.0,permission,ExclusiveUsage,delivery starts,will be checked,ExcludingUsageConstraintFunction,always yes,
+0.13.0,permission,ExclusiveUsage,delivery runs,left out,,left out,leftOperand 'ExclusiveUsage' is not bound to scope 'policy.monitor'; leftOperand 'ExclusiveUsage' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,Warranty,offer is listed,left out,,left out,leftOperand 'Warranty' is not bound to scope 'catalog'; leftOperand 'Warranty' is not bound to any function within scope 'catalog'
+0.13.0,permission,Warranty,negotiation,will be checked,WarrantyConstraintFunction,always yes,
+0.13.0,permission,Warranty,delivery starts,will be checked,WarrantyConstraintFunction,always yes,
+0.13.0,permission,Warranty,delivery runs,left out,,left out,leftOperand 'Warranty' is not bound to scope 'policy.monitor'; leftOperand 'Warranty' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,WarrantyDurationMonths,offer is listed,left out,,left out,leftOperand 'WarrantyDurationMonths' is not bound to scope 'catalog'; leftOperand 'WarrantyDurationMonths' is not bound to any function within scope 'catalog'
+0.13.0,permission,WarrantyDurationMonths,negotiation,will be checked,WarrantyDurationMonthsConstraintFunction,always yes,
+0.13.0,permission,WarrantyDurationMonths,delivery starts,will be checked,WarrantyDurationMonthsConstraintFunction,always yes,
+0.13.0,permission,WarrantyDurationMonths,delivery runs,left out,,left out,leftOperand 'WarrantyDurationMonths' is not bound to scope 'policy.monitor'; leftOperand 'WarrantyDurationMonths' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,WarrantyDefinition,offer is listed,left out,,left out,leftOperand 'WarrantyDefinition' is not bound to scope 'catalog'; leftOperand 'WarrantyDefinition' is not bound to any function within scope 'catalog'
+0.13.0,permission,WarrantyDefinition,negotiation,will be checked,WarrantyDefinitionConstraintFunction,always yes,
+0.13.0,permission,WarrantyDefinition,delivery starts,will be checked,WarrantyDefinitionConstraintFunction,always yes,
+0.13.0,permission,WarrantyDefinition,delivery runs,left out,,left out,leftOperand 'WarrantyDefinition' is not bound to scope 'policy.monitor'; leftOperand 'WarrantyDefinition' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,Liability,offer is listed,left out,,left out,leftOperand 'Liability' is not bound to scope 'catalog'; leftOperand 'Liability' is not bound to any function within scope 'catalog'
+0.13.0,permission,Liability,negotiation,will be checked,LiabilityConstraintFunction,always yes,
+0.13.0,permission,Liability,delivery starts,will be checked,LiabilityConstraintFunction,always yes,
+0.13.0,permission,Liability,delivery runs,left out,,left out,leftOperand 'Liability' is not bound to scope 'policy.monitor'; leftOperand 'Liability' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,JurisdictionLocation,offer is listed,left out,,left out,leftOperand 'JurisdictionLocation' is not bound to scope 'catalog'; leftOperand 'JurisdictionLocation' is not bound to any function within scope 'catalog'
+0.13.0,permission,JurisdictionLocation,negotiation,will be checked,JurisdictionLocationConstraintFunction,always yes,
+0.13.0,permission,JurisdictionLocation,delivery starts,will be checked,JurisdictionLocationConstraintFunction,always yes,
+0.13.0,permission,JurisdictionLocation,delivery runs,left out,,left out,leftOperand 'JurisdictionLocation' is not bound to scope 'policy.monitor'; leftOperand 'JurisdictionLocation' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,JurisdictionLocationReference,offer is listed,left out,,left out,leftOperand 'JurisdictionLocationReference' is not bound to scope 'catalog'; leftOperand 'JurisdictionLocationReference' is not bound to any function within scope 'catalog'
+0.13.0,permission,JurisdictionLocationReference,negotiation,will be checked,JurisdictionLocationReferenceConstraintFunction,always yes,
+0.13.0,permission,JurisdictionLocationReference,delivery starts,will be checked,JurisdictionLocationReferenceConstraintFunction,always yes,
+0.13.0,permission,JurisdictionLocationReference,delivery runs,left out,,left out,leftOperand 'JurisdictionLocationReference' is not bound to scope 'policy.monitor'; leftOperand 'JurisdictionLocationReference' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,Precedence,offer is listed,left out,,left out,leftOperand 'Precedence' is not bound to scope 'catalog'; leftOperand 'Precedence' is not bound to any function within scope 'catalog'
+0.13.0,permission,Precedence,negotiation,will be checked,PrecedenceConstraintFunction,always yes,
+0.13.0,permission,Precedence,delivery starts,will be checked,PrecedenceConstraintFunction,always yes,
+0.13.0,permission,Precedence,delivery runs,left out,,left out,leftOperand 'Precedence' is not bound to scope 'policy.monitor'; leftOperand 'Precedence' is not bound to any function within scope 'policy.monitor'
+0.13.0,permission,DataUsageEndDurationDays,offer is listed,left out,,left out,leftOperand 'DataUsageEndDurationDays' is not bound to scope 'catalog'; leftOperand 'DataUsageEndDurationDays' is not bound to any function within scope 'catalog'
+0.13.0,permission,DataUsageEndDurationDays,negotiation,left out,,left out,leftOperand 'DataUsageEndDurationDays' is not bound to scope 'contract.negotiation'; leftOperand 'DataUsageEndDurationDays' is not bound to any function within scope 'contract.negotiation'
+0.13.0,permission,DataUsageEndDurationDays,delivery starts,will be checked,DataUsageEndDurationDaysConstraintFunction,looks at date and value,
+0.13.0,permission,DataUsageEndDurationDays,delivery runs,will be checked,DataUsageEndDurationDaysConstraintFunction,looks at date and value,
+0.13.0,permission,DataUsageEndDate,offer is listed,left out,,left out,leftOperand 'DataUsageEndDate' is not bound to scope 'catalog'; leftOperand 'DataUsageEndDate' is not bound to any function within scope 'catalog'
+0.13.0,permission,DataUsageEndDate,negotiation,left out,,left out,leftOperand 'DataUsageEndDate' is not bound to scope 'contract.negotiation'; leftOperand 'DataUsageEndDate' is not bound to any function within scope 'contract.negotiation'
+0.13.0,permission,DataUsageEndDate,delivery starts,will be checked,DataUsageEndDateConstraintFunction,looks at date and value,
+0.13.0,permission,DataUsageEndDate,delivery runs,will be checked,DataUsageEndDateConstraintFunction,looks at date and value,
+0.13.0,permission,DataUsageEndDefinition,offer is listed,left out,,left out,leftOperand 'DataUsageEndDefinition' is not bound to scope 'catalog'; leftOperand 'DataUsageEndDefinition' is not bound to any function within scope 'catalog'
+0.13.0,permission,DataUsageEndDefinition,negotiation,left out,DataUsageEndDefinitionConstraintFunction,left out,leftOperand 'DataUsageEndDefinition' is not bound to scope 'contract.negotiation'
+0.13.0,permission,DataUsageEndDefinition,delivery starts,will be checked,DataUsageEndDefinitionConstraintFunction,always yes,
+0.13.0,permission,DataUsageEndDefinition,delivery runs,left out,,always no,leftOperand 'DataUsageEndDefinition' is not bound to any function within scope 'policy.monitor'
+0.13.0,prohibition,AffiliatesRegion,offer is listed,left out,,left out,leftOperand 'AffiliatesRegion' is not bound to scope 'catalog'; leftOperand 'AffiliatesRegion' is not bound to any function within scope 'catalog'
+0.13.0,prohibition,AffiliatesRegion,negotiation,will be checked,AffiliatesRegionProhibitionConstraintFunction,always no,
+0.13.0,prohibition,AffiliatesRegion,delivery starts,will be checked,AffiliatesRegionProhibitionConstraintFunction,always no,
+0.13.0,prohibition,AffiliatesRegion,delivery runs,left out,,left out,leftOperand 'AffiliatesRegion' is not bound to scope 'policy.monitor'; leftOperand 'AffiliatesRegion' is not bound to any function within scope 'policy.monitor'
+0.13.0,prohibition,AffiliatesBpnl,offer is listed,left out,,left out,leftOperand 'AffiliatesBpnl' is not bound to scope 'catalog'; leftOperand 'AffiliatesBpnl' is not bound to any function within scope 'catalog'
+0.13.0,prohibition,AffiliatesBpnl,negotiation,will be checked,AffiliatesBpnlProhibitionConstraintFunction,always no,
+0.13.0,prohibition,AffiliatesBpnl,delivery starts,will be checked,AffiliatesBpnlProhibitionConstraintFunction,always no,
+0.13.0,prohibition,AffiliatesBpnl,delivery runs,left out,,left out,leftOperand 'AffiliatesBpnl' is not bound to scope 'policy.monitor'; leftOperand 'AffiliatesBpnl' is not bound to any function within scope 'policy.monitor'
+0.13.0,prohibition,UsageRestriction,offer is listed,left out,,left out,leftOperand 'UsageRestriction' is not bound to scope 'catalog'; leftOperand 'UsageRestriction' is not bound to any function within scope 'catalog'
+0.13.0,prohibition,UsageRestriction,negotiation,will be checked,UsageRestrictionConstraintFunction,always no,
+0.13.0,prohibition,UsageRestriction,delivery starts,will be checked,UsageRestrictionConstraintFunction,always no,
+0.13.0,prohibition,UsageRestriction,delivery runs,left out,,left out,leftOperand 'UsageRestriction' is not bound to scope 'policy.monitor'; leftOperand 'UsageRestriction' is not bound to any function within scope 'policy.monitor'
+0.13.0,obligation,DataProvisioningEndDurationDays,offer is listed,left out,,left out,leftOperand 'DataProvisioningEndDurationDays' is not bound to scope 'catalog'; leftOperand 'DataProvisioningEndDurationDays' is not bound to any function within scope 'catalog'
+0.13.0,obligation,DataProvisioningEndDurationDays,negotiation,left out,,left out,leftOperand 'DataProvisioningEndDurationDays' is not bound to scope 'contract.negotiation'; leftOperand 'DataProvisioningEndDurationDays' is not bound to any function within scope 'contract.negotiation'
+0.13.0,obligation,DataProvisioningEndDurationDays,delivery starts,will be checked,DataProvisioningEndDurationDaysConstraintFunction,looks at date and value,
+0.13.0,obligation,DataProvisioningEndDurationDays,delivery runs,will be checked,DataProvisioningEndDurationDaysConstraintFunction,looks at date and value,
+0.13.0,obligation,DataProvisioningEndDate,offer is listed,left out,,left out,leftOperand 'DataProvisioningEndDate' is not bound to scope 'catalog'; leftOperand 'DataProvisioningEndDate' is not bound to any function within scope 'catalog'
+0.13.0,obligation,DataProvisioningEndDate,negotiation,left out,,left out,leftOperand 'DataProvisioningEndDate' is not bound to scope 'contract.negotiation'; leftOperand 'DataProvisioningEndDate' is not bound to any function within scope 'contract.negotiation'
+0.13.0,obligation,DataProvisioningEndDate,delivery starts,will be checked,DataProvisioningEndDateConstraintFunction,looks at date and value,
+0.13.0,obligation,DataProvisioningEndDate,delivery runs,will be checked,DataProvisioningEndDateConstraintFunction,looks at date and value,
+0.12.4,permission,FrameworkAgreement,offer is listed,will be checked,FrameworkAgreementConstraintFunction,looks at partner and value,
+0.12.4,permission,FrameworkAgreement,negotiation,will be checked,FrameworkAgreementConstraintFunction,looks at partner and value,
+0.12.4,permission,FrameworkAgreement,delivery starts,will be checked,FrameworkAgreementConstraintFunction,looks at partner and value,
+0.12.4,permission,FrameworkAgreement,delivery runs,left out,,left out,leftOperand 'FrameworkAgreement' is not bound to scope 'policy.monitor'; leftOperand 'FrameworkAgreement' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,Membership,offer is listed,will be checked,MembershipCredentialConstraintFunction,looks at partner and value,
+0.12.4,permission,Membership,negotiation,will be checked,MembershipCredentialConstraintFunction,looks at partner and value,
+0.12.4,permission,Membership,delivery starts,will be checked,MembershipCredentialConstraintFunction,looks at partner and value,
+0.12.4,permission,Membership,delivery runs,left out,,left out,leftOperand 'Membership' is not bound to scope 'policy.monitor'; leftOperand 'Membership' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,BusinessPartnerNumber,offer is listed,will be checked,BusinessPartnerNumberConstraintFunction,looks at partner and value,
+0.12.4,permission,BusinessPartnerNumber,negotiation,left out,,left out,leftOperand 'BusinessPartnerNumber' is not bound to scope 'contract.negotiation'; leftOperand 'BusinessPartnerNumber' is not bound to any function within scope 'contract.negotiation'
+0.12.4,permission,BusinessPartnerNumber,delivery starts,left out,,left out,leftOperand 'BusinessPartnerNumber' is not bound to scope 'transfer.process'; leftOperand 'BusinessPartnerNumber' is not bound to any function within scope 'transfer.process'
+0.12.4,permission,BusinessPartnerNumber,delivery runs,left out,,left out,leftOperand 'BusinessPartnerNumber' is not bound to scope 'policy.monitor'; leftOperand 'BusinessPartnerNumber' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,BusinessPartnerGroup,offer is listed,will be checked,BusinessPartnerGroupConstraintFunction,looks at partner and value,
+0.12.4,permission,BusinessPartnerGroup,negotiation,left out,,left out,leftOperand 'BusinessPartnerGroup' is not bound to scope 'contract.negotiation'; leftOperand 'BusinessPartnerGroup' is not bound to any function within scope 'contract.negotiation'
+0.12.4,permission,BusinessPartnerGroup,delivery starts,left out,,left out,leftOperand 'BusinessPartnerGroup' is not bound to scope 'transfer.process'; leftOperand 'BusinessPartnerGroup' is not bound to any function within scope 'transfer.process'
+0.12.4,permission,BusinessPartnerGroup,delivery runs,left out,,left out,leftOperand 'BusinessPartnerGroup' is not bound to scope 'policy.monitor'; leftOperand 'BusinessPartnerGroup' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,UsagePurpose,offer is listed,left out,,crashes,leftOperand 'UsagePurpose' is not bound to any function within scope 'catalog'
+0.12.4,permission,UsagePurpose,negotiation,will be checked,UsagePurposeConstraintFunction,always yes,
+0.12.4,permission,UsagePurpose,delivery starts,will be checked,UsagePurposeConstraintFunction,always yes,
+0.12.4,permission,UsagePurpose,delivery runs,left out,,left out,leftOperand 'UsagePurpose' is not bound to scope 'policy.monitor'; leftOperand 'UsagePurpose' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,ContractReference,offer is listed,left out,,crashes,leftOperand 'ContractReference' is not bound to any function within scope 'catalog'
+0.12.4,permission,ContractReference,negotiation,will be checked,ContractReferenceConstraintFunction,always yes,
+0.12.4,permission,ContractReference,delivery starts,will be checked,ContractReferenceConstraintFunction,always yes,
+0.12.4,permission,ContractReference,delivery runs,left out,,left out,leftOperand 'ContractReference' is not bound to scope 'policy.monitor'; leftOperand 'ContractReference' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,AffiliatesRegion,offer is listed,left out,,left out,leftOperand 'AffiliatesRegion' is not bound to scope 'catalog'; leftOperand 'AffiliatesRegion' is not bound to any function within scope 'catalog'
+0.12.4,permission,AffiliatesRegion,negotiation,will be checked,AffiliatesRegionPermissionConstraintFunction,always yes,
+0.12.4,permission,AffiliatesRegion,delivery starts,will be checked,AffiliatesRegionPermissionConstraintFunction,always yes,
+0.12.4,permission,AffiliatesRegion,delivery runs,left out,,left out,leftOperand 'AffiliatesRegion' is not bound to scope 'policy.monitor'; leftOperand 'AffiliatesRegion' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,AffiliatesBpnl,offer is listed,left out,,left out,leftOperand 'AffiliatesBpnl' is not bound to scope 'catalog'; leftOperand 'AffiliatesBpnl' is not bound to any function within scope 'catalog'
+0.12.4,permission,AffiliatesBpnl,negotiation,will be checked,AffiliatesBpnlPermissionConstraintFunction,always yes,
+0.12.4,permission,AffiliatesBpnl,delivery starts,will be checked,AffiliatesBpnlPermissionConstraintFunction,always yes,
+0.12.4,permission,AffiliatesBpnl,delivery runs,left out,,left out,leftOperand 'AffiliatesBpnl' is not bound to scope 'policy.monitor'; leftOperand 'AffiliatesBpnl' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,DataFrequency,offer is listed,left out,,left out,leftOperand 'DataFrequency' is not bound to scope 'catalog'; leftOperand 'DataFrequency' is not bound to any function within scope 'catalog'
+0.12.4,permission,DataFrequency,negotiation,will be checked,DataFrequencyConstraintFunction,always yes,
+0.12.4,permission,DataFrequency,delivery starts,will be checked,DataFrequencyConstraintFunction,always yes,
+0.12.4,permission,DataFrequency,delivery runs,left out,,left out,leftOperand 'DataFrequency' is not bound to scope 'policy.monitor'; leftOperand 'DataFrequency' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,VersionChanges,offer is listed,left out,,left out,leftOperand 'VersionChanges' is not bound to scope 'catalog'; leftOperand 'VersionChanges' is not bound to any function within scope 'catalog'
+0.12.4,permission,VersionChanges,negotiation,will be checked,VersionChangesConstraintFunction,always yes,
+0.12.4,permission,VersionChanges,delivery starts,will be checked,VersionChangesConstraintFunction,always yes,
+0.12.4,permission,VersionChanges,delivery runs,left out,,left out,leftOperand 'VersionChanges' is not bound to scope 'policy.monitor'; leftOperand 'VersionChanges' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,ContractTermination,offer is listed,left out,,left out,leftOperand 'ContractTermination' is not bound to scope 'catalog'; leftOperand 'ContractTermination' is not bound to any function within scope 'catalog'
+0.12.4,permission,ContractTermination,negotiation,will be checked,ContractTerminationConstraintFunction,always yes,
+0.12.4,permission,ContractTermination,delivery starts,left out,ContractTerminationConstraintFunction,left out,leftOperand 'ContractTermination' is not bound to scope 'transfer.process'
+0.12.4,permission,ContractTermination,delivery runs,left out,,left out,leftOperand 'ContractTermination' is not bound to scope 'policy.monitor'; leftOperand 'ContractTermination' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,ConfidentialInformationMeasures,offer is listed,left out,,left out,leftOperand 'ConfidentialInformationMeasures' is not bound to scope 'catalog'; leftOperand 'ConfidentialInformationMeasures' is not bound to any function within scope 'catalog'
+0.12.4,permission,ConfidentialInformationMeasures,negotiation,will be checked,ConfidentialInformationMeasuresConstraintFunction,always yes,
+0.12.4,permission,ConfidentialInformationMeasures,delivery starts,left out,ConfidentialInformationMeasuresConstraintFunction,left out,leftOperand 'ConfidentialInformationMeasures' is not bound to scope 'transfer.process'
+0.12.4,permission,ConfidentialInformationMeasures,delivery runs,left out,,left out,leftOperand 'ConfidentialInformationMeasures' is not bound to scope 'policy.monitor'; leftOperand 'ConfidentialInformationMeasures' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,ConfidentialInformationSharing,offer is listed,left out,,left out,leftOperand 'ConfidentialInformationSharing' is not bound to scope 'catalog'; leftOperand 'ConfidentialInformationSharing' is not bound to any function within scope 'catalog'
+0.12.4,permission,ConfidentialInformationSharing,negotiation,will be checked,ConfidentialInformationSharingConstraintFunction,always yes,
+0.12.4,permission,ConfidentialInformationSharing,delivery starts,left out,ConfidentialInformationSharingConstraintFunction,left out,leftOperand 'ConfidentialInformationSharing' is not bound to scope 'transfer.process'
+0.12.4,permission,ConfidentialInformationSharing,delivery runs,left out,,left out,leftOperand 'ConfidentialInformationSharing' is not bound to scope 'policy.monitor'; leftOperand 'ConfidentialInformationSharing' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,ExclusiveUsage,offer is listed,left out,,left out,leftOperand 'ExclusiveUsage' is not bound to scope 'catalog'; leftOperand 'ExclusiveUsage' is not bound to any function within scope 'catalog'
+0.12.4,permission,ExclusiveUsage,negotiation,will be checked,ExcludingUsageConstraintFunction,always yes,
+0.12.4,permission,ExclusiveUsage,delivery starts,will be checked,ExcludingUsageConstraintFunction,always yes,
+0.12.4,permission,ExclusiveUsage,delivery runs,left out,,left out,leftOperand 'ExclusiveUsage' is not bound to scope 'policy.monitor'; leftOperand 'ExclusiveUsage' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,Warranty,offer is listed,left out,,left out,leftOperand 'Warranty' is not bound to scope 'catalog'; leftOperand 'Warranty' is not bound to any function within scope 'catalog'
+0.12.4,permission,Warranty,negotiation,will be checked,WarrantyConstraintFunction,always yes,
+0.12.4,permission,Warranty,delivery starts,will be checked,WarrantyConstraintFunction,always yes,
+0.12.4,permission,Warranty,delivery runs,left out,,left out,leftOperand 'Warranty' is not bound to scope 'policy.monitor'; leftOperand 'Warranty' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,WarrantyDurationMonths,offer is listed,left out,,left out,leftOperand 'WarrantyDurationMonths' is not bound to scope 'catalog'; leftOperand 'WarrantyDurationMonths' is not bound to any function within scope 'catalog'
+0.12.4,permission,WarrantyDurationMonths,negotiation,will be checked,WarrantyDurationMonthsConstraintFunction,always yes,
+0.12.4,permission,WarrantyDurationMonths,delivery starts,will be checked,WarrantyDurationMonthsConstraintFunction,always yes,
+0.12.4,permission,WarrantyDurationMonths,delivery runs,left out,,left out,leftOperand 'WarrantyDurationMonths' is not bound to scope 'policy.monitor'; leftOperand 'WarrantyDurationMonths' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,WarrantyDefinition,offer is listed,left out,,left out,leftOperand 'WarrantyDefinition' is not bound to scope 'catalog'; leftOperand 'WarrantyDefinition' is not bound to any function within scope 'catalog'
+0.12.4,permission,WarrantyDefinition,negotiation,will be checked,WarrantyDefinitionConstraintFunction,always yes,
+0.12.4,permission,WarrantyDefinition,delivery starts,will be checked,WarrantyDefinitionConstraintFunction,always yes,
+0.12.4,permission,WarrantyDefinition,delivery runs,left out,,left out,leftOperand 'WarrantyDefinition' is not bound to scope 'policy.monitor'; leftOperand 'WarrantyDefinition' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,Liability,offer is listed,left out,,left out,leftOperand 'Liability' is not bound to scope 'catalog'; leftOperand 'Liability' is not bound to any function within scope 'catalog'
+0.12.4,permission,Liability,negotiation,will be checked,LiabilityConstraintFunction,always yes,
+0.12.4,permission,Liability,delivery starts,will be checked,LiabilityConstraintFunction,always yes,
+0.12.4,permission,Liability,delivery runs,left out,,left out,leftOperand 'Liability' is not bound to scope 'policy.monitor'; leftOperand 'Liability' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,JurisdictionLocation,offer is listed,left out,,left out,leftOperand 'JurisdictionLocation' is not bound to scope 'catalog'; leftOperand 'JurisdictionLocation' is not bound to any function within scope 'catalog'
+0.12.4,permission,JurisdictionLocation,negotiation,will be checked,JurisdictionLocationConstraintFunction,always yes,
+0.12.4,permission,JurisdictionLocation,delivery starts,will be checked,JurisdictionLocationConstraintFunction,always yes,
+0.12.4,permission,JurisdictionLocation,delivery runs,left out,,left out,leftOperand 'JurisdictionLocation' is not bound to scope 'policy.monitor'; leftOperand 'JurisdictionLocation' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,JurisdictionLocationReference,offer is listed,left out,,left out,leftOperand 'JurisdictionLocationReference' is not bound to scope 'catalog'; leftOperand 'JurisdictionLocationReference' is not bound to any function within scope 'catalog'
+0.12.4,permission,JurisdictionLocationReference,negotiation,will be checked,JurisdictionLocationReferenceConstraintFunction,always yes,
+0.12.4,permission,JurisdictionLocationReference,delivery starts,will be checked,JurisdictionLocationReferenceConstraintFunction,always yes,
+0.12.4,permission,JurisdictionLocationReference,delivery runs,left out,,left out,leftOperand 'JurisdictionLocationReference' is not bound to scope 'policy.monitor'; leftOperand 'JurisdictionLocationReference' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,Precedence,offer is listed,left out,,left out,leftOperand 'Precedence' is not bound to scope 'catalog'; leftOperand 'Precedence' is not bound to any function within scope 'catalog'
+0.12.4,permission,Precedence,negotiation,will be checked,PrecedenceConstraintFunction,always yes,
+0.12.4,permission,Precedence,delivery starts,will be checked,PrecedenceConstraintFunction,always yes,
+0.12.4,permission,Precedence,delivery runs,left out,,left out,leftOperand 'Precedence' is not bound to scope 'policy.monitor'; leftOperand 'Precedence' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,DataUsageEndDurationDays,offer is listed,left out,,left out,leftOperand 'DataUsageEndDurationDays' is not bound to scope 'catalog'; leftOperand 'DataUsageEndDurationDays' is not bound to any function within scope 'catalog'
+0.12.4,permission,DataUsageEndDurationDays,negotiation,will be checked,DataUsageEndDurationDaysConstraintFunction,always yes,
+0.12.4,permission,DataUsageEndDurationDays,delivery starts,will be checked,DataUsageEndDurationDaysConstraintFunction,always yes,
+0.12.4,permission,DataUsageEndDurationDays,delivery runs,left out,,left out,leftOperand 'DataUsageEndDurationDays' is not bound to scope 'policy.monitor'; leftOperand 'DataUsageEndDurationDays' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,DataUsageEndDate,offer is listed,left out,,left out,leftOperand 'DataUsageEndDate' is not bound to scope 'catalog'; leftOperand 'DataUsageEndDate' is not bound to any function within scope 'catalog'
+0.12.4,permission,DataUsageEndDate,negotiation,will be checked,DataUsageEndDateConstraintFunction,always yes,
+0.12.4,permission,DataUsageEndDate,delivery starts,will be checked,DataUsageEndDateConstraintFunction,always yes,
+0.12.4,permission,DataUsageEndDate,delivery runs,left out,,left out,leftOperand 'DataUsageEndDate' is not bound to scope 'policy.monitor'; leftOperand 'DataUsageEndDate' is not bound to any function within scope 'policy.monitor'
+0.12.4,permission,DataUsageEndDefinition,offer is listed,left out,,left out,leftOperand 'DataUsageEndDefinition' is not bound to scope 'catalog'; leftOperand 'DataUsageEndDefinition' is not bound to any function within scope 'catalog'
+0.12.4,permission,DataUsageEndDefinition,negotiation,will be checked,DataUsageEndDefinitionConstraintFunction,always yes,
+0.12.4,permission,DataUsageEndDefinition,delivery starts,will be checked,DataUsageEndDefinitionConstraintFunction,always yes,
+0.12.4,permission,DataUsageEndDefinition,delivery runs,left out,,left out,leftOperand 'DataUsageEndDefinition' is not bound to scope 'policy.monitor'; leftOperand 'DataUsageEndDefinition' is not bound to any function within scope 'policy.monitor'
+0.12.4,prohibition,AffiliatesRegion,offer is listed,left out,,left out,leftOperand 'AffiliatesRegion' is not bound to scope 'catalog'; leftOperand 'AffiliatesRegion' is not bound to any function within scope 'catalog'
+0.12.4,prohibition,AffiliatesRegion,negotiation,will be checked,AffiliatesRegionProhibitionConstraintFunction,always no,
+0.12.4,prohibition,AffiliatesRegion,delivery starts,will be checked,AffiliatesRegionProhibitionConstraintFunction,always no,
+0.12.4,prohibition,AffiliatesRegion,delivery runs,left out,,left out,leftOperand 'AffiliatesRegion' is not bound to scope 'policy.monitor'; leftOperand 'AffiliatesRegion' is not bound to any function within scope 'policy.monitor'
+0.12.4,prohibition,AffiliatesBpnl,offer is listed,left out,,left out,leftOperand 'AffiliatesBpnl' is not bound to scope 'catalog'; leftOperand 'AffiliatesBpnl' is not bound to any function within scope 'catalog'
+0.12.4,prohibition,AffiliatesBpnl,negotiation,will be checked,AffiliatesBpnlProhibitionConstraintFunction,always no,
+0.12.4,prohibition,AffiliatesBpnl,delivery starts,will be checked,AffiliatesBpnlProhibitionConstraintFunction,always no,
+0.12.4,prohibition,AffiliatesBpnl,delivery runs,left out,,left out,leftOperand 'AffiliatesBpnl' is not bound to scope 'policy.monitor'; leftOperand 'AffiliatesBpnl' is not bound to any function within scope 'policy.monitor'
+0.12.4,prohibition,UsageRestriction,offer is listed,left out,,left out,leftOperand 'UsageRestriction' is not bound to scope 'catalog'; leftOperand 'UsageRestriction' is not bound to any function within scope 'catalog'
+0.12.4,prohibition,UsageRestriction,negotiation,will be checked,UsageRestrictionConstraintFunction,always no,
+0.12.4,prohibition,UsageRestriction,delivery starts,will be checked,UsageRestrictionConstraintFunction,always no,
+0.12.4,prohibition,UsageRestriction,delivery runs,left out,,left out,leftOperand 'UsageRestriction' is not bound to scope 'policy.monitor'; leftOperand 'UsageRestriction' is not bound to any function within scope 'policy.monitor'
+0.12.4,obligation,DataProvisioningEndDurationDays,offer is listed,left out,,left out,leftOperand 'DataProvisioningEndDurationDays' is not bound to scope 'catalog'; leftOperand 'DataProvisioningEndDurationDays' is not bound to any function within scope 'catalog'
+0.12.4,obligation,DataProvisioningEndDurationDays,negotiation,will be checked,DataProvisioningEndDurationDaysConstraintFunction,always yes,
+0.12.4,obligation,DataProvisioningEndDurationDays,delivery starts,will be checked,DataProvisioningEndDurationDaysConstraintFunction,always yes,
+0.12.4,obligation,DataProvisioningEndDurationDays,delivery runs,left out,,left out,leftOperand 'DataProvisioningEndDurationDays' is not bound to scope 'policy.monitor'; leftOperand 'DataProvisioningEndDurationDays' is not bound to any function within scope 'policy.monitor'
+0.12.4,obligation,DataProvisioningEndDate,offer is listed,left out,,left out,leftOperand 'DataProvisioningEndDate' is not bound to scope 'catalog'; leftOperand 'DataProvisioningEndDate' is not bound to any function within scope 'catalog'
+0.12.4,obligation,DataProvisioningEndDate,negotiation,will be checked,DataProvisioningEndDateConstraintFunction,always yes,
+0.12.4,obligation,DataProvisioningEndDate,delivery starts,will be checked,DataProvisioningEndDateConstraintFunction,always yes,
+0.12.4,obligation,DataProvisioningEndDate,delivery runs,left out,,left out,leftOperand 'DataProvisioningEndDate' is not bound to scope 'policy.monitor'; leftOperand 'DataProvisioningEndDate' is not bound to any function within scope 'policy.monitor'

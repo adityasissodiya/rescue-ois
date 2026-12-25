@@ -1,0 +1,1 @@
+package com.fasterxml.jackson.annotation; public @interface JsonFormat { Shape shape() default Shape.ANY; Feature[] with() default {}; enum Shape {ANY,OBJECT,STRING} enum Feature {ACCEPT_CASE_INSENSITIVE_PROPERTIES} }
