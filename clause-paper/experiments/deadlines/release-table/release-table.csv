@@ -1,0 +1,9 @@
+release,clause,the period ends,kept at the start of a delivery,kept while a delivery runs,source
+0.12.4,DataUsageEndDate,never,no,no,"the same places in the source code as in ../four-entries.csv"
+0.12.4,DataUsageEndDurationDays,never,no,no,the same
+0.12.4,DataProvisioningEndDate,never,no,no,the same
+0.12.4,DataProvisioningEndDurationDays,never,no,no,the same
+0.13.0,DataUsageEndDate,at the date and time given in the contract,yes,yes,the same
+0.13.0,DataUsageEndDurationDays,"at 00:00 UTC, N days after the calendar day (UTC) of the signature",yes,yes,the same
+0.13.0,DataProvisioningEndDate,at the date and time given in the contract,yes,yes,the same
+0.13.0,DataProvisioningEndDurationDays,"at 00:00 UTC, N days after the calendar day (UTC) of the signature",yes,yes,the same

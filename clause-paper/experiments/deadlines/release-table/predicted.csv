@@ -1,0 +1,5 @@
+reader,right,wrong,silent,why
+"table for the installed release",16,0,0,"the same knowledge as in the entries, written down in another way"
+"table for the other release",0,16,0,"in each of the 16 situations the two releases treat the end of the period differently"
+"tables for both releases, installed release not known",0,0,16,"the same reason"
+"three entries handed out by the installed connector, release not named",16,0,0,"true by construction: the connector hands out its own entries, so nobody has to know its number"
