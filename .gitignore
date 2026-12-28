@@ -1,6 +1,7 @@
-# The plan, the sources and the notes. They stay on this computer.
+# Notes, sources and the archive. They stay on this computer.
 /private/
 /START-HERE.md
+/archive-*.zip
 
 # Python
 __pycache__/
@@ -11,9 +12,6 @@ __pycache__/
 .ruff_cache/
 build/
 dist/
-
-# Written by scripts/inject-partition.sh
-partition_audit.jsonl
 
 # Secrets
 .env
