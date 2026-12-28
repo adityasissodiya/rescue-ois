@@ -1,0 +1,32 @@
+% Fig. 5, the solution: the preview with two more lines, and the parts of the connector that they come from.
+\documentclass[border=0pt]{standalone}
+\usepackage{pictures}
+\begin{document}
+\begin{tikzpicture}[figure]
+  \useasboundingbox (0,0) rectangle (122,-57.6);
+  \tikzset{add/.style={draw=new, line width=1pt, -{Stealth[length=2mm, width=1.8mm]}}}
+  % the parts and what they know
+  \node[strong, anchor=base west] at (0,-3.4) {Who knows it};
+  \foreach \y/\pic/\name/\knows in {-14.4/lens/Function/{its facts\\and its rule}, -26.6/scales/Engine/{what yes, no and\\no answer mean}, -38.8/tap/Service/{what is refused\\or ended}} {
+    \draw[ink, line width=0.6pt, fill=white, rounded corners=0.8mm] (0.2,\y+5.3) rectangle (37,\y-5.3);
+    \icon{\pic}{1.8}{\y-3}{6} \node[smallbold, anchor=base west] at (11,\y+2) {\name}; \node[small, anchor=base west] at (11,\y-1.4) {}; \node[small, anchor=north west, align=left] at (11,\y+0.8) {\knows}; }
+  % the preview
+  \node[strong, anchor=base west] at (48,-3.4) {What the preview says};
+  \draw[ink, line width=0.8pt, fill=white, rounded corners=0.8mm] (48,-5.4) rectangle (121.8,-44.8);
+  \begin{scope}\clip[rounded corners=0.8mm] (48.1,-5.5) rectangle (121.7,-44.7); \fill[ink] (48,-5.4) rectangle (122,-10.4);\end{scope}
+  \node[smallbold, text=white, anchor=base west] at (50.4,-8.9) {Start of a delivery, release 0.13.0};
+  \fill[seen] (49.6,-11.8) rectangle (120.2,-20.2);
+  \node[smallbold, anchor=base west] at (50.8,-15.2) {Use for 30 days,}; \node[small, anchor=base west] at (71.6,-15.2) {checked by}; \node[code, anchor=base west] at (50.8,-18.7) {DataUsageEndDurationDaysConstraintFunction};
+  \foreach \u/\d in {-21.8/-33.4, -35/-43.2} \draw[draw=new, line width=1pt, fill=new!8] (49.6,\u) rectangle (120.2,\d);
+  \node[smallbold, anchor=base west, text=new] at (50.8,-25.3) {Facts and rule};
+  \node[small, anchor=base west] at (50.8,-28.7) {Counts dates in UTC. The day of signing is day 1.};
+  \node[small, anchor=base west] at (50.8,-31.9) {Says no from \textbf{14 April, 00:00}.};
+  \node[smallbold, anchor=base west, text=new] at (50.8,-38.4) {Effect};
+  \node[small, anchor=base west] at (50.8,-41.7) {Once it says no, new requests are refused.};
+  \draw[add] (37.2,-14.4) -- (43,-14.4) -- (43,-27.6) -- (49.2,-27.6); \draw[draw=new, line width=1pt] (37.2,-26.6) -- (40.2,-26.6) -- (40.2,-38.8); \draw[add] (37.2,-38.8) -- (49.2,-38.8);
+  % the decision
+  \batterymaker{108}{-57.6}{12}
+  \draw[draw=ink, line width=0.6pt, fill=white] (102,-50.2) -- (106.4,-52.4) -- (102,-53); \draw[bubble] (34,-47.4) rectangle (102.2,-56.4); \fill[white] (101.6,-50.4) rectangle (102.5,-52.8);
+  \node[small, align=center] at (68.1,-51.9) {``Too early. I will write \textbf{until 14 April, 16:45} instead,\\before we sign.''};
+\end{tikzpicture}
+\end{document}

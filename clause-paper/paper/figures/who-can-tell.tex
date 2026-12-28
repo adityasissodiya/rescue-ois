@@ -1,0 +1,31 @@
+% Fig. 6, would a simple table do? The battery maker asks one question about the 30 days, and four sources answer. Release 0.13.0 is installed.
+% \source{centre y}{picture}{name}{what it is}{what it says}{none, wrong or right}: one line for each source. ../check_numbers.py compares names, answers and judgements with the result files.
+\documentclass[border=0pt]{standalone}
+\usepackage{pictures}
+\begin{document}
+\begin{tikzpicture}[figure]
+  \useasboundingbox (0,0) rectangle (122,-46.8);
+  % small pictures of the sources, 8 mm wide, around the centre (0,0)
+  \tikzset{preview/.pic={\draw[ink, fill=white] (-4,3.2) rectangle (4,-3.2); \fill[ink] (-4,3.2) rectangle (4,1.7); \fill[seen] (-3.2,0.9) rectangle (3.2,-0.9); \draw[black!40, line width=0.5pt] (-3.2,-2.1) -- (1.4,-2.1);},
+    ours/.pic={\draw[ink, fill=white] (-4,3.2) rectangle (4,-3.2); \fill[ink] (-4,3.2) rectangle (4,1.7); \fill[seen] (-3.2,1) rectangle (3.2,-0.3); \foreach \y in {-1.3,-2.4} \draw[new, line width=1.6pt] (-3.2,\y) -- (3.2,\y);},
+    table/.pic={\fill[white] (-4,3.2) rectangle (4,-3.2); \fill[black!25] (-4,3.2) rectangle (4,1.7); \foreach \y in {1.7,0.05,-1.6} \draw[ink, line width=0.4pt] (-4,\y) -- (4,\y); \draw[ink, line width=0.4pt] (-1,3.2) -- (-1,-3.2); \draw[ink] (-4,3.2) rectangle (4,-3.2);},
+    judged/.style={rounded corners=0.8mm, minimum width=15mm, minimum height=5.4mm}}
+  % the question
+  \batterymaker{0}{-9.8}{9.6}
+  \draw[draw=ink, line width=0.6pt, fill=white] (15,-3.4) -- (11.2,-5) -- (15,-6); \draw[bubble] (14.4,-1.4) rectangle (83,-7.8); \fill[white] (14.1,-3.7) rectangle (15,-5.7);
+  \node[small, align=center] at (48.7,-4.6) {``Will the car maker get the data on 14 April at 09:00?''};
+  \node[small, anchor=west, align=left] at (86,-4.6) {Release 0.13.0 is installed\\and will refuse the request.};
+  % the answers
+  \newcommand{\isnone}[1]{\node[small, judged, draw=black!60, line width=0.5pt, dash pattern=on 0.6mm off 0.5mm] at (114.2,#1) {no answer};}
+  \newcommand{\iswrong}[1]{\node[smallbold, judged, text=stop, draw=stop, line width=0.9pt, fill=stop!8] at (114.2,#1) {wrong};}
+  \newcommand{\isright}[1]{\node[smallbold, judged, text=white, fill=fact] at (114.2,#1) {right};}
+  \newcommand{\source}[6]{\draw[black!35, line width=0.4pt] (0,#1+4.5) -- (122,#1+4.5);
+    \pic at (4.2,#1) {#2}; \node[smallbold, anchor=base west] at (11,#1+0.8) {#3}; \node[small, anchor=base west, text=black!65] at (11,#1-2.7) {#4};
+    \draw[draw=ink, line width=0.6pt, fill=white] (49.6,#1+0.9) -- (46.4,#1) -- (49.6,#1-0.9); \draw[bubble] (49,#1+3.75) rectangle (102,#1-3.75); \fill[white] (48.7,#1+0.7) rectangle (49.6,#1-0.7);
+    \node[small, align=center] at (75.5,#1) {#5}; \csname is#6\endcsname{#1}}
+  \source{-15.6}{preview}{Today's preview}{the same in both releases}{``A function checks the 30 days.''}{none}
+  \source{-24.6}{table}{A table for 0.12.4}{the other release}{``The 30 days never end.''}{wrong}
+  \source{-33.6}{table}{A table for 0.13.0}{the installed release}{``The 30 days end on 14 April, 00:00.''}{right}
+  \source{-42.6}{ours}{Our preview}{with two more lines}{``It says no from 14 April, 00:00.\\Then new requests are refused.''}{right}
+\end{tikzpicture}
+\end{document}

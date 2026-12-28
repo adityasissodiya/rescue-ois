@@ -43,4 +43,26 @@ A strict test reader of the first draft asked how far simpler solutions get. `ot
 
 - **The list** is our reading of an idea from older designs: which rules can this component enforce? It fails for clauses in days, because it does not say how days are counted, and for bans and "no end date", because it does not say what happens.
 - **The dry run** is always right on the day of signing. Asked eight hours earlier, it is wrong in 4 of the 16 situations (`../deadlines/results/who-can-tell.csv`). It also gives no hint that nobody looks at a clause.
-- For the 36 cases, the dry run is a real forecast: its answers were our predictions for the complete connectors.
+- For the 36 cases, the dry run is a real forecast: its answers were our predictions for the complete connectors. It did not replay the times of the later requests. It asked at fixed dates, among them one in 2040 for contract D, whose end date lies 30 seconds ahead.
+
+# One more rule, in hindsight: what if the reader knew what the bans do?
+
+27 December 2026. ChatGPT (OpenAI) proposed this comparison while it reviewed the paper, and had already counted it. So **this is no forecast**: we knew the outcomes and the counts. `ban_rule.py` is our own program for it.
+
+The reader with default effects treats a constant answer as harmless. But the contract says which clauses are bans, and in both releases the functions of all tested bans always say yes. So we changed one assumption: a contract with a ban is refused in the negotiation. All other answers stay as they were.
+
+| Cases | default effects | default effects and the rule for bans | stated effects |
+|---|---|---|---|
+| 31 whose contract is here | 25 | 30 | 31 |
+| 5 whose contract is protected, from saved answers | 2 | 5 | 5 |
+| all 36 | 27 | **35** | 36 |
+
+- **The one case left is C on 0.13.0**, the contract without an end date. Its clause belongs to monitoring, but this release has no function for it there. The engine counts this as a failure, and the monitor ends the delivery.
+- **What this means.** Compared with the default, stated effects add two mechanisms: triggered bans and the missing function. Compared with this stronger rule, they add one case. A reader who also knew how the engine treats a missing function would get that one, too.
+- **What it is not:** a test of today's preview alone, a general rule about bans, or a new row for the 16 deadline situations. Somebody first had to find out what the functions of these bans do.
+
+For the 31 cases, the program works the default answer out again from the contract and compares it with the saved one. For the five others, it takes the saved default answer and the number of banned clauses from `../engine-only/results/official-examples.csv`, column "bans". It reads the observed outcomes last. Results: `ban-rule.csv` (one line for each case) and `ban-rule-counts.csv`. `python3 ban_rule.py` compares with them and writes nothing.
+
+# If the five protected contracts are missing
+
+Then `compare.py` and `other_solutions.py` count 31 instead of 36 cases. The "yes" of `other_solutions.py` then only means that its counts for the *deadlines* are as expected. `check_31_cases.py`, added on 27 December 2026, closes this gap: it runs both programs and compares their counts for the 31 cases with a second count from the saved verdicts.

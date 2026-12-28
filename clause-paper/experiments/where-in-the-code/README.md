@@ -2,6 +2,8 @@
 
 `places.csv` names the file and the line for each statement of the paper about the released code and manuals. `find_lines.py` looks them up again in the public sources; its first lines say which tags are needed.
 
+The rows from "The developers call the connector the reference implementation" on were added for the revised text. Three statements were added on 27 December 2026 and twelve on 28 December 2026; `find_lines.py` marks the last twelve. A few older rows support statements that the paper no longer makes.
+
 Other places:
 
 | Statement | Where |

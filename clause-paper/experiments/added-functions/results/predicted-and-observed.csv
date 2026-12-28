@@ -1,0 +1,11 @@
+test,case,printed preview,preview names,calls to the connector's own function,calls to the added function,decision,pairs of clause and phase,as predicted
+shipped,"both releases, every clause and phase",,,,,no clause has two functions,,yes
+every clause,"function registered under a fixed name, 49 pairs of clause and phase in 0.12.4 and 48 in 0.13.0",unchanged,the connector's own function,0,1,follows the added function,"49 in 0.12.4, 48 in 0.13.0",yes
+every clause,"Membership and FrameworkAgreement, whose functions choose their clauses themselves, 6 pairs in each release",changed,the added function,0,1,follows the added function,"6 in 0.12.4, 6 in 0.13.0",yes
+added first,"the same pairs with a fixed name, the added function registered before the connector's own",changed,the added function,1,0,as without the added function,"49 in 0.12.4, 48 in 0.13.0",yes
+contract B,"0.13.0, negotiation, added function says yes",unchanged,UsageRestrictionConstraintFunction,0,1,refused,,yes
+contract B,"0.13.0, negotiation, added function says no",unchanged,UsageRestrictionConstraintFunction,0,1,accepted,,yes
+30 days,"0.13.0, request on 14 April at 09:00, added function counts 720 hours",unchanged,DataUsageEndDurationDaysConstraintFunction,0,1,"accepted, refused without the added function",,yes
+30 days,"0.13.0, request on 14 April at 16:46, added function counts 720 hours",unchanged,DataUsageEndDurationDaysConstraintFunction,0,1,"refused, as without the added function",,yes
+30 days,"0.12.4, request on 14 April at 09:00, added function counts 720 hours",unchanged,DataUsageEndDurationDaysConstraintFunction,0,1,"accepted, as without the added function",,yes
+30 days,"0.12.4, request on 14 April at 16:46, added function counts 720 hours",unchanged,DataUsageEndDurationDaysConstraintFunction,0,1,"refused, accepted without the added function",,yes

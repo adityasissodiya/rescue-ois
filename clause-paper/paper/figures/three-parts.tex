@@ -1,0 +1,37 @@
+% Fig. 2, the reason: four clauses on their way through the connector. The preview shows only the yellow column.
+% \journey{centre y}{clause}{release, moment}{what the function does}{answer}{what it means for the engine}{go or stop}{what the service did}: one line for each case.
+% All four outcomes were seen on complete connectors, see ../check_numbers.py.
+\documentclass[border=0pt]{standalone}
+\usepackage{pictures}
+\begin{document}
+\begin{tikzpicture}[figure]
+  \useasboundingbox (0,0) rectangle (122,-56.6);
+  % heads
+  \fill[seen, rounded corners=0.8mm] (25.5,0) rectangle (52.5,-56.6);
+  \fill[black!6, rounded corners=0.8mm] (54.2,0) rectangle (122,-56.6);
+  \node[strong, anchor=base west] at (0,-8.4) {Clause}; \node[small, anchor=base west, text=black!70] at (0,-12) {release, moment};
+  \node[strong, anchor=base] at (39,-3.8) {The preview shows};
+  \node[strong, anchor=base] at (88.1,-3.8) {What decides, and is not shown};
+  \icon{eye}{36}{-12.4}{5.4}
+  \icon{lens}{55.8}{-12.4}{5}\icon{scales}{79.8}{-12.6}{5.4}\icon{tap}{102}{-12.7}{5.4}
+  \foreach \x/\name/\asks in {62.3/Function/{which rule?}, 87.4/Engine/{go or stop?}, 108.6/Service/{what then?}} {
+    \node[strong, anchor=base west] at (\x,-8.9) {\name}; \node[anchor=base west, font=\figfont\fontsize{7.2}{8.4}\selectfont] at (\x,-12.1) {\asks}; }
+  % the way of one clause
+  \newcommand{\journey}[8]{
+    \draw[black!35, line width=0.4pt] (0,#1+5.2) -- (122,#1+5.2);
+    \node[smallbold, anchor=base west] at (0,#1+0.6) {#2}; \node[small, anchor=base west, text=black!70] at (0,#1-3) {#3};
+    \node[small, align=center] at (65.4,#1) {#4};
+    \draw[go] (76.4,#1) -- (86,#1); \node[smallbold, draw=ink, line width=0.6pt, fill=white, rounded corners=0.7mm, minimum width=6.6mm, minimum height=4.6mm] at (80.5,#1) {\strut #5};
+    \node[small, align=center] at (93.4,#1) {#6}; \draw[go] (100.8,#1) -- (104,#1);
+    \ifstrequal{#7}{go}{\fill[flow, rounded corners=0.6mm] (104.4,#1+4) rectangle (121,#1-4); \node[smallbold, align=center] at (112.7,#1) {#8};}{\fill[stop, rounded corners=0.6mm] (104.4,#1+4) rectangle (121,#1-4); \node[smallbold, align=center, text=white] at (112.7,#1) {#8};}}
+  \journey{-19.8}{Use for 30 days}{0.12.4, start}{always says yes}{yes}{permission\\holds}{go}{data\\delivered}
+  \journey{-30.2}{Use for 30 days}{0.13.0, start}{counts dates\\in UTC}{no}{permission\\fails}{stop}{request\\refused}
+  \journey{-40.6}{Ban on affiliates}{0.13.0, negotiation}{always says yes}{yes}{ban is\\triggered}{stop}{contract\\refused}
+  \journey{-51}{No end date}{0.13.0, running}{there is none}{--}{counts as\\failed}{stop}{delivery\\ended}
+  % what the preview shows for them
+  \fill[white, rounded corners=0.6mm] (26.4,-15.8) rectangle (51.6,-34.2);
+  \node[code, align=center] at (39,-23) {DataUsageEnd\\DurationDays\\ConstraintFunction}; \node[small] at (39,-30.6) {the same for both};
+  \fill[white, rounded corners=0.6mm] (26.4,-36.6) rectangle (51.6,-44.6); \node[code, align=center] at (39,-40.6) {AffiliatesRegion\\Prohibition\ldots};
+  \fill[white, rounded corners=0.6mm] (26.4,-47) rectangle (51.6,-55); \node[small, align=center] at (39,-51) {left out:\\no function};
+\end{tikzpicture}
+\end{document}

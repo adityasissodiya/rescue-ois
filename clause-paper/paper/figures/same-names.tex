@@ -1,0 +1,23 @@
+% Fig. 3: the 29 kinds of clause at the start of a delivery, in the same order for both releases.
+% \kinds{release}{upper y}{one letter for each kind}: F uses a fact, C always gives the same answer, L left out. ../check_numbers.py compares every letter with the result files.
+% Order: 2 kinds about the receiver, 4 deadlines, 18 others that are marked for a check, 5 that are left out.
+\documentclass[border=0pt]{standalone}
+\usepackage{pictures}
+\begin{document}
+\begin{tikzpicture}[figure]
+  \useasboundingbox (0,0) rectangle (122,-29.5);
+  \newcommand{\place}[1]{(24+(#1-1)*3.3+(#1>24)*2.6)}
+  \newcommand{\kindF}[2]{\fill[fact] (#1,#2) rectangle (#1+2.8,#2-4.6); \draw[white, line width=0.8pt] (#1+0.75,#2-2.3) -- (#1+1.25,#2-2.95) -- (#1+2.1,#2-1.6);}
+  \newcommand{\kindC}[2]{\fill[black!18] (#1,#2) rectangle (#1+2.8,#2-4.6);}
+  \newcommand{\kindL}[2]{\draw[black!60, line width=0.5pt, dash pattern=on 0.6mm off 0.5mm] (#1+0.1,#2-0.1) rectangle (#1+2.7,#2-4.5);}
+  \newcommand{\kinds}[3]{\node[strong, anchor=base west] at (0,#2-3.4) {Release #1};
+    \foreach \letter [count=\i] in {#3} {\pgfmathsetmacro{\x}{\place{\i}} \csname kind\letter\endcsname{\x}{#2}}}
+  \draw[draw=ink, line width=0.6pt] (24,-6.2) -- (24,-5.2) -- (102.7,-5.2) -- (102.7,-6.2); \node[small, anchor=base] at (63.4,-3.6) {both previews mark the same 24 kinds of clause for a check};
+  \draw[draw=ink, line width=0.6pt] (105.8,-6.2) -- (105.8,-5.2) -- (121.8,-5.2) -- (121.8,-6.2); \node[small, anchor=base] at (113.8,-3.6) {5 left out};
+  \kinds{0.12.4}{-7.4}{F,F,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,L,L,L,L,L}
+  \kinds{0.13.0}{-14}{F,F,F,F,F,F,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,L,L,L,L,L}
+  \draw[draw=ink, line width=0.6pt] (30.6,-19.6) -- (30.6,-20.6) -- (43.3,-20.6) -- (43.3,-19.6); \node[small, anchor=base] at (37,-23.8) {deadlines};
+  \kindF{24}{-24.9}\node[small, anchor=base west] at (28,-28.2) {looks at a fact};
+  \kindC{54}{-24.9}\node[small, anchor=base west] at (58,-28.2) {always gives the same answer};
+\end{tikzpicture}
+\end{document}

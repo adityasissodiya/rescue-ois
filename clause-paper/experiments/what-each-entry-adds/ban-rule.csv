@@ -1,0 +1,37 @@
+release,contract,contract is here,bans,default says,with the rule for bans,stated effects say (saved),observed on two complete connectors
+0.13.0,A,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,B,yes,1,"agreed, keeps running",refused in the negotiation,refused in the negotiation,refused in the negotiation
+0.13.0,C,yes,0,"agreed, keeps running","agreed, keeps running","agreed, started, then ended by the monitor","agreed, started, then ended by the monitor"
+0.13.0,D,yes,0,"agreed, started, then ended by the monitor","agreed, started, then ended by the monitor","agreed, started, then ended by the monitor","agreed, started, then ended by the monitor"
+0.13.0,01,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,02,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,03,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,04,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,05,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,06,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,07,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,08,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,09,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,10,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,11,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,12,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,13,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,14,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,15,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,16,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,17,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,18,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,19,yes,1,"agreed, keeps running",refused in the negotiation,refused in the negotiation,refused in the negotiation
+0.13.0,20,yes,1,"agreed, keeps running",refused in the negotiation,refused in the negotiation,refused in the negotiation
+0.13.0,21,yes,1,"agreed, keeps running",refused in the negotiation,refused in the negotiation,refused in the negotiation
+0.13.0,22,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,23,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,1.a,no,2,"agreed, keeps running",refused in the negotiation,refused in the negotiation,refused in the negotiation
+0.13.0,1.b.i,no,2,"agreed, keeps running",refused in the negotiation,refused in the negotiation,refused in the negotiation
+0.13.0,1.b.ii,no,2,"agreed, keeps running",refused in the negotiation,refused in the negotiation,refused in the negotiation
+0.13.0,2.a,no,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.13.0,2.b,no,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.12.4,A,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.12.4,B,yes,1,"agreed, keeps running",refused in the negotiation,refused in the negotiation,refused in the negotiation
+0.12.4,C,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"
+0.12.4,D,yes,0,"agreed, keeps running","agreed, keeps running","agreed, keeps running","agreed, keeps running"

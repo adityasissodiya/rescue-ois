@@ -1,0 +1,11 @@
+# These stay on this computer: the start page and the notes, papers under copyright, and the two zips that the scripts build
+/START-HERE.md
+/notes/
+/sources/
+/reviewers-copy.zip
+/clause-paper-context.zip
+
+# Protected examples of the data space, in experiments/
+private/
+
+__pycache__/

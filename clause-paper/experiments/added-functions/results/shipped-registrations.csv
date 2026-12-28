@@ -1,0 +1,15 @@
+release,what,count
+0.12.4,registrations under a fixed name,52
+0.12.4,"different combinations of phase, rule and name",52
+0.12.4,combinations with two or more functions,0
+0.12.4,registrations of functions that choose their clauses themselves,9
+0.12.4,clause forms and phases with two or more functions of any kind,0
+0.12.4,clause forms and phases compared with and without counters,116
+0.12.4,"of these, another preview or another decision",0
+0.13.0,registrations under a fixed name,52
+0.13.0,"different combinations of phase, rule and name",52
+0.13.0,combinations with two or more functions,0
+0.13.0,registrations of functions that choose their clauses themselves,9
+0.13.0,clause forms and phases with two or more functions of any kind,0
+0.13.0,clause forms and phases compared with and without counters,116
+0.13.0,"of these, another preview or another decision",0

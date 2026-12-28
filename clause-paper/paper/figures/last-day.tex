@@ -1,0 +1,48 @@
+% Fig. 1, the problem: the same preview before signing, and different endings on the last day.
+% \lane{centre y}{end of the bar in hours after midnight}{request at 09:00}{request at 16:46}{words}{their place in hours}: one line for each contract and release.
+% Bars: a delivery that was running before. Marks: new requests. All of it was seen on complete connectors, see ../check_numbers.py.
+\documentclass[border=0pt]{standalone}
+\usepackage{pictures}
+\begin{document}
+\begin{tikzpicture}[figure]
+  \useasboundingbox (0,0) rectangle (122,-60.5);
+  \newcommand{\at}[1]{60+2.75*(#1)}% hours after midnight -> x
+  \newcommand{\heading}[2]{\node[strong, anchor=base west] at (0,#1) {#2};}
+  % ------------------------------------------------ before signing
+  \heading{-2.7}{Before signing: the same preview from both releases}
+  \batterymaker{7.6}{-20.2}{9.8}\node[small, anchor=base] at (12.8,-23) {battery maker};
+  \draw[bubble] (0.2,-4.8) rectangle (25.4,-9.2); \fill[white] (14.2,-9) rectangle (16.6,-9.5); \draw[draw=ink, line width=0.6pt] (14.2,-9.2) -- (14.6,-10.9) -- (16.6,-9.2);
+  \node[small] at (12.8,-7) {Will it stop in time?};
+  \sheet{29}{-5.2}{23}{17.8}{white}
+  \node[smallbold, anchor=base west] at (30.5,-8.6) {Contract};
+  \node[small, anchor=base west] at (30.5,-12.4) {Use for 30 days};
+  \node[small, anchor=base west, text=black!65] at (30.5,-16) {15 March, 16:45};
+  \icon{signature}{31}{-22.2}{4.6}
+  \foreach \x/\release in {56/0.12.4, 90.6/0.13.0} {
+    \draw[ink, line width=0.7pt, fill=white, rounded corners=0.6mm] (\x,-5.2) rectangle (\x+31.4,-23);
+    \begin{scope}\clip[rounded corners=0.6mm] (\x+0.1,-5.3) rectangle (\x+31.3,-22.9); \fill[ink] (\x,-5.2) rectangle (\x+31.4,-9.4);\end{scope}
+    \node[smallbold, text=white] at (\x+15.7,-7.35) {Preview, release \release};
+    \node[small, anchor=base west] at (\x+1.4,-12.6) {30 days: checked by};
+    \fill[seen] (\x+0.9,-14.2) rectangle (\x+30.5,-21.8);
+    \node[code, anchor=base west] at (\x+1.4,-17.2) {DataUsageEndDuration};
+    \node[code, anchor=base west] at (\x+1.4,-20.4) {DaysConstraintFunction}; }
+  \draw[draw=ink, line width=0.8pt, fill=white] (89,-13.6) circle[radius=2.3]; \draw[draw=ink, line width=1.1pt] (87.9,-13) -- (90.1,-13) (87.9,-14.2) -- (90.1,-14.2);
+  % ------------------------------------------------ the last day
+  \heading{-28}{On 14 April: three different endings}
+  \foreach \h/\what in {0/00:00, 9/09:00, 16.75/16:45} {\pgfmathsetmacro{\x}{\at{\h}} \draw[black!45, line width=0.5pt, dash pattern=on 0.8mm off 0.7mm] (\x,-35.4) -- (\x,-60.3); \node[smallbold, anchor=base] at (\x,-34.4) {\what};}
+  \pgfmathsetmacro{\x}{\at{9}} \icon{car}{\x-2.4}{-32.2}{4.8}
+  \node[small, anchor=base] at (\x,-27.4) {car maker asks again};
+  \pgfmathsetmacro{\x}{\at{16.75}} \node[small, align=center, anchor=base] at (\x,-30.6) {30 times 24\\[-0.3mm]hours are over};
+  \newcommand{\lane}[6]{\pgfmathsetmacro{\e}{min(122,\at{#2})}
+    \ifdim #2pt>22pt \fill[flow] (45,#1+2.4) -- (119.6,#1+2.4) -- (122,#1) -- (119.6,#1-2.4) -- (45,#1-2.4) -- cycle;
+    \else \fill[flow] (45,#1+2.4) rectangle (\e,#1-2.4); \draw[stop, line width=1.6pt] (\e,#1+2.4) -- (\e,#1-2.4); \fi
+    \pgfmathsetmacro{\m}{\at{9}}\csname#3mark\endcsname{\m}{#1}{1}\pgfmathsetmacro{\m}{\at{16.75}}\csname#4mark\endcsname{\m}{#1}{1}
+    \node[smallbold, anchor=base west] at ({\at{#6}},#1-0.95) {#5};}
+  \foreach \y/\release in {-41.3/0.12.4, -54.3/0.13.0} {\node[strong, anchor=west, align=left] at (0,\y) {Release\\\release}; \draw[ink, line width=0.5pt] (15.6,\y+5.6) -- (14.8,\y+5.6) -- (14.8,\y-5.6) -- (15.6,\y-5.6);}
+  \foreach \y/\wording in {-38.2/{use for 30 days}, -44.4/{use until 16:45}, -51.2/{use for 30 days}, -57.4/{use until 16:45}} \node[small, anchor=base west] at (17,\y-0.95) {\wording};
+  \lane{-38.2}{24}{yes}{yes}{goes on}{18.1}
+  \lane{-44.4}{24}{yes}{yes}{goes on}{18.1}
+  \lane{-51.2}{0}{no}{no}{ends early}{0.6}
+  \lane{-57.4}{16.75}{yes}{no}{on time}{18.1}
+\end{tikzpicture}
+\end{document}

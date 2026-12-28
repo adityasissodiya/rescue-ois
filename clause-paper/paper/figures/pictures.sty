@@ -1,0 +1,125 @@
+% The icons, colours and type sizes that all figures of the paper share.
+% The figures are drawn at 122 mm, the text width of LNCS, and are included without scaling, so the type sizes are real (7 pt or more).
+\ProvidesPackage{pictures}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+
+% One switch for all icons. With \iconsfalse, the figures hold only boxes, lines, marks and text, and still say the same.
+\newif\ificons \iconstrue
+
+% One meaning for each colour, the same in every figure. Nothing depends on the colour alone.
+\definecolor{seen}{HTML}{F7CB57}   % what the provider sees in today's preview
+\definecolor{flow}{HTML}{9CCBEE}   % data are delivered
+\definecolor{stop}{HTML}{B3261E}   % refused, ended, or a wrong prediction
+\definecolor{new}{HTML}{0B6E7D}    % what the paper proposes
+\definecolor{fact}{HTML}{24527A}   % a function that looks at a fact, or a right prediction
+\definecolor{ink}{HTML}{2B2B2B}
+
+\newcommand{\figfont}{\sffamily}
+\tikzset{
+  figure/.style={x=1mm, y=1mm, font=\figfont\fontsize{8}{9.6}\selectfont, line cap=round, line join=round, text=black},
+  every node/.style={inner sep=0pt, outer sep=0pt},
+  small/.style={font=\figfont\fontsize{7.5}{8.9}\selectfont},
+  smallbold/.style={font=\figfont\bfseries\fontsize{7.5}{8.9}\selectfont},
+  strong/.style={font=\figfont\bfseries\fontsize{8.5}{10}\selectfont},
+  code/.style={font=\ttfamily\fontsize{7}{8.4}\selectfont},
+  ink/.style={draw=ink, line width=0.5pt},
+  bubble/.style={draw=ink, line width=0.6pt, fill=white, rounded corners=1.2mm},
+  go/.style={draw=ink, line width=0.8pt, -{Stealth[length=1.8mm, width=1.6mm]}},
+}
+
+% \icon[colour]{name}{x}{y}{height in mm}, (x,y) is the lower left corner.
+\newcommand{\icon}[5][ink]{\ificons\begin{scope}[shift={(#3,#4)}, scale=#5, fill=#1]\@nameuse{icon@#2}\end{scope}\fi}
+\newcommand{\batterymaker}[3]{\icon{factory}{#1}{#2}{#3}\icon[white]{battery}{#1+0.2*#3}{#2+0.04*#3}{0.48*#3}}% x, y, height
+\newcommand{\sheet}[5]{% x, y of the upper left corner, width, height, fill
+  \draw[ink, fill=#5] (#1,#2) -- (#1+#3-2.4,#2) -- (#1+#3,#2-2.4) -- (#1+#3,#2-#4) -- (#1,#2-#4) -- cycle;
+  \draw[ink, fill=white] (#1+#3-2.4,#2) -- (#1+#3-2.4,#2-2.4) -- (#1+#3,#2-2.4) -- cycle;}
+\newcommand{\yesmark}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3]% centre at (x,y), radius 1.7
+  \draw[draw=ink, line width=0.6pt, fill=white] (0,0) circle[radius=1.7]; \draw[draw=ink, line width=1pt] (-0.8,0) -- (-0.2,-0.65) -- (0.9,0.75);
+\end{scope}}
+\newcommand{\nomark}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3]% centre at (x,y), radius 1.8
+  \draw[draw=white, line width=0.6pt, fill=stop] (0,0) circle[radius=1.8]; \draw[draw=white, line width=1pt] (-0.65,-0.65) -- (0.65,0.65) (-0.65,0.65) -- (0.65,-0.65);
+\end{scope}}
+
+% The icons are by Font Awesome, not by us and not by an AI tool: Font Awesome Free 5.15.4, https://fontawesome.com, licence CC BY 4.0.
+% Their outlines were converted from SVG and are otherwise unchanged. One unit is the height of the icon. The paper names the source.
+\@namedef{icon@factory}{% industry, 1.000 wide
+\fill(.928,.68)--(.656,.507)--(.656,.641)..controls(.656,.678)and(.615,.7)..(.584,.68)--(.312,.507)--(.312,.891)..controls(.312,.917)and(.292,.938)..
+(.266,.938)--(.047,.938)..controls(.021,.938)and(0,.917)..(0,.891)--(0,.109)..controls(0,.083)and(.021,.062)..(.047,.062)--(.953,.062)..controls
+(.979,.062)and(1,.083)..(1,.109)--(1,.641)..controls(1,.678)and(.959,.7)..(.928,.68)--cycle;}
+\@namedef{icon@car}{% car, 1.000 wide
+\fill(.977,.656)--(.86,.656)--(.827,.738)..controls(.794,.821)and(.714,.875)..(.624,.875)--(.376,.875)..controls(.286,.875)and(.206,.821)..(.173,.738)
+--(.14,.656)--(.023,.656)..controls(.008,.656)and(-.003,.642)..(.001,.627)--(.012,.58)..controls(.015,.57)and(.024,.562)..(.035,.562)--(.074,.562)
+..controls(.048,.54)and(.031,.506)..(.031,.469)--(.031,.375)..controls(.031,.344)and(.043,.315)..(.062,.293)--(.062,.188)..controls(.062,.153)and
+(.09,.125)..(.125,.125)--(.188,.125)..controls(.222,.125)and(.25,.153)..(.25,.188)--(.25,.25)--(.75,.25)--(.75,.188)..controls(.75,.153)and
+(.778,.125)..(.812,.125)--(.875,.125)..controls(.91,.125)and(.938,.153)..(.938,.188)--(.938,.293)..controls(.957,.315)and(.969,.343)..(.969,.375)--
+(.969,.469)..controls(.969,.506)and(.952,.54)..(.926,.562)--(.965,.562)..controls(.976,.562)and(.985,.57)..(.988,.58)--(.999,.627)..controls
+(1.003,.642)and(.992,.656)..(.977,.656)--cycle(.289,.691)..controls(.303,.727)and(.338,.75)..(.376,.75)--(.624,.75)..controls(.662,.75)and
+(.697,.727)..(.711,.691)--(.75,.594)--(.25,.594)--(.289,.691)--cycle(.188,.375)..controls(.15,.375)and(.125,.4)..(.125,.438)..controls(.125,.475)and
+(.15,.5)..(.188,.5)..controls(.225,.5)and(.281,.444)..(.281,.407)..controls(.281,.369)and(.225,.375)..(.188,.375)--cycle(.812,.375)..controls
+(.775,.375)and(.719,.369)..(.719,.407)..controls(.719,.444)and(.775,.5)..(.812,.5)..controls(.85,.5)and(.875,.475)..(.875,.438)..controls(.875,.4)and
+(.85,.375)..(.812,.375)--cycle;}
+\@namedef{icon@eye}{% eye, 1.125 wide
+\fill(1.118,.529)..controls(1.012,.735)and(.803,.875)..(.562,.875)..controls(.322,.875)and(.113,.735)..(.007,.528)..controls(.002,.52)and(0,.51)..
+(0,.5)..controls(0,.49)and(.002,.48)..(.007,.471)..controls(.113,.265)and(.322,.125)..(.562,.125)..controls(.803,.125)and(1.012,.265)..(1.118,.472)
+..controls(1.123,.48)and(1.125,.49)..(1.125,.5)..controls(1.125,.51)and(1.123,.52)..(1.118,.529)--cycle(.562,.219)..controls(.513,.219)and
+(.465,.232)..(.422,.256)..controls(.379,.281)and(.344,.317)..(.319,.359)..controls(.294,.402)and(.281,.451)..(.281,.5)..controls(.281,.549)and
+(.294,.598)..(.319,.641)..controls(.344,.683)and(.379,.719)..(.422,.744)..controls(.465,.768)and(.513,.781)..(.562,.781)..controls(.612,.781)and
+(.66,.768)..(.703,.744)..controls(.746,.719)and(.781,.683)..(.806,.641)..controls(.831,.598)and(.844,.549)..(.844,.5)..controls(.844,.463)and
+(.837,.426)..(.822,.392)..controls(.808,.358)and(.788,.327)..(.761,.301)..controls(.735,.275)and(.704,.254)..(.67,.24)..controls(.636,.226)and
+(.599,.219)..(.562,.219)--cycle(.562,.688)..controls(.546,.687)and(.529,.685)..(.513,.68)..controls(.522,.668)and(.528,.654)..(.53,.64)..controls
+(.532,.625)and(.531,.61)..(.527,.596)..controls(.522,.582)and(.514,.569)..(.504,.559)..controls(.493,.548)and(.481,.54)..(.466,.536)..controls
+(.452,.531)and(.437,.53)..(.423,.532)..controls(.408,.535)and(.394,.541)..(.382,.549)..controls(.374,.519)and(.374,.488)..(.381,.457)..controls
+(.388,.427)and(.403,.399)..(.424,.376)..controls(.444,.352)and(.471,.335)..(.5,.324)..controls(.53,.314)and(.561,.311)..(.592,.316)..controls
+(.623,.32)and(.652,.333)..(.677,.352)..controls(.702,.371)and(.721,.396)..(.734,.424)..controls(.747,.453)and(.752,.484)..(.749,.515)..controls
+(.747,.546)and(.737,.576)..(.72,.603)..controls(.703,.629)and(.679,.65)..(.652,.665)..controls(.624,.68)and(.594,.688)..(.562,.688)--cycle;}
+\@namedef{icon@lens}{% search, 1.000 wide
+\fill(.986,.135)--(.792,.33)..controls(.783,.339)and(.771,.344)..(.758,.344)--(.727,.344)..controls(.78,.413)and(.812,.499)..(.812,.594)..controls
+(.812,.818)and(.631,1)..(.406,1)..controls(.182,1)and(0,.818)..(0,.594)..controls(0,.369)and(.182,.188)..(.406,.188)..controls(.501,.188)and
+(.587,.22)..(.656,.273)--(.656,.242)..controls(.656,.229)and(.661,.217)..(.67,.208)--(.865,.014)..controls(.883,-.005)and(.913,-.005)..(.931,.014)--
+(.986,.069)..controls(1.004,.087)and(1.004,.117)..(.986,.135)--cycle(.406,.344)..controls(.268,.344)and(.156,.455)..(.156,.594)..controls
+(.156,.732)and(.268,.844)..(.406,.844)..controls(.544,.844)and(.656,.732)..(.656,.594)..controls(.656,.456)and(.545,.344)..(.406,.344)--cycle;}
+\@namedef{icon@scales}{% balance-scale, 1.250 wide
+\fill(.5,.344)--(.5,.344)..controls(.5,.375)and(.503,.361)..(.334,.698)..controls(.299,.767)and(.201,.767)..(.166,.698)..controls(-.004,.358)and
+(0,.374)..(0,.344)--(0,.344)..controls(0,.257)and(.112,.188)..(.25,.188)..controls(.388,.188)and(.5,.257)..(.5,.344)--cycle(.25,.656)--(.391,.375)--
+(.109,.375)--(.25,.656)--cycle(1.25,.344)..controls(1.25,.375)and(1.253,.361)..(1.084,.698)..controls(1.049,.767)and(.951,.767)..(.916,.698)..controls
+(.746,.358)and(.75,.374)..(.75,.344)--(.75,.344)..controls(.75,.257)and(.862,.188)..(1,.188)..controls(1.138,.188)and(1.25,.257)..(1.25,.344)--
+(1.25,.344)--cycle(.859,.375)--(1,.656)--(1.141,.375)--(.859,.375)--cycle(1.031,.125)--(.688,.125)--(.688,.701)..controls(.733,.721)and(.768,.762)..
+(.778,.812)--(1.031,.812)..controls(1.049,.812)and(1.062,.826)..(1.062,.844)--(1.062,.906)..controls(1.062,.924)and(1.049,.938)..(1.031,.938)--
+(.749,.938)..controls(.721,.975)and(.676,1)..(.625,1)..controls(.574,1)and(.529,.975)..(.501,.938)--(.219,.938)..controls(.201,.938)and(.188,.924)..
+(.188,.906)--(.188,.844)..controls(.188,.826)and(.201,.812)..(.219,.812)--(.472,.812)..controls(.482,.762)and(.517,.721)..(.562,.701)--(.562,.125)--
+(.219,.125)..controls(.201,.125)and(.188,.111)..(.188,.094)--(.188,.031)..controls(.188,.014)and(.201,0)..(.219,0)--(1.031,0)..controls(1.049,0)and
+(1.062,.014)..(1.062,.031)--(1.062,.094)..controls(1.062,.111)and(1.049,.125)..(1.031,.125)--cycle;}
+\@namedef{icon@tap}{% faucet, 1.000 wide
+\fill(.688,.5)--(.612,.5)..controls(.581,.526)and(.543,.545)..(.5,.555)--(.5,.648)--(.438,.654)--(.375,.648)--(.375,.555)..controls(.332,.545)and
+(.294,.526)..(.263,.5)--(.031,.5)..controls(.026,.5)and(.02,.499)..(.016,.496)..controls(.011,.493)and(.007,.489)..(.004,.484)..controls(.001,.48)and
+(0,.474)..(0,.469)--(0,.281)..controls(0,.276)and(.001,.27)..(.004,.266)..controls(.007,.261)and(.011,.257)..(.016,.254)..controls(.02,.251)and
+(.026,.25)..(.031,.25)--(.212,.25)..controls(.253,.176)and(.338,.125)..(.438,.125)..controls(.537,.125)and(.622,.176)..(.663,.25)--(.688,.25)
+..controls(.698,.25)and(.709,.247)..(.719,.242)..controls(.728,.236)and(.736,.228)..(.742,.219)..controls(.747,.209)and(.75,.198)..(.75,.188)
+..controls(.75,.177)and(.753,.166)..(.758,.156)..controls(.764,.147)and(.772,.139)..(.781,.133)..controls(.791,.128)and(.802,.125)..(.812,.125)--
+(.938,.125)..controls(.948,.125)and(.959,.128)..(.969,.133)..controls(.978,.139)and(.986,.147)..(.992,.156)..controls(.997,.166)and(1,.177)..(1,.188)
+..controls(1,.242)and(.986,.296)..(.958,.344)..controls(.931,.391)and(.891,.431)..(.844,.458)..controls(.796,.486)and(.742,.5)..(.688,.5)--cycle
+(.159,.688)--(.438,.717)--(.716,.688)..controls(.734,.686)and(.75,.701)..(.75,.72)--(.75,.78)..controls(.75,.799)and(.734,.814)..(.716,.812)--(.5,.79)
+--(.5,.844)..controls(.5,.849)and(.499,.855)..(.496,.859)..controls(.493,.864)and(.489,.868)..(.484,.871)..controls(.48,.874)and(.474,.875)..
+(.469,.875)--(.406,.875)..controls(.401,.875)and(.395,.874)..(.391,.871)..controls(.386,.868)and(.382,.864)..(.379,.859)..controls(.376,.855)and
+(.375,.849)..(.375,.844)--(.375,.79)--(.159,.812)..controls(.141,.814)and(.125,.799)..(.125,.78)--(.125,.72)..controls(.125,.701)and(.141,.686)..
+(.159,.688)--cycle;}
+\@namedef{icon@battery}{% battery-three-quarters, 1.250 wide
+\fill(1.062,.688)--(1.062,.562)--(1.125,.562)--(1.125,.438)--(1.062,.438)--(1.062,.312)--(.125,.312)--(.125,.688)--(1.062,.688)(1.094,.812)--
+(.094,.812)..controls(.042,.812)and(0,.771)..(0,.719)--(0,.281)..controls(0,.229)and(.042,.188)..(.094,.188)--(1.094,.188)..controls(1.146,.188)and
+(1.188,.229)..(1.188,.281)--(1.188,.312)--(1.203,.312)..controls(1.229,.312)and(1.25,.333)..(1.25,.359)--(1.25,.641)..controls(1.25,.667)and
+(1.229,.688)..(1.203,.688)--(1.188,.688)--(1.188,.719)..controls(1.188,.771)and(1.146,.812)..(1.094,.812)--cycle(.812,.625)--(.188,.625)--(.188,.375)
+--(.812,.375)--(.812,.625)--cycle;}
+\@namedef{icon@signature}{% signature, 1.250 wide
+\fill(1.217,.625)..controls(1.116,.618)and(.972,.518)..(.899,.485)..controls(.842,.46)and(.793,.438)..(.75,.438)..controls(.706,.438)and(.699,.469)..
+(.708,.539)..controls(.711,.555)and(.731,.694)..(.625,.688)..controls(.576,.685)and(.499,.639)..(.294,.442)--(.375,.644)..controls(.434,.792)and
+(.271,.94)..(.122,.845)--(.014,.773)..controls(0,.764)and(-.004,.744)..(.005,.73)--(.038,.677)..controls(.048,.662)and(.067,.658)..(.082,.667)--
+(.195,.743)..controls(.231,.766)and(.274,.729)..(.259,.69)--(.067,.211)..controls(.054,.178)and(.072,.125)..(.125,.125)..controls(.141,.125)and
+(.157,.131)..(.169,.143)..controls(.252,.226)and(.471,.438)..(.582,.526)..controls(.577,.47)and(.578,.411)..(.622,.362)..controls(.652,.329)and
+(.695,.313)..(.75,.313)..controls(.819,.313)and(.883,.341)..(.95,.371)..controls(1.014,.4)and(1.143,.494)..(1.22,.5)..controls(1.237,.501)and
+(1.25,.514)..(1.25,.531)--(1.25,.593)..controls(1.25,.611)and(1.235,.626)..(1.217,.625)--cycle;}
+\endinput

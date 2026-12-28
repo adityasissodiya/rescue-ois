@@ -1,0 +1,9 @@
+release,contract,phase,request at,the function in the preview,added function,printed preview,preview names,calls to the connector's own function,calls to the added function,decision without the added function,decision with the added function
+0.12.4,B: do not pass the data on,contract.negotiation,,UsageRestrictionConstraintFunction,says yes,unchanged,the connector's own function,0,1,refused,refused
+0.12.4,B: do not pass the data on,contract.negotiation,,UsageRestrictionConstraintFunction,says no,unchanged,the connector's own function,0,1,refused,accepted
+0.12.4,"use for 30 days, signed 2027-03-15T16:45:00Z",transfer.process,2027-04-14T09:00:00Z,DataUsageEndDurationDaysConstraintFunction,counts 720 hours,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,"use for 30 days, signed 2027-03-15T16:45:00Z",transfer.process,2027-04-14T16:46:00Z,DataUsageEndDurationDaysConstraintFunction,counts 720 hours,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,B: do not pass the data on,contract.negotiation,,UsageRestrictionConstraintFunction,says yes,unchanged,the connector's own function,0,1,refused,refused
+0.13.0,B: do not pass the data on,contract.negotiation,,UsageRestrictionConstraintFunction,says no,unchanged,the connector's own function,0,1,refused,accepted
+0.13.0,"use for 30 days, signed 2027-03-15T16:45:00Z",transfer.process,2027-04-14T09:00:00Z,DataUsageEndDurationDaysConstraintFunction,counts 720 hours,unchanged,the connector's own function,0,1,refused,accepted
+0.13.0,"use for 30 days, signed 2027-03-15T16:45:00Z",transfer.process,2027-04-14T16:46:00Z,DataUsageEndDurationDaysConstraintFunction,counts 720 hours,unchanged,the connector's own function,0,1,refused,refused

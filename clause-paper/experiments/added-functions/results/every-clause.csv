@@ -1,0 +1,413 @@
+release,added,rule,clause,phase,the function in the preview,registered,added function says,printed preview,preview names,calls to the connector's own function,calls to the added function,decision without the added function,decision with the added function
+0.12.4,after the connector's own,permission,FrameworkAgreement,catalog,FrameworkAgreementConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,FrameworkAgreement,catalog,FrameworkAgreementConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,FrameworkAgreement,contract.negotiation,FrameworkAgreementConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,FrameworkAgreement,contract.negotiation,FrameworkAgreementConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,FrameworkAgreement,transfer.process,FrameworkAgreementConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,FrameworkAgreement,transfer.process,FrameworkAgreementConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,Membership,catalog,MembershipCredentialConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,Membership,catalog,MembershipCredentialConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,Membership,contract.negotiation,MembershipCredentialConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,Membership,contract.negotiation,MembershipCredentialConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,Membership,transfer.process,MembershipCredentialConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,Membership,transfer.process,MembershipCredentialConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,BusinessPartnerNumber,catalog,BusinessPartnerNumberConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,BusinessPartnerNumber,catalog,BusinessPartnerNumberConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,BusinessPartnerGroup,catalog,BusinessPartnerGroupConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,BusinessPartnerGroup,catalog,BusinessPartnerGroupConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,UsagePurpose,contract.negotiation,UsagePurposeConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,UsagePurpose,contract.negotiation,UsagePurposeConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,UsagePurpose,transfer.process,UsagePurposeConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,UsagePurpose,transfer.process,UsagePurposeConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,ContractReference,contract.negotiation,ContractReferenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,ContractReference,contract.negotiation,ContractReferenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,ContractReference,transfer.process,ContractReferenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,ContractReference,transfer.process,ContractReferenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,AffiliatesRegion,contract.negotiation,AffiliatesRegionPermissionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,AffiliatesRegion,contract.negotiation,AffiliatesRegionPermissionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,AffiliatesRegion,transfer.process,AffiliatesRegionPermissionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,AffiliatesRegion,transfer.process,AffiliatesRegionPermissionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,AffiliatesBpnl,transfer.process,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,AffiliatesBpnl,transfer.process,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,DataFrequency,contract.negotiation,DataFrequencyConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,DataFrequency,contract.negotiation,DataFrequencyConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,DataFrequency,transfer.process,DataFrequencyConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,DataFrequency,transfer.process,DataFrequencyConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,VersionChanges,contract.negotiation,VersionChangesConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,VersionChanges,contract.negotiation,VersionChangesConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,VersionChanges,transfer.process,VersionChangesConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,VersionChanges,transfer.process,VersionChangesConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,ContractTermination,contract.negotiation,ContractTerminationConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,ContractTermination,contract.negotiation,ContractTerminationConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,ConfidentialInformationMeasures,contract.negotiation,ConfidentialInformationMeasuresConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,ConfidentialInformationMeasures,contract.negotiation,ConfidentialInformationMeasuresConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,ConfidentialInformationSharing,contract.negotiation,ConfidentialInformationSharingConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,ConfidentialInformationSharing,contract.negotiation,ConfidentialInformationSharingConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,ExclusiveUsage,contract.negotiation,ExcludingUsageConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,ExclusiveUsage,contract.negotiation,ExcludingUsageConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,ExclusiveUsage,transfer.process,ExcludingUsageConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,ExclusiveUsage,transfer.process,ExcludingUsageConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,Warranty,contract.negotiation,WarrantyConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,Warranty,contract.negotiation,WarrantyConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,Warranty,transfer.process,WarrantyConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,Warranty,transfer.process,WarrantyConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,WarrantyDurationMonths,contract.negotiation,WarrantyDurationMonthsConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,WarrantyDurationMonths,contract.negotiation,WarrantyDurationMonthsConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,WarrantyDurationMonths,transfer.process,WarrantyDurationMonthsConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,WarrantyDurationMonths,transfer.process,WarrantyDurationMonthsConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,WarrantyDefinition,contract.negotiation,WarrantyDefinitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,WarrantyDefinition,contract.negotiation,WarrantyDefinitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,WarrantyDefinition,transfer.process,WarrantyDefinitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,WarrantyDefinition,transfer.process,WarrantyDefinitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,Liability,contract.negotiation,LiabilityConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,Liability,contract.negotiation,LiabilityConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,Liability,transfer.process,LiabilityConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,Liability,transfer.process,LiabilityConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,JurisdictionLocation,contract.negotiation,JurisdictionLocationConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,JurisdictionLocation,contract.negotiation,JurisdictionLocationConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,JurisdictionLocation,transfer.process,JurisdictionLocationConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,JurisdictionLocation,transfer.process,JurisdictionLocationConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,JurisdictionLocationReference,contract.negotiation,JurisdictionLocationReferenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,JurisdictionLocationReference,contract.negotiation,JurisdictionLocationReferenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,JurisdictionLocationReference,transfer.process,JurisdictionLocationReferenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,JurisdictionLocationReference,transfer.process,JurisdictionLocationReferenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,Precedence,contract.negotiation,PrecedenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,Precedence,contract.negotiation,PrecedenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,Precedence,transfer.process,PrecedenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,Precedence,transfer.process,PrecedenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,DataUsageEndDurationDays,contract.negotiation,DataUsageEndDurationDaysConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,DataUsageEndDurationDays,contract.negotiation,DataUsageEndDurationDaysConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,DataUsageEndDurationDays,transfer.process,DataUsageEndDurationDaysConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,DataUsageEndDurationDays,transfer.process,DataUsageEndDurationDaysConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,DataUsageEndDate,contract.negotiation,DataUsageEndDateConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,DataUsageEndDate,contract.negotiation,DataUsageEndDateConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,DataUsageEndDate,transfer.process,DataUsageEndDateConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,DataUsageEndDate,transfer.process,DataUsageEndDateConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,DataUsageEndDefinition,contract.negotiation,DataUsageEndDefinitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,DataUsageEndDefinition,contract.negotiation,DataUsageEndDefinitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,permission,DataUsageEndDefinition,transfer.process,DataUsageEndDefinitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,permission,DataUsageEndDefinition,transfer.process,DataUsageEndDefinitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,prohibition,AffiliatesRegion,contract.negotiation,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.12.4,after the connector's own,prohibition,AffiliatesRegion,contract.negotiation,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.12.4,after the connector's own,prohibition,AffiliatesRegion,transfer.process,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.12.4,after the connector's own,prohibition,AffiliatesRegion,transfer.process,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.12.4,after the connector's own,prohibition,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.12.4,after the connector's own,prohibition,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.12.4,after the connector's own,prohibition,AffiliatesBpnl,transfer.process,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.12.4,after the connector's own,prohibition,AffiliatesBpnl,transfer.process,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.12.4,after the connector's own,prohibition,UsageRestriction,contract.negotiation,UsageRestrictionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.12.4,after the connector's own,prohibition,UsageRestriction,contract.negotiation,UsageRestrictionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.12.4,after the connector's own,prohibition,UsageRestriction,transfer.process,UsageRestrictionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.12.4,after the connector's own,prohibition,UsageRestriction,transfer.process,UsageRestrictionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.12.4,after the connector's own,obligation,DataProvisioningEndDurationDays,contract.negotiation,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,obligation,DataProvisioningEndDurationDays,contract.negotiation,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,obligation,DataProvisioningEndDurationDays,transfer.process,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,obligation,DataProvisioningEndDurationDays,transfer.process,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,obligation,DataProvisioningEndDate,contract.negotiation,DataProvisioningEndDateConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,obligation,DataProvisioningEndDate,contract.negotiation,DataProvisioningEndDateConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,after the connector's own,obligation,DataProvisioningEndDate,transfer.process,DataProvisioningEndDateConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.12.4,after the connector's own,obligation,DataProvisioningEndDate,transfer.process,DataProvisioningEndDateConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.12.4,before the connector's own,permission,BusinessPartnerNumber,catalog,BusinessPartnerNumberConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,BusinessPartnerNumber,catalog,BusinessPartnerNumberConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,BusinessPartnerGroup,catalog,BusinessPartnerGroupConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,BusinessPartnerGroup,catalog,BusinessPartnerGroupConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,UsagePurpose,contract.negotiation,UsagePurposeConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,UsagePurpose,contract.negotiation,UsagePurposeConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,UsagePurpose,transfer.process,UsagePurposeConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,UsagePurpose,transfer.process,UsagePurposeConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ContractReference,contract.negotiation,ContractReferenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ContractReference,contract.negotiation,ContractReferenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ContractReference,transfer.process,ContractReferenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ContractReference,transfer.process,ContractReferenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,AffiliatesRegion,contract.negotiation,AffiliatesRegionPermissionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,AffiliatesRegion,contract.negotiation,AffiliatesRegionPermissionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,AffiliatesRegion,transfer.process,AffiliatesRegionPermissionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,AffiliatesRegion,transfer.process,AffiliatesRegionPermissionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,AffiliatesBpnl,transfer.process,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,AffiliatesBpnl,transfer.process,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataFrequency,contract.negotiation,DataFrequencyConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataFrequency,contract.negotiation,DataFrequencyConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataFrequency,transfer.process,DataFrequencyConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataFrequency,transfer.process,DataFrequencyConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,VersionChanges,contract.negotiation,VersionChangesConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,VersionChanges,contract.negotiation,VersionChangesConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,VersionChanges,transfer.process,VersionChangesConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,VersionChanges,transfer.process,VersionChangesConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ContractTermination,contract.negotiation,ContractTerminationConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ContractTermination,contract.negotiation,ContractTerminationConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ConfidentialInformationMeasures,contract.negotiation,ConfidentialInformationMeasuresConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ConfidentialInformationMeasures,contract.negotiation,ConfidentialInformationMeasuresConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ConfidentialInformationSharing,contract.negotiation,ConfidentialInformationSharingConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ConfidentialInformationSharing,contract.negotiation,ConfidentialInformationSharingConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ExclusiveUsage,contract.negotiation,ExcludingUsageConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ExclusiveUsage,contract.negotiation,ExcludingUsageConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ExclusiveUsage,transfer.process,ExcludingUsageConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,ExclusiveUsage,transfer.process,ExcludingUsageConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Warranty,contract.negotiation,WarrantyConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Warranty,contract.negotiation,WarrantyConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Warranty,transfer.process,WarrantyConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Warranty,transfer.process,WarrantyConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,WarrantyDurationMonths,contract.negotiation,WarrantyDurationMonthsConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,WarrantyDurationMonths,contract.negotiation,WarrantyDurationMonthsConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,WarrantyDurationMonths,transfer.process,WarrantyDurationMonthsConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,WarrantyDurationMonths,transfer.process,WarrantyDurationMonthsConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,WarrantyDefinition,contract.negotiation,WarrantyDefinitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,WarrantyDefinition,contract.negotiation,WarrantyDefinitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,WarrantyDefinition,transfer.process,WarrantyDefinitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,WarrantyDefinition,transfer.process,WarrantyDefinitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Liability,contract.negotiation,LiabilityConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Liability,contract.negotiation,LiabilityConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Liability,transfer.process,LiabilityConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Liability,transfer.process,LiabilityConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,JurisdictionLocation,contract.negotiation,JurisdictionLocationConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,JurisdictionLocation,contract.negotiation,JurisdictionLocationConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,JurisdictionLocation,transfer.process,JurisdictionLocationConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,JurisdictionLocation,transfer.process,JurisdictionLocationConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,JurisdictionLocationReference,contract.negotiation,JurisdictionLocationReferenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,JurisdictionLocationReference,contract.negotiation,JurisdictionLocationReferenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,JurisdictionLocationReference,transfer.process,JurisdictionLocationReferenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,JurisdictionLocationReference,transfer.process,JurisdictionLocationReferenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Precedence,contract.negotiation,PrecedenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Precedence,contract.negotiation,PrecedenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Precedence,transfer.process,PrecedenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,Precedence,transfer.process,PrecedenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDurationDays,contract.negotiation,DataUsageEndDurationDaysConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDurationDays,contract.negotiation,DataUsageEndDurationDaysConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDurationDays,transfer.process,DataUsageEndDurationDaysConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDurationDays,transfer.process,DataUsageEndDurationDaysConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDate,contract.negotiation,DataUsageEndDateConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDate,contract.negotiation,DataUsageEndDateConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDate,transfer.process,DataUsageEndDateConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDate,transfer.process,DataUsageEndDateConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDefinition,contract.negotiation,DataUsageEndDefinitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDefinition,contract.negotiation,DataUsageEndDefinitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDefinition,transfer.process,DataUsageEndDefinitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,permission,DataUsageEndDefinition,transfer.process,DataUsageEndDefinitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,prohibition,AffiliatesRegion,contract.negotiation,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,prohibition,AffiliatesRegion,contract.negotiation,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,prohibition,AffiliatesRegion,transfer.process,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,prohibition,AffiliatesRegion,transfer.process,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,prohibition,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,prohibition,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,prohibition,AffiliatesBpnl,transfer.process,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,prohibition,AffiliatesBpnl,transfer.process,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,prohibition,UsageRestriction,contract.negotiation,UsageRestrictionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,prohibition,UsageRestriction,contract.negotiation,UsageRestrictionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,prohibition,UsageRestriction,transfer.process,UsageRestrictionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,prohibition,UsageRestriction,transfer.process,UsageRestrictionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.12.4,before the connector's own,obligation,DataProvisioningEndDurationDays,contract.negotiation,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,obligation,DataProvisioningEndDurationDays,contract.negotiation,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,obligation,DataProvisioningEndDurationDays,transfer.process,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,obligation,DataProvisioningEndDurationDays,transfer.process,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,obligation,DataProvisioningEndDate,contract.negotiation,DataProvisioningEndDateConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,obligation,DataProvisioningEndDate,contract.negotiation,DataProvisioningEndDateConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,obligation,DataProvisioningEndDate,transfer.process,DataProvisioningEndDateConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.12.4,before the connector's own,obligation,DataProvisioningEndDate,transfer.process,DataProvisioningEndDateConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,after the connector's own,permission,FrameworkAgreement,catalog,FrameworkAgreementConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,FrameworkAgreement,catalog,FrameworkAgreementConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,FrameworkAgreement,contract.negotiation,FrameworkAgreementConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,FrameworkAgreement,contract.negotiation,FrameworkAgreementConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,FrameworkAgreement,transfer.process,FrameworkAgreementConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,FrameworkAgreement,transfer.process,FrameworkAgreementConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,Membership,catalog,MembershipCredentialConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,Membership,catalog,MembershipCredentialConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,Membership,contract.negotiation,MembershipCredentialConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,Membership,contract.negotiation,MembershipCredentialConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,Membership,transfer.process,MembershipCredentialConstraintFunction,chooses its clauses itself,yes,changed,the added function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,Membership,transfer.process,MembershipCredentialConstraintFunction,chooses its clauses itself,no,changed,the added function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,BusinessPartnerNumber,catalog,BusinessPartnerNumberConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,BusinessPartnerNumber,catalog,BusinessPartnerNumberConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,BusinessPartnerGroup,catalog,BusinessPartnerGroupConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,BusinessPartnerGroup,catalog,BusinessPartnerGroupConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,UsagePurpose,contract.negotiation,UsagePurposeConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,UsagePurpose,contract.negotiation,UsagePurposeConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,UsagePurpose,transfer.process,UsagePurposeConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,UsagePurpose,transfer.process,UsagePurposeConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,ContractReference,contract.negotiation,ContractReferenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,ContractReference,contract.negotiation,ContractReferenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,ContractReference,transfer.process,ContractReferenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,ContractReference,transfer.process,ContractReferenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,AffiliatesRegion,contract.negotiation,AffiliatesRegionPermissionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,AffiliatesRegion,contract.negotiation,AffiliatesRegionPermissionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,AffiliatesRegion,transfer.process,AffiliatesRegionPermissionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,AffiliatesRegion,transfer.process,AffiliatesRegionPermissionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,AffiliatesBpnl,transfer.process,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,AffiliatesBpnl,transfer.process,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,DataFrequency,contract.negotiation,DataFrequencyConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,DataFrequency,contract.negotiation,DataFrequencyConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,DataFrequency,transfer.process,DataFrequencyConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,DataFrequency,transfer.process,DataFrequencyConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,VersionChanges,contract.negotiation,VersionChangesConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,VersionChanges,contract.negotiation,VersionChangesConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,VersionChanges,transfer.process,VersionChangesConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,VersionChanges,transfer.process,VersionChangesConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,ContractTermination,contract.negotiation,ContractTerminationConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,ContractTermination,contract.negotiation,ContractTerminationConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,ConfidentialInformationMeasures,contract.negotiation,ConfidentialInformationMeasuresConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,ConfidentialInformationMeasures,contract.negotiation,ConfidentialInformationMeasuresConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,ConfidentialInformationSharing,contract.negotiation,ConfidentialInformationSharingConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,ConfidentialInformationSharing,contract.negotiation,ConfidentialInformationSharingConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,ExclusiveUsage,contract.negotiation,ExcludingUsageConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,ExclusiveUsage,contract.negotiation,ExcludingUsageConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,ExclusiveUsage,transfer.process,ExcludingUsageConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,ExclusiveUsage,transfer.process,ExcludingUsageConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,Warranty,contract.negotiation,WarrantyConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,Warranty,contract.negotiation,WarrantyConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,Warranty,transfer.process,WarrantyConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,Warranty,transfer.process,WarrantyConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,WarrantyDurationMonths,contract.negotiation,WarrantyDurationMonthsConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,WarrantyDurationMonths,contract.negotiation,WarrantyDurationMonthsConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,WarrantyDurationMonths,transfer.process,WarrantyDurationMonthsConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,WarrantyDurationMonths,transfer.process,WarrantyDurationMonthsConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,WarrantyDefinition,contract.negotiation,WarrantyDefinitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,WarrantyDefinition,contract.negotiation,WarrantyDefinitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,WarrantyDefinition,transfer.process,WarrantyDefinitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,WarrantyDefinition,transfer.process,WarrantyDefinitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,Liability,contract.negotiation,LiabilityConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,Liability,contract.negotiation,LiabilityConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,Liability,transfer.process,LiabilityConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,Liability,transfer.process,LiabilityConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,JurisdictionLocation,contract.negotiation,JurisdictionLocationConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,JurisdictionLocation,contract.negotiation,JurisdictionLocationConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,JurisdictionLocation,transfer.process,JurisdictionLocationConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,JurisdictionLocation,transfer.process,JurisdictionLocationConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,JurisdictionLocationReference,contract.negotiation,JurisdictionLocationReferenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,JurisdictionLocationReference,contract.negotiation,JurisdictionLocationReferenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,JurisdictionLocationReference,transfer.process,JurisdictionLocationReferenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,JurisdictionLocationReference,transfer.process,JurisdictionLocationReferenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,Precedence,contract.negotiation,PrecedenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,Precedence,contract.negotiation,PrecedenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,Precedence,transfer.process,PrecedenceConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,Precedence,transfer.process,PrecedenceConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,DataUsageEndDurationDays,transfer.process,DataUsageEndDurationDaysConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,DataUsageEndDurationDays,transfer.process,DataUsageEndDurationDaysConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,DataUsageEndDurationDays,policy.monitor,DataUsageEndDurationDaysConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,DataUsageEndDurationDays,policy.monitor,DataUsageEndDurationDaysConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,DataUsageEndDate,transfer.process,DataUsageEndDateConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,DataUsageEndDate,transfer.process,DataUsageEndDateConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,DataUsageEndDate,policy.monitor,DataUsageEndDateConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,DataUsageEndDate,policy.monitor,DataUsageEndDateConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,permission,DataUsageEndDefinition,transfer.process,DataUsageEndDefinitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,permission,DataUsageEndDefinition,transfer.process,DataUsageEndDefinitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,prohibition,AffiliatesRegion,contract.negotiation,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.13.0,after the connector's own,prohibition,AffiliatesRegion,contract.negotiation,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.13.0,after the connector's own,prohibition,AffiliatesRegion,transfer.process,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.13.0,after the connector's own,prohibition,AffiliatesRegion,transfer.process,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.13.0,after the connector's own,prohibition,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.13.0,after the connector's own,prohibition,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.13.0,after the connector's own,prohibition,AffiliatesBpnl,transfer.process,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.13.0,after the connector's own,prohibition,AffiliatesBpnl,transfer.process,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.13.0,after the connector's own,prohibition,UsageRestriction,contract.negotiation,UsageRestrictionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.13.0,after the connector's own,prohibition,UsageRestriction,contract.negotiation,UsageRestrictionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.13.0,after the connector's own,prohibition,UsageRestriction,transfer.process,UsageRestrictionConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,refused,refused
+0.13.0,after the connector's own,prohibition,UsageRestriction,transfer.process,UsageRestrictionConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,refused,accepted
+0.13.0,after the connector's own,obligation,DataProvisioningEndDurationDays,transfer.process,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,obligation,DataProvisioningEndDurationDays,transfer.process,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,obligation,DataProvisioningEndDurationDays,policy.monitor,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,obligation,DataProvisioningEndDurationDays,policy.monitor,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,obligation,DataProvisioningEndDate,transfer.process,DataProvisioningEndDateConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,obligation,DataProvisioningEndDate,transfer.process,DataProvisioningEndDateConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,after the connector's own,obligation,DataProvisioningEndDate,policy.monitor,DataProvisioningEndDateConstraintFunction,under a fixed name,yes,unchanged,the connector's own function,0,1,accepted,accepted
+0.13.0,after the connector's own,obligation,DataProvisioningEndDate,policy.monitor,DataProvisioningEndDateConstraintFunction,under a fixed name,no,unchanged,the connector's own function,0,1,accepted,refused
+0.13.0,before the connector's own,permission,BusinessPartnerNumber,catalog,BusinessPartnerNumberConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,BusinessPartnerNumber,catalog,BusinessPartnerNumberConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,BusinessPartnerGroup,catalog,BusinessPartnerGroupConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,BusinessPartnerGroup,catalog,BusinessPartnerGroupConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,UsagePurpose,contract.negotiation,UsagePurposeConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,UsagePurpose,contract.negotiation,UsagePurposeConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,UsagePurpose,transfer.process,UsagePurposeConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,UsagePurpose,transfer.process,UsagePurposeConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ContractReference,contract.negotiation,ContractReferenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ContractReference,contract.negotiation,ContractReferenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ContractReference,transfer.process,ContractReferenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ContractReference,transfer.process,ContractReferenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,AffiliatesRegion,contract.negotiation,AffiliatesRegionPermissionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,AffiliatesRegion,contract.negotiation,AffiliatesRegionPermissionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,AffiliatesRegion,transfer.process,AffiliatesRegionPermissionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,AffiliatesRegion,transfer.process,AffiliatesRegionPermissionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,AffiliatesBpnl,transfer.process,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,AffiliatesBpnl,transfer.process,AffiliatesBpnlPermissionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataFrequency,contract.negotiation,DataFrequencyConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataFrequency,contract.negotiation,DataFrequencyConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataFrequency,transfer.process,DataFrequencyConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataFrequency,transfer.process,DataFrequencyConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,VersionChanges,contract.negotiation,VersionChangesConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,VersionChanges,contract.negotiation,VersionChangesConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,VersionChanges,transfer.process,VersionChangesConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,VersionChanges,transfer.process,VersionChangesConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ContractTermination,contract.negotiation,ContractTerminationConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ContractTermination,contract.negotiation,ContractTerminationConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ConfidentialInformationMeasures,contract.negotiation,ConfidentialInformationMeasuresConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ConfidentialInformationMeasures,contract.negotiation,ConfidentialInformationMeasuresConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ConfidentialInformationSharing,contract.negotiation,ConfidentialInformationSharingConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ConfidentialInformationSharing,contract.negotiation,ConfidentialInformationSharingConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ExclusiveUsage,contract.negotiation,ExcludingUsageConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ExclusiveUsage,contract.negotiation,ExcludingUsageConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ExclusiveUsage,transfer.process,ExcludingUsageConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,ExclusiveUsage,transfer.process,ExcludingUsageConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Warranty,contract.negotiation,WarrantyConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Warranty,contract.negotiation,WarrantyConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Warranty,transfer.process,WarrantyConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Warranty,transfer.process,WarrantyConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,WarrantyDurationMonths,contract.negotiation,WarrantyDurationMonthsConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,WarrantyDurationMonths,contract.negotiation,WarrantyDurationMonthsConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,WarrantyDurationMonths,transfer.process,WarrantyDurationMonthsConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,WarrantyDurationMonths,transfer.process,WarrantyDurationMonthsConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,WarrantyDefinition,contract.negotiation,WarrantyDefinitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,WarrantyDefinition,contract.negotiation,WarrantyDefinitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,WarrantyDefinition,transfer.process,WarrantyDefinitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,WarrantyDefinition,transfer.process,WarrantyDefinitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Liability,contract.negotiation,LiabilityConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Liability,contract.negotiation,LiabilityConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Liability,transfer.process,LiabilityConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Liability,transfer.process,LiabilityConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,JurisdictionLocation,contract.negotiation,JurisdictionLocationConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,JurisdictionLocation,contract.negotiation,JurisdictionLocationConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,JurisdictionLocation,transfer.process,JurisdictionLocationConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,JurisdictionLocation,transfer.process,JurisdictionLocationConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,JurisdictionLocationReference,contract.negotiation,JurisdictionLocationReferenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,JurisdictionLocationReference,contract.negotiation,JurisdictionLocationReferenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,JurisdictionLocationReference,transfer.process,JurisdictionLocationReferenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,JurisdictionLocationReference,transfer.process,JurisdictionLocationReferenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Precedence,contract.negotiation,PrecedenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Precedence,contract.negotiation,PrecedenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Precedence,transfer.process,PrecedenceConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,Precedence,transfer.process,PrecedenceConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataUsageEndDurationDays,transfer.process,DataUsageEndDurationDaysConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataUsageEndDurationDays,transfer.process,DataUsageEndDurationDaysConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataUsageEndDurationDays,policy.monitor,DataUsageEndDurationDaysConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataUsageEndDurationDays,policy.monitor,DataUsageEndDurationDaysConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataUsageEndDate,transfer.process,DataUsageEndDateConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataUsageEndDate,transfer.process,DataUsageEndDateConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataUsageEndDate,policy.monitor,DataUsageEndDateConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataUsageEndDate,policy.monitor,DataUsageEndDateConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataUsageEndDefinition,transfer.process,DataUsageEndDefinitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,permission,DataUsageEndDefinition,transfer.process,DataUsageEndDefinitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,prohibition,AffiliatesRegion,contract.negotiation,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,prohibition,AffiliatesRegion,contract.negotiation,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,prohibition,AffiliatesRegion,transfer.process,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,prohibition,AffiliatesRegion,transfer.process,AffiliatesRegionProhibitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,prohibition,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,prohibition,AffiliatesBpnl,contract.negotiation,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,prohibition,AffiliatesBpnl,transfer.process,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,prohibition,AffiliatesBpnl,transfer.process,AffiliatesBpnlProhibitionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,prohibition,UsageRestriction,contract.negotiation,UsageRestrictionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,prohibition,UsageRestriction,contract.negotiation,UsageRestrictionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,prohibition,UsageRestriction,transfer.process,UsageRestrictionConstraintFunction,under a fixed name,yes,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,prohibition,UsageRestriction,transfer.process,UsageRestrictionConstraintFunction,under a fixed name,no,changed,the added function,1,0,refused,refused
+0.13.0,before the connector's own,obligation,DataProvisioningEndDurationDays,transfer.process,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,obligation,DataProvisioningEndDurationDays,transfer.process,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,obligation,DataProvisioningEndDurationDays,policy.monitor,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,obligation,DataProvisioningEndDurationDays,policy.monitor,DataProvisioningEndDurationDaysConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,obligation,DataProvisioningEndDate,transfer.process,DataProvisioningEndDateConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,obligation,DataProvisioningEndDate,transfer.process,DataProvisioningEndDateConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,obligation,DataProvisioningEndDate,policy.monitor,DataProvisioningEndDateConstraintFunction,under a fixed name,yes,changed,the added function,1,0,accepted,accepted
+0.13.0,before the connector's own,obligation,DataProvisioningEndDate,policy.monitor,DataProvisioningEndDateConstraintFunction,under a fixed name,no,changed,the added function,1,0,accepted,accepted

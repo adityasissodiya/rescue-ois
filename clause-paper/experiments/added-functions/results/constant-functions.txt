@@ -1,0 +1,36 @@
+Release 0.13.0, the policy engine alone, without and with added constant functions. All predictions are the saved ones.
+
+How many contracts does each saved prediction get right?
+                           cases     default    + ban rule   stated effects
+run again before              27          22            26               27
+run again after               27          27            23               22
+  other outcome: B, C, 19, 20, 21
+saved outcomes only before     5           2             5                5
+saved outcomes only after      5           5             2                2
+  other outcome: 1.a, 1.b.i, 1.b.ii
+all before                    32          24            31               32
+all after                     32          32            25               24
+  other outcome: B, C, 19, 20, 21, 1.a, 1.b.i, 1.b.ii
+The descriptions in the last column belong to the original engine. Nobody wrote new ones for the changed engine.
+
+27 contracts in 3 phases, each phase asked on its own. Printed preview the same without and with the added functions: 80 of 81
+   B  contract.negotiation   same printed preview=true  refused -> accepted
+   B  transfer.process       same printed preview=true  refused -> accepted
+   C  policy.monitor         same printed preview=false refused -> accepted
+  19  contract.negotiation   same printed preview=true  refused -> accepted
+  19  transfer.process       same printed preview=true  refused -> accepted
+  20  contract.negotiation   same printed preview=true  refused -> accepted
+  20  transfer.process       same printed preview=true  refused -> accepted
+  21  contract.negotiation   same printed preview=true  refused -> accepted
+  21  transfer.process       same printed preview=true  refused -> accepted
+
+Contract B in the negotiation, one added function for UsageRestriction in a fresh engine
+  says true  same printed preview=true  refused -> refused   calls to the added function: preview 0, decision 1
+    the preview shows functionName: UsageRestrictionConstraintFunction, the added function is called RegistrationProbe
+  says false same printed preview=true  refused -> accepted   calls to the added function: preview 0, decision 1
+    the preview shows functionName: UsageRestrictionConstraintFunction, the added function is called RegistrationProbe
+
+Deadline answers that stay the same: 504 of 504
+Signed on 15 March 2027 at 16:45 UTC, start requested on 14 April at 09:00 UTC
+  original  for 30 days: no   until 14 April 16:45: yes
+  changed   for 30 days: no   until 14 April 16:45: yes

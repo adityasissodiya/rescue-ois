@@ -2,7 +2,11 @@
 
 `ClauseLifecycleEndToEndTest.java` goes into the test folder of the connector's own project and uses the project's own set-up: two connectors in one process, a PostgreSQL data base in Docker, and simulated certificates. It writes down every change on both sides. It does not know what should happen.
 
-**State.** Compiled here against the released sources of both releases, with small stand-ins for the project's test helpers. Its logic ran in a rehearsal in which the messages were simulated. **It has never run against real connectors.** Expect one or two small repairs. Change the test class or its set-up if you must, but never the connector, and write down every change.
+**State: it has run.** On 25 December 2026, the test ran on both releases: two instances of the unchanged connector in one process, on one computer, exchanging real messages, with test certificates. It was not a deployment in real use. `results/how-it-was-run.md` says which contracts ran, how often, with which versions, and what was changed. The logs are next to it.
+
+> *Earlier note, written before that run and kept as a record. It no longer holds:* Compiled here against the released sources of both releases, with small stand-ins for the project's test helpers. Its logic ran in a rehearsal in which the messages were simulated. It has never run against real connectors. Expect one or two small repairs. Change the test class or its set-up if you must, but never the connector, and write down every change.
+
+The rest of this file is the plan from before the run. It still says how to repeat it. **To count the results again, you need no connector:** `python3 compare.py 0.13.0 results/clause-lifecycle-0.13.0.tsv` and the same with `0.12.4` read the stored logs.
 
 ## You need
 

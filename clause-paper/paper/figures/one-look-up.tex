@@ -1,0 +1,26 @@
+% Fig. 4: who picks the function? Left: the test with an added function, as the connector works today. Right: the proposal.
+\documentclass[border=0pt]{standalone}
+\usepackage{pictures}
+\begin{document}
+\begin{tikzpicture}[figure]
+  \useasboundingbox (0,0) rectangle (122,-33);
+  \tikzset{card/.style={ink, line width=0.6pt, fill=white, rounded corners=0.6mm, align=center, small}}
+  \newcommand{\previewcard}[2]{\draw[ink, line width=0.6pt, fill=white, rounded corners=0.5mm] (#1,#2) rectangle (#1+9,#2-7.6); \fill[ink] (#1,#2) rectangle (#1+9,#2-1.8); \fill[seen] (#1+1,#2-3) rectangle (#1+8,#2-4.6); \draw[black!35, line width=0.5pt] (#1+1,#2-5.9) -- (#1+6.5,#2-5.9);}
+  \fill[black!5, rounded corners=0.8mm] (0,0) rectangle (64,-33); \fill[new!10, rounded corners=0.8mm] (66,0) rectangle (122,-33);
+  \node[strong, anchor=base west] at (2,-4.4) {Today: two look-ups};
+  \node[strong, anchor=base west, text=new] at (68,-4.4) {Proposed: one look-up};
+  % today
+  \node[small, anchor=base, text=black!70] at (32.8,-9.2) {two functions for one clause};
+  \previewcard{2}{-11.2}\node[small, anchor=base] at (6.5,-22.2) {Preview};
+  \icon{scales}{54}{-26.4}{7}\node[small, anchor=base] at (58.4,-29.4) {Engine};
+  \node[card, minimum width=26mm, minimum height=8.6mm] at (32.8,-15.2) {the connector's own,\\registered first}; \node[card, minimum width=26mm, minimum height=8.6mm] at (32.8,-25.6) {the added one,\\registered last};
+  \draw[go] (11.4,-15.2) -- node[small, above=0.9mm, pos=0.45] {names} (19.3,-15.2); \draw[go, draw=stop] (53.8,-25.6) -- node[small, above=0.9mm, pos=0.5] {calls} (46.3,-25.6);
+  % proposed
+  \previewcard{69}{-8.4}\node[small, anchor=base] at (73.5,-19.4) {Preview};
+  \icon{scales}{69.1}{-28}{7}\node[small, anchor=base] at (73.5,-31) {Engine};
+  \node[draw=new, line width=1pt, fill=white, rounded corners=0.8mm, minimum width=13mm, minimum height=9mm, align=center, text=new, smallbold] at (89.2,-18.4) {one\\look-up};
+  \draw[go] (78.6,-12.4) -- (82.4,-15.6); \draw[go] (78.6,-24.4) -- (82.4,-21.2); \draw[go] (96,-18.4) -- (98.6,-18.4);
+  \node[card, minimum width=21.6mm, minimum height=15.4mm] at (109.9,-18.4) {}; \node[small, align=center] at (109.9,-14.9) {the function that\\will be called}; \draw[new, line width=0.6pt] (100,-18.8) -- (119.8,-18.8);
+  \node[small, align=center, text=new] at (109.9,-22.4) {with its facts\\and its rule};
+\end{tikzpicture}
+\end{document}

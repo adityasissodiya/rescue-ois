@@ -1,8 +1,7 @@
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{graphicx,booktabs,xcolor,tikz}
-\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{graphicx,xcolor}
 \PassOptionsToPackage{hyphens}{url}
 \usepackage[hidelinks,pdfusetitle=false]{hyperref}
 \hypersetup{pdftitle={Will It Stop After 30 Days?},pdfauthor={},pdfsubject={},pdfkeywords={}}
@@ -10,8 +9,9 @@
 % A visible mark where the author has to add or confirm something. Search for "todo" before the submission.
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 \newcommand{\para}[1]{\smallskip\noindent\textbf{#1}}
+\hyphenation{OpenAI ChatGPT}
 \begin{document}
-\title{Will It Stop After 30 Days? Predicting Contract Enforcement in Data Space Connectors}
+\title{Will It Stop After 30 Days? What a Data Space Connector's Preview Tells Its Provider}
 \titlerunning{Will It Stop After 30 Days?}
 \author{Anonymous Author(s)}
 \authorrunning{Anonymous Author(s)}
@@ -19,207 +19,133 @@
 \maketitle
 
 \begin{abstract}
-Two companies agree that data may be used for 30 days. In a data space, a program called connector negotiates and carries out such contracts. Before signing, the provider of the data can ask it for a preview, which names the function that it will call for each clause. Does this tell what will happen? We study two releases of the reference connector of Catena-X, a data space of the automotive industry. For the start of a delivery, both give the same preview for all 29 clause forms of the standard and name the same 24 functions. But many are placeholders whose answer never changes. Only 2 look at a fact, such as the date, in the older release, and 6 in the newer one. So the contract for 30 days did not end in the older release, and ended almost 17 hours before 30 full days had passed in the newer one. We propose that the installed connector states for each clause which facts it looks at, how it counts them, and what effect this has. No connector does so yet; we derived the entries from the source code and our tests. They were enough to tell the outcome in all 16 deadline situations and all 36 cases with whole contracts, today's preview only in 4 situations. A good manual or a trial run can do as well, but a manual can belong to another release, and a trial run does not tell that nobody looks at a clause.
+Two companies agree to share data for 30 days. A program called a connector negotiates the contract and carries it out. Before signing, the provider of the data can ask its connector for a preview, which names the functions that check the clauses. Does the provider then know when the data will stop? We tested two releases of Tractus-X EDC, a connector for the car industry. For the 30 days, both previews named the same function. But one release still delivered after 720 hours, and the other stopped 16 hours and 45 minutes before that, because it counts calendar days. The missing information is spread over three parts of the connector: a function holds the rule, an engine gives its answer a meaning, and a service acts on it. We propose a preview that collects two more lines from these parts, the rule and its effect. We have not built it, and for our deadlines, a correct table for the installed release would do as well.
 \keywords{Data spaces \and Usage control \and Machine-readable contracts \and Connectors \and Component contracts}
 \end{abstract}
 
 \section{Introduction}
 
-A battery maker lets a car maker use its data. The contract says: \emph{the data may be used for 30 days}. Both companies sign it on 15 March at 16:45.\footnote{All times in this paper are in UTC.} The car maker wants to fetch the data one last time on 14 April at 09:00, when 30 times 24 hours are not yet over. Will it get the data?
-
-The answer depends on two details that look harmless (Table~\ref{tab:usecase}). The first is the \emph{release} of the software that the battery maker has installed. The older release delivers the data, because it never looks at the date. The newer one refuses, because it counts the day of signing as the first of the 30 days. The second detail is the \emph{wording} of the deadline. If the contract names a date and a time instead of a number of days, the newer release delivers at 09:00 and refuses after 16:45, just as the contract says.
-
-\begin{table}[t]
-\caption{What happens when the car maker asks for the data on 14 April. Contracts signed on 15 March at 16:45. Complete connectors, three runs of each release.}\label{tab:usecase}
-\centering
-\begin{tabular}{@{}l@{\quad}l@{\quad}l@{\quad}l@{}}
-\toprule
-The contract says & Request on 14 April & Older release & Newer release \\
-\midrule
-Use for 30 days & at 09:00 & delivered & \textbf{refused} \\
- & at 16:46 & delivered & refused \\
-\addlinespace
-Use until 14 April, 16:45 & at 09:00 & delivered & \textbf{delivered} \\
- & at 16:46 & delivered & refused \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Such contracts are used in \emph{data spaces}: networks in which organisations share data under common rules~\cite{dssc2026}. Each organisation uses a \emph{connector}, a software component that reads the contracts, negotiates them, and carries them out. Before signing, the battery maker can even ask its connector for a \emph{preview}. It names the function that the connector will call for each clause. But for the start of a delivery, its line about the 30 days is exactly the same in both releases. It does not show that one release never stops and the other stops at midnight.
-
-In a case study, a car maker and a supplier asked for processes that are transparent and easy to understand~\cite{zrenner2019}. We therefore ask: \emph{How can two organisations know, before agreeing to share data, which contractual clauses their software will actually check, when it will check them, and what happens when it cannot?} A second question follows: \emph{How can they explicitly agree on the handling of obligations that remain outside these checks?} We contribute:
-
-\begin{itemize}
-\item \textbf{An empirical finding.} The preview does not say enough to tell what a clause will do. We show this for all clause types of a data space's standard, in two releases, and observe the consequences on complete connectors.
-\item \textbf{An architectural proposal.} The installed connector should state for each clause \emph{which facts} it looks at, how it counts them, and \emph{what effect} this has. We derived these entries from the source code and our tests. They were enough in all our cases, and we compare them with simpler solutions.
-\end{itemize}
-
-\section{A Contract on Its Way Through a Connector}\label{sec:background}
-
-Figure~\ref{fig:path} follows a contract. The \emph{provider} has the data, and the \emph{receiver} wants to use them. The provider writes an \emph{offer}. It consists of \emph{clauses}: permissions with conditions, bans, and duties, written in the contract language ODRL~\cite{odrl2018}. A standard of the data space prescribes the types of clauses~\cite{cx0152}; some of them only decide who may see the offer. In the \emph{negotiation}, the two connectors exchange messages until both have recorded the same agreement. We then say that the contract is signed. From now on, the receiver can ask for a \emph{delivery} at any time. A delivery is an access that stays open until one side ends it. While it runs, a part of the provider's connector, the \emph{monitor}, checks it at regular intervals.
+A battery maker lets a car maker use its data. The contract says: \emph{the data may be used for 30 days}. Both companies sign it on 15 March 2027 at 16:45 (all times are in UTC). On the last morning, 14 April at 09:00, the car maker asks for the data once more. Will it get them?
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[font=\footnotesize, box/.style={draw, rounded corners=1.5pt, minimum height=8.5mm, text width=23.6mm, align=center, inner sep=1.5pt}, q/.style={text width=26mm, align=center, inner sep=1pt}, >={Stealth[length=4pt]}]
-\node[box] (a) {\textbf{Offer is listed}};
-\node[box, right=4mm of a] (b) {\textbf{Negotiation}};
-\node[box, right=8mm of b] (c) {\textbf{Start of\\a delivery}};
-\node[box, right=4mm of c] (d) {\textbf{Delivery runs}};
-\draw[->] (a) -- (b); \draw[->] (b) -- (c); \draw[->] (c) -- (d);
-\draw[thick, dashed] ([xshift=4mm]b.east |- 0,0.86) -- ([xshift=4mm]b.east |- 0,-1.55);
-\node[q, below=1mm of a] {May this receiver see the offer?};
-\node[q, below=1mm of b] {Can the contract be signed?};
-\node[q, below=1mm of c] {Does this request get the data?};
-\node[q, below=1mm of d] {May the delivery\\go on?};
-\node[draw, fill=black!8, minimum height=5mm, text width=108mm, align=center, inner sep=1.5pt, anchor=south] (p) at ([yshift=4.5mm]$(a.north)!0.5!(d.north)$) {\textbf{Preview}, asked by the provider for one moment at a time};
-\foreach \n in {a,b,c,d} \draw[->, densely dotted] (p.south -| \n) -- (\n.north);
-\node[anchor=north, inner sep=1pt] at ([xshift=4mm]b.east |- 0,-1.57) {contract is signed};
-\end{tikzpicture}
-\caption{The four moments at which the provider's connector goes through clauses. The provider can ask for a preview of each moment before the contract is signed.}\label{fig:path}
+\includegraphics{figures/last-day.pdf}
+\caption{The problem. \emph{Top:} what both releases show for the start of a delivery. \emph{Bottom:} bars are deliveries that were already running, marks are new requests at 09:00 and 16:46 (check: delivered, cross: refused). Same results in three runs of each release.}\label{fig:problem}
 \end{figure}
 
-At each of these four moments, the provider's connector goes through the clauses one by one. The receiver's connector only compares the contract with the offer. If a function is registered for this type of clause and this moment, the provider's connector calls it. If the answer means that the clause is broken, the contract is not signed, the delivery is not started, or the running delivery is ended. If there is no such function, the clause is \emph{left out}. This is no breach of the standard. It demands a check against certificates for four types only, and these are about the receiver, not about the use of the data~\cite{cx0152}.
+That depends on which release of its software the battery maker runs (Fig.~\ref{fig:problem}). Release 0.12.4 goes on delivering, even after 720 hours (30 times 24). Release 0.13.0 has already stopped at midnight, because it counts calendar days and takes the day of signing as the first. If the contract names the end as a time, 14 April at 16:45, release 0.13.0 stops on time. We judge neither way of counting. The problem is that the battery maker finds out too late. Before signing, it could still have chosen another wording.
 
-\para{The preview.} For each clause, the preview names the function that will be called at this moment, or says that the clause is left out. Figure~\ref{fig:line} shows the line for our 30 days. The developers added the preview to help providers find mistakes in their contracts. It lists the steps of the check, not their answers~\cite{edcplan}. We study it because here the connector itself says how it will treat each clause.
+Such contracts are used in \emph{data spaces}, networks in which organisations share data under common rules~\cite{dssc2026}. Each organisation runs a \emph{connector}, a program that negotiates the contracts and carries them out. Before signing, the battery maker can ask its connector for a \emph{preview}. It shows which clauses are marked for a check, and it can name the function that checks each of them. But for the 30 days, the previews of both releases look the same.
+
+Two questions motivate this paper. \emph{How can two organisations know, before agreeing to share data, which contractual clauses their software will actually check, when it will check them, and what happens when it cannot?} And \emph{how can they explicitly agree on the handling of obligations that remain outside these checks?} Our experiments answer one part of the first: what can a provider infer from the preview about whether a clause will stop its data? For the second question, we only give an example (Section~\ref{sec:limits}).
+
+We contribute a measured limit and a consequence. \textbf{The limit:} the preview names functions, but the outcome depends on things that it does not show (Section~\ref{sec:finding}). \textbf{The consequence:} these things sit in three parts of the connector, so an explanation has to come from all three (Section~\ref{sec:proposal}).
+
+\section{How a Connector Handles a Clause}\label{sec:background}
+
+The \emph{provider}, here the battery maker, has the data. The \emph{receiver} wants to use them. The contract consists of \emph{clauses}: permissions with conditions, bans, and duties~\cite{odrl2018}. The provider's connector goes through them at several moments: when it lists its offers, in the \emph{negotiation}, at the \emph{start} of each delivery, and while a delivery is \emph{running}.
+
+Each time, three parts work together (Fig.~\ref{fig:reason}, grey). A \emph{function} checks one clause and answers yes or no. The \emph{policy engine} combines the answers into one decision. A \emph{service} acts on it: it accepts or refuses, or it ends a running delivery. None of this deletes a copy that the receiver has already saved.
 
 \begin{figure}[t]
-\footnotesize
-\begin{verbatim}
-{"isFiltered": false, "filteringReasons": [],
- "functionName": "DataUsageEndDurationDaysConstraintFunction",
- "functionParams": ["'.../DataUsageEndDurationDays'", "EQ", "'30'"]}
-\end{verbatim}
-\caption{What the preview says about the 30 days for the start of a delivery, in both releases (shortened). ``Filtered'' means ``left out'', and ``EQ'' means ``equal''.}\label{fig:line}
+\centering
+\includegraphics{figures/three-parts.pdf}
+\caption{The reason. Four clauses on their way through the connector, each at one moment. We saw all four outcomes on complete connectors.}\label{fig:reason}
 \end{figure}
+
+The \emph{preview} was made to help providers inspect their contracts. Its developers call it an evaluation plan and compare it to \texttt{EXPLAIN} in databases: it lists the steps, among them the functions that will be called, without running them~\cite{edcplan}. For each clause, it says whether the step is marked for a check or left out.
 
 \section{How We Tested}\label{sec:method}
 
-\para{Object.} We study Tractus-X EDC, an open-source connector that its developers call the reference implementation for Catena-X, a data space of the automotive industry~\cite{tractusnew}. Several service providers reportedly use it in production~\cite{idsa2026}. The preview and the \emph{policy engine}, the part that calls the functions, come from a general project, Eclipse Dataspace Components. The functions for the clauses belong to Tractus-X. The \emph{newer release} in this paper is 0.13.0 of August 2026~\cite{tractusnew}. The \emph{older release} is 0.12.4~\cite{tractusold}, the December 2026 update of the previous line, which is still maintained. The standard has 27 types of clauses~\cite{cx0152}. Two of them can be a permission or a ban, so we count 29 \emph{clause forms}, 3 of them bans.
+Tractus-X EDC is open source. Its developers call it the reference implementation for Catena-X, a data space for the car industry~\cite{tractusnew}. Its engine and its preview come from a general project, Eclipse Dataspace Components; the functions are its own. We compare two release lines that exist side by side: 0.13.0 of August 2026~\cite{tractusnew}, and 0.12.4, the December 2026 update of the earlier line~\cite{tractusold}.
 
-\para{Two set-ups.} We first asked the \emph{policy engine alone} about every clause form at every moment and varied the receiver and the date. We then ran \emph{two complete connectors} of the same release, one for each company, which exchanged messages and data. Their code was unchanged. The digital certificates, with which companies prove who they are, came from the developers' test tools. To see the last day of a contract, we set the clock of the connectors forward. A second contract, which runs until 2036, was not affected. The monitor of the newer release checked every five seconds, as in the developers' tests (by default: every hour).
+\para{Two complete connectors} on one computer, one for each company, with the same release on both sides and test certificates. We signed the contracts of Fig.~\ref{fig:problem}, set the clock forward to 14 April, and asked for the data. A control contract until 2036 kept working, so the jump of the clock alone stopped nothing. In 0.13.0, running deliveries were checked every five seconds, as in the developers' tests; the default is one hour. Before the first run, we had written down which negotiations and deliveries would succeed. All predictions were right.
 
-\para{What counts as looking.} We say that a function \emph{looks at a fact} if its answer depends on the receiver or the date. If the answer never changed in our tests, we also read the function. In every such case, its code returns a fixed value.
-
-\para{Forecasts.} Before a contract first ran on complete connectors, we wrote down its expected outcome, based on code and policy engine. All were right.
+\para{The policy engine alone.} The standard of the data space has 27 types of clauses~\cite{cx0152}. Two of them can be a permission or a ban, so we count 29 \emph{kinds of clause}. We asked the engine about each kind at each moment, for two receivers, two dates, and two values of the clause. A function \emph{looks at a fact} if its answer changed with the receiver or the date. For all others, we read the code: they always give the same answer.
 
 \section{The Preview Names Functions, Not Consequences}\label{sec:finding}
 
-\begin{table}[t]
-\caption{Clause forms (of 29) for which the preview names a function, and how many of these functions look at a fact. Measured with the policy engine alone.}\label{tab:look}
+Figure~\ref{fig:reason} follows four clauses through the connector: yellow is what the provider sees, grey is what decides.
+
+\para{The function holds the rule} (rows 1 and 2). For the 30 days, both previews name the same function. In 0.12.4, it says yes without looking at the clock. In 0.13.0, it compares dates: 15 March is day one, 13 April is day 30, and from 14 April at 00:00 it says no. Whoever reads only the preview has to expect the same from both releases and be wrong about one of them, or leave the question open. Knowing the release is not enough, either. In 0.13.0, ``until 14 April, 16:45'' is marked for a check just like the 30 days, but lets the request at 09:00 pass.
+
+\para{The engine gives the answer its meaning} (rows 3 and 4). The same yes can have opposite effects. Companies can permit or forbid the use by affiliated companies in certain regions. In 0.13.0, the functions for both always say yes. For the permission, this means ``the condition holds'', and the contract was signed. For the ban, it means ``the forbidden thing is the case'', and the contract was refused, with no observed breach. A function can also be missing. In 0.13.0, ``no end date'' has none while a delivery is running. The engine takes this as a failure, and the delivery was ended, although the contract set no end.
+
+\para{The service turns the decision into an action.} After the same failure, it can refuse a contract, refuse a request, or end a running delivery.
+
+\begin{figure}[t]
 \centering
-\begin{tabular}{@{}l@{\qquad}r@{\quad}r@{\qquad\quad}r@{\quad}r@{}}
-\toprule
- & \multicolumn{2}{@{}c@{\qquad\quad}}{Older release} & \multicolumn{2}{@{}c@{}}{Newer release} \\
-Moment & named & look & named & look \\
-\midrule
-Offer is listed & 4 & 4 & 4 & 4 \\
-Negotiation & 27 & 2 & 22 & 2 \\
-Start of a delivery & 24 & \textbf{2} & 24 & \textbf{6} \\
-Delivery runs & 0 & 0 & 4 & 4 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics{figures/same-names.pdf}
+\caption{All 29 kinds of clause at the start of a delivery, one box each, in the same order for both releases. Measured with the policy engine alone.}\label{fig:names}
+\end{figure}
 
-\para{The same preview can stand for different outcomes.} For the start of a delivery, the two releases give the same preview for all 29 clause forms: both name the same 24 functions and leave 5 forms out (Table~\ref{tab:look}). In the older release, 2 of the functions look at a fact, in the newer one 6. The 4 additional ones are for deadlines: how long the receiver may use the data, and how long the provider has to deliver them, each as a date or a number of days. The older release has functions with these names, too, but they always say yes. While a delivery runs, the previews differ: the older release leaves the deadlines out, the newer one names functions. But a name does not tell how the days are counted.
+\para{The same names stand for different checks.} At the start of a delivery, both previews agree on all 29 kinds of clause. They mark the same 24 for a check and name the same functions (Fig.~\ref{fig:names}). But in 0.12.4, only 2 of these functions look at a fact, and in 0.13.0, it is 6. The 4 new ones are the deadlines. The source code calls the others placeholders. In the negotiation, 0.13.0 marks 22 kinds, and again only 2 functions look at a fact. When offers are listed, all 4 marked functions do. While a delivery is running, the previews do differ: 0.12.4 leaves the deadlines out.
 
-On the complete connectors, the older release therefore went on delivering after day 30. The newer one ended the running delivery when its monitor checked it just after midnight on 14 April, almost 17 hours before 30 times 24 hours had passed. The next request was refused with the message ``agreement not found or not valid'', which names neither the clause nor the day. According to the guidance of the data space, the period begins when the contract is signed~\cite{cxguidance}. The developers discussed in public how to count the days~\cite{tractuspr}, but only the code tells that calendar days in UTC count.
+\para{The documents leave this open.} Both manuals list the four deadline clauses, but leave the field for their effect empty. The guidance of the data space starts the period when the agreement is concluded~\cite{cxguidance}. Only the code and its tests show how the days are counted~\cite{tractuspr}.
 
-\para{A named function may look at nothing.} For the negotiation, the newer release names a function for 22 clause forms. Only 2 of these functions look at a fact. The other 20 return a fixed value, and the code openly calls them placeholders. The preview does not show this. For 17 clause forms, the placeholder lets the contract pass. The other 3 are the bans. Here the fixed value means that the ban has been broken, so every contract with such a ban is refused. In both releases, a contract that forbids passing the data on could not be signed.
-
-\para{``Left out'' has no fixed meaning.} The manual says that a clause counts as fulfilled if the connector cannot evaluate it~\cite{tractusnew}. While a delivery runs, the newer release leaves out the clauses ``purpose'' and ``no end date''. The first has no effect. The second is switched on for the monitor, but its function is missing, probably by mistake. The engine counts this as not fulfilled, so the monitor ended the delivery at its first check. The preview gives one reason less for the second clause, but not the consequence.
-
-\para{The documents do not close the gap.} The manuals of both releases list the four deadline clauses but leave the field for their effect empty. The release notes mention two of them. The newer manual says that the purpose is checked in the negotiation, but its function always says yes. The newest documentation, part of neither release, says that many clauses cannot be enforced technically~\cite{tractusdocs}. It marks only the four types as checked for which the standard demands it.
-
-\section{Proposal: State the Facts and the Effect}\label{sec:proposal}
-
-We asked which clauses are checked, when, and what happens if the software cannot check one. Today's preview tells only at which moment a function is called. We therefore propose two more entries for each clause and moment:
-\begin{description}
-\item[Facts.] What does the function look at, and how does it count? If it looks at nothing, the entry says ``nothing''.
-\item[Effect.] What does the clause then do to the contract? This entry is also needed for clauses that are left out.
-\end{description}
-The effect tells what happens, the facts tell when. Table~\ref{tab:entries} shows both for the 30 days. For the ban on passing data on, they would be ``nothing'' and ``the contract cannot be signed''. We derived the entries ourselves, for the deadlines from the source code and for the other clauses from our tests with the policy engine; no connector provides them yet. With them, the battery maker would see before signing what its release will do, and could act. With the newer release, it could write the deadline as a date and a time. With the older one, it could agree with the car maker on who ends the use, or install the newer release. Removing the placeholders would not be enough: ``left out'' has no fixed meaning, and a name does not tell how days are counted.
-
-\begin{table}[t]
-\caption{The two new entries for ``use for 30 days'', in the words that our program in Section~\ref{sec:check} reads. The last line is its conclusion for a contract signed on 15 March.}\label{tab:entries}
+\begin{figure}[t]
 \centering
-\begin{tabular}{@{}l@{\enspace}p{2.9cm}@{\enspace}p{6.55cm}@{}}
-\toprule
- & Older release & Newer release \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{Start of a delivery}} \\
-Function (today) & end of use in days & the same \\
-\textbf{Facts} (new) & nothing & the day now and the day of the signature, both in UTC; the day of the signature is the first \\
-\textbf{Effect} (new) & none & the delivery is not started \\
-\addlinespace
-\multicolumn{3}{@{}l}{\emph{Delivery runs}} \\
-Function (today) & left out & the same as at the start \\
-\textbf{Facts} (new) & -- & the same as at the start \\
-\textbf{Effect} (new) & none & the delivery is ended \\
-\midrule
-What follows & data on any day & no data from 14 April, 00:00 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics{figures/one-look-up.pdf}
+\caption{Which function? \emph{Left:} in our test, the preview named one function, and the engine called the other. \emph{Right:} our proposal (Section~\ref{sec:proposal}).}\label{fig:lookup}
+\end{figure}
 
-\para{Where the entries belong.} In the connector, each function is registered for a type of clause and a moment. The two entries belong to this registration, because the developers of the function know what it does. In our design, a function without entries is not accepted. If a clause has no function, the policy engine decides what happens and supplies the entry. The provider gets the entries with the preview and can send them with the offer. Both sides can store them with the contract and, after an update, compare them with the new ones.
+\para{Even the name can be wrong.} So far, the preview named the right function but said too little. We then \emph{constructed} a case: we gave the engine of 0.13.0 a second function for the same clause. The connector itself never does this. The preview still named the first function, but the engine called ours (Fig.~\ref{fig:lookup}). We tried all 54 combinations of clause and moment that the preview marks for a check. The name was wrong in 48 of them. Our 30 days are among these: with an added function that counts 720 hours, the engine accepted the request at 09:00, under the same preview. These are not 48 faults but one mechanism: preview and engine look for the function separately, by different rules.
 
-\para{How they stay true.} An entry is a statement by developers and can be wrong. Three test cases guard it. Two differ only in the fact that the entry names, such as the last day and the day after: the function must say yes in the first and no in the second. If the entry says ``nothing'', both answers must be the same. The third sends a contract through the policy engine and compares the effect. The developers' own tests already fit: of the 22 functions that the newer release names for the negotiation, they expect a no only from the 2 that look at a fact.
-
-\para{In terms of architecture,} today's preview describes an interface by its operations and their parameters. Beugnard et al.\ call this the \emph{syntactic} level. If the effect of the operations is not described, ``the user can only guess at their outcomes''~\cite{beugnard1999}. Our two entries add a small piece of the next, \emph{behavioural} level. They also write down silent assumptions~\cite{garlan1995}, such as when a day begins.
-
-\para{When the entry says ``nothing'',} the organisations have to agree on more than the clause, which is our second question. An example is the purpose, which every contract on the use of data must name~\cite{cx0152}. In both releases, its entries are ``nothing'' and ``none'' from the negotiation on. What to do then is known: the receiver commits itself to the duty~\cite{steyskal2015}, and both sides agree on how the provider can see that it is kept~\cite{hilty2005,pretschner2006}. One line beside the offer can say so: \emph{Purpose: carbon footprint only. Checked by software: nothing. Responsible: the car maker. Shown by: a yearly list of the programs that read the data.}
-
-\section{What Can Be Told Before Signing?}\label{sec:check}
-
-We derived the entries from the software, so it is no surprise that they agree with it. We test something else: are facts and effect \emph{enough} to tell the outcome, and would a simpler solution do as well? A small program plays the reader. It gets the contract, the planned day and time, and one description. It knows the three kinds of facts about time: nothing, an end date, and calendar days. Like the manual, it counts a clause as fulfilled if it is left out or not looked at, unless the description says otherwise. If the outcome is not settled, the case stays open.
-
-\para{Two sets of cases.} The first set has 16 \emph{situations} with deadlines: four clauses, at the start of a delivery and while it runs, in two releases. For each situation, we asked the policy engine about contracts of different length, signed at different times of the day, before and after their end (1008 answers in total). A situation counts as right only if all its answers are right. The second set has 36 test cases with \emph{whole contracts} on complete connectors: 32 contracts with the newer release, and 4 of them also with the older one. They cover 25 of the 27 types of clauses; the other two only decide who may see an offer. The receiver always had the required certificates. 4 cases ran three times, the others once. In 26 cases, the delivery went on; 8 contracts were refused, and 2 deliveries were ended.
-
-\begin{table}[t]
-\caption{Cases that the reader tells rightly or wrongly; the others stay open. Dash: examined for deadlines only. Last columns: Does the solution belong to the installed release, hold for every day of signing, and tell that nobody looks at a clause?}\label{tab:readers}
+\begin{figure}[!b]
 \centering
-\begin{tabular}{@{}l@{\enspace}r@{\enspace}r@{\quad}r@{\enspace}r@{\quad}c@{\enspace}c@{\enspace}c@{}}
-\toprule
- & \multicolumn{2}{c@{\quad}}{16 situations} & \multicolumn{2}{c@{\quad}}{36 cases} & installed & every & nobody \\
-What the reader gets & right & wrong & right & wrong & release & day & looks \\
-\midrule
-Preview of today & 4 & 0 & 0 & 0 & yes & yes & no \\
-The same, names trusted & 8 & 8 & 27 & 9 & yes & yes & no \\
-Manuals, release notes & 6 & 0 & -- & -- & no & yes & no \\
-\addlinespace
-List of checked clauses & 12 & 4 & 27 & 9 & yes & yes & yes \\
-Right table on deadlines & 16 & 0 & -- & -- & no & yes & yes \\
-Trial run on the right day & 16 & 0 & 36 & 0 & yes & no & no \\
-\addlinespace
-Preview with facts & 16 & 0 & 27 & 9 & yes & yes & yes \\
-\textbf{\dots\ with facts and effect} & \textbf{16} & 0 & \textbf{36} & 0 & yes & yes & yes \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics{figures/new-preview.pdf}
+\caption{The proposal. Yellow: today's preview. Framed: the two new lines. We wrote them by hand, from the code and the tests of 0.13.0.}\label{fig:proposal}
+\end{figure}
 
-\para{Two entries are enough here.} Today's preview settles only 4 of the 16 situations: the older release says openly that it leaves the deadlines out while a delivery runs. Who trusts the names of the functions gets 8 wrong. With the facts, all 16 are right. For whole contracts, the facts alone get 9 of the 36 cases wrong: 8 contain a ban and 1 says ``no end date''. With the effect, all 36 are right.
+\section{Proposal: Say the Rule and the Effect}\label{sec:proposal}
 
-\para{Would a simpler solution do as well?} We tried three. A \emph{list} of the clauses that a component can enforce has been proposed for data spaces~\cite{huber2022}. Even a list without mistakes gets 4 situations wrong, because it does not say how days are counted, and the same 9 cases, because it does not name the effect. A \emph{table} on deadlines in the manual can hold the same knowledge as our entries. We wrote one for each release. With the right one, all 16 situations are right. With the one for the other release, all 16 are wrong. The provider can look up its release. The receiver cannot, because the connector tells it only the version of the protocol. In a \emph{trial run}, the policy engine is asked about the whole contract before signing. Cloud customers can already simulate their access rules like this~\cite{aws2013}. This connector does not offer it, so we used a test program. Its answers were always right, and nobody can write them wrongly. But they hold for one day only: when we asked eight hours before signing, 4 situations went wrong, because midnight lay in between. And a yes does not tell that nobody looked.
+No part of the connector can explain a clause alone. So each part should say what it knows, and the preview should collect it (Fig.~\ref{fig:proposal}). We add two lines for each clause. \emph{Facts and rule} says which facts the function looks at and how it compares them, or which answer it always gives. \emph{Effect} says what follows: nothing, a refusal, or the end of a delivery. In our example, the battery maker sees before signing that the request at 09:00 will be refused. It can name 14 April at 16:45 instead, and show the preview to the car maker. With release 0.12.4, the lines would say: always yes, stops nothing.
 
-So our proposal does not win by its score. It is the only solution in Table~\ref{tab:readers} that makes no mistake and has all three properties. We have not shown that the two entries are the only or the smallest description, or that developers will get them right. And when we compared them with the whole contracts, the outcomes were already known.
+\para{Where the lines come from.} Whoever registers a function describes its facts and its rule. The developers of engine and services describe what a failed permission, a triggered ban, or a missing function leads to. From this, the connector derives the effect for each clause. If a description is missing, the line says \emph{unknown}.
+
+\para{One look-up.} The preview has to describe the function that will really be called. So preview and engine should share one mechanism that selects it (Fig.~\ref{fig:lookup}, right). Descriptions that a system has of itself are \emph{causally connected} to it if they change whenever the system does~\cite{maes1987}. Today's preview lacks this in the case that we constructed.
+
+\para{How it stays true.} A description can still be wrong. We therefore propose regular tests through engine and service: requests around the end, a permission, a ban, and a missing function. The preview should name the release that it describes, and it has to be renewed when a function, the engine, a service, or the configuration changes.
+
+For architects, this is a known gap in a new place. Operations and their parameters are only the \emph{syntactic} level of a component contract~\cite{beugnard1999}, and assumptions that stay implicit are a known problem of reused parts~\cite{garlan1995}. We have not built this preview yet.
+
+\section{Would a Simple Table Do?}\label{sec:check}
+
+Perhaps two more lines are more than a provider needs. We compared them with simpler help. Small programs play the provider: each gets one kind of information and predicts the outcome, or gives no answer. We did not test people, and most of these comparisons look back at outcomes that we already knew.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/who-can-tell.pdf}
+\caption{Would a simple table do? Four sources answer the battery maker's question. We wrote the two tables and the lines of our preview by hand, from the code.}\label{fig:readers}
+\end{figure}
+
+\para{For deadlines, yes.} A correct table for the installed release is as good as our two lines (Fig.~\ref{fig:readers}). We asked the engine about four deadline clauses at 252 planned times, at the start and while running, in both releases. The correct table and our two lines foresee all 1008 answers. (We wrote these lines from the code beforehand, so this only shows that we read it correctly.) Of the 16 combinations of clause, moment, and release, today's preview settles only 4. The table for the other release makes mistakes in all 16, and at the start, nothing warns its reader: both previews look the same. A table also goes stale when a company adds a function of its own. This matters more once rules change without a release: the general project is adopting rules that can change ``without redeploying the EDC runtime''~\cite{edccel}. (Neither of our releases includes them.)
+
+\para{For whole contracts, the effect matters, too.} We looked back at 36 earlier cases on complete connectors. Suppose that the provider knows only the rules, and assumes that a constant answer or a missing check stops nothing. Then 27 predictions are right. With the stated effects, all 36 are right. But with one more simple rule, found in hindsight, 35 are right, too: the tested bans always block. So this advantage depends on how these releases treat bans and missing functions.
+
+One could also ask the engine itself, as cloud customers do with their access rules~\cite{aws2013}. This needs the receiver's certificates and the right times, and the engine does not say how it counted the days. Which solution is most accurate for the least work remains open.
 
 \section{Related Work}\label{sec:related}
 
-\para{Announcing what can be monitored.} For agreements about online services, Comuzzi et al.\ check before signing whether each term can be monitored~\cite{comuzzi2009}, for the provider or the customer~\cite{comuzzi2010}. SMaRT reports terms without a suitable monitor, and this report can go to both sides~\cite{foster2011}. Skene et al.\ ask which party can see whether a term is kept~\cite{skene2007}. For data spaces, Huber et al.\ let an outside examiner sign the list of enforceable rules, and the partners exchange it before they negotiate~\cite{huber2022}. So it is not new to tell both parties what software can check. We show that what a real connector says about itself can leave the outcome open, and which information is missing.
+\para{Telling partners what can be checked.} For online services, Comuzzi et al.\ check before an agreement whether its terms can be monitored~\cite{comuzzi2009}, and SMaRT reports terms without a suitable monitor~\cite{foster2011}. For data spaces, Huber et al.\ describe signed manifests with enforceable rules, exchanged before the negotiation~\cite{huber2022}. So sharing such knowledge early is not new.
 
-\para{Testing and analysing rules.} El Kateb et al.\ run a test with a rule and with its opposite. If nothing changes, perhaps nothing enforces the rule~\cite{elkateb2013}. We follow this idea, but change the facts and not the rule. Slabbinck et al.\ define reports and tests for engines that evaluate ODRL rules~\cite{slabbinck2025}. Fisler et al.\ compute what changes between two versions of access rules~\cite{fisler2005}; in our case, the rules stay the same and the software changes. Tokuda et al.\ analyse the receiver's program before it gets the data~\cite{tokuda2026}.
+\para{Explaining and testing rules.} Slabbinck et al.\ define reports on the evaluation of ODRL rules at one point in time~\cite{slabbinck2025}. Our lines describe the rule behind all such answers. El Kateb et al.\ turn a rule into its opposite and look whether the behaviour changes~\cite{elkateb2013}. We use this idea, but change the facts or the function. Fisler et al.\ compute what changes between two versions of access rules~\cite{fisler2005}. In our example, the contract stays the same and the software changes. What we add is narrow: we measure what follows when a provider relies on such a preview, across two releases and up to the delivery itself.
 
-\section{Conclusion, Limits, and Next Steps}\label{sec:limits}
+\section{Conclusion, Limits, and Next Step}\label{sec:limits}
 
-A preview that only names functions does not tell two organisations what their software will check. For the start of a delivery, the same line stood for a contract that did not end and for one that ended at midnight. A component that acts on contracts should say for each clause which facts it looks at, how it counts them, and what effect this has. The installed component should say this itself, because even a perfect manual can belong to another release. Where it says ``nothing'', the organisations know what they have to agree on themselves. Until components do this, a provider can test important clauses with contracts that have to be refused, such as one whose last day has passed.
+Can the battery maker know before signing what will happen on 14 April at 09:00? Not from today's preview. It names a function, but not its rule, not what the engine makes of the answer, and not what then happens. We take from this a lesson for architects: \emph{to name the part that will run is not to say what will happen.} The explanation has to come from every part that shapes the outcome, through the same look-up that the decision uses.
 
-We studied one connector in two releases, with simulated certificates, a clock that we set, and the same release on both sides. Other connectors may do better or worse. Next, we will build the two entries and their tests into the connector. Then people who write such contracts will tell the outcome with and without the entries. If they are not right more often with them, our proposal has failed.
+\para{What stays outside the checks} is our second question. Suppose the data may be used only to calculate a carbon footprint. In both releases, the function for the purpose always says yes, and the provider's connector does not see the use. The preview could say so, and the companies could add: \emph{The provider's connector does not check this. Once a year, the car maker sends the provider a list of the programs that read the data. The provider asks about every access that it cannot explain.} Such a list is only indirect evidence. Audits and commitments for such duties are a known idea~\cite{hilty2005,pretschner2006,steyskal2015}; our example is untested.
+
+\para{Limits.} We studied one connector in two releases, with the same release on both sides, test certificates, and a clock that we moved. The added function is our construction. We did not test clauses joined by ``or''. Our contracts do not show how common such cases are, and nobody has used the proposed preview.
+
+\para{Next step.} Our idea could lose to a plain table, and a fair test has to allow for this. Independent developers would maintain two solutions: a table shipped with the connector, and a preview that reads the functions actually registered. Then rules, functions, and releases change, and we count wrong answers, missing answers, and working time. If the table is as accurate and no harder to maintain, it is the better choice.
 
 \section*{Data Availability}
-The test programs, contracts, predictions, logs and result tables are available at \todo{anonymous link}. For our statements about code and manuals, they name the file and the line. The connector is open source~\cite{tractusnew,tractusold}. Five of the 32 contracts follow worked examples in the protected guidance of the data space; we share only the program that creates them.
+The test programs, contracts, predictions, logs, and results are available at \todo{anonymous link}. Tables there give file and line for our statements about code and manuals. The connector is open source~\cite{tractusnew,tractusold}. Five of the 36 earlier cases use protected examples from the guidance of the data space; we share only the program that creates them and their saved results. The other 31 can be recalculated from the archive.
 
 \section*{Acknowledgments}
-\todo{To be confirmed by the authors, with what a person checked in the code.} We used the AI tools Claude and Claude Code (Anthropic) and ChatGPT (OpenAI). \emph{Conceptualization:} the tools proposed and criticised ideas, among them the research question and the two entries; the authors decided. \emph{Literature review:} the tools searched and summarised; the authors supplied further papers. \emph{Methodology:} the tools designed the experiments; the authors approved them. \emph{Code generation, data management:} the tools wrote and ran all test programs and analysed the results. \emph{Quality assurance:} ChatGPT reviewed the idea and repeated a part of the tests; Claude Code tested the clarity of the draft and compared its numbers with the result files. \emph{Writing, figures:} Claude Code wrote the first draft and drew the figure; the authors revised it. No AI tool was used for supervision or ethical review. The authors take full responsibility.
+We used the AI tools Claude and Claude Code (Anthropic) and ChatGPT (OpenAI). \emph{Conceptualization:} all three proposed and criticised ideas, among them the research questions, the two new lines, and the focus on the limits of the preview. \emph{Literature review:} all three searched and summarised. \emph{Methodology:} Claude designed the survey of the engine and the earlier contracts; Claude Code the experiments with deadlines, the programs that play the provider, and the test of all clauses with added functions; ChatGPT several controls and comparisons, among them the release table, the rule for bans, and the added function for one ban. \emph{Code generation, data management:} Claude and Claude Code wrote and ran the tests and analysed the results; ChatGPT wrote and first ran some of them, among them the added function for one ban. \emph{Quality assurance:} ChatGPT reviewed the idea and the drafts and repeated a part of the tests; Claude Code repeated ChatGPT's checks and compared the numbers in the text with the result files; Claude extended this comparison to the figures. \emph{Writing:} Claude Code wrote the draft and revised it four times, following plans and reviews by ChatGPT, which also suggested sentences; Claude then shortened and rewrote it for first-time readers. \emph{Figures and multimedia:} Claude designed all figures and drew them as LaTeX code; Fig.~\ref{fig:reason} develops a figure that ChatGPT had specified. The icons are not made by AI: they are from Font Awesome Free 5 (licence CC BY 4.0). \emph{Supervision, ethical review:} no AI tool was used. \todo{To be written by the authors: what they decided, checked and revised themselves, and that they take full responsibility for the paper. To be confirmed: every statement above.}
 
 \bibliographystyle{splncs04}
 \bibliography{references}

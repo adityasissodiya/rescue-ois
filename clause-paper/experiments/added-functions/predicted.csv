@@ -1,0 +1,11 @@
+test,case,printed preview,preview names,calls to the connector's own function,calls to the added function,decision,why
+shipped,"both releases, every clause and phase",,,,,"no clause has two functions","read in CxPolicyExtension.java of both releases: every combination of phase, rule and name occurs once"
+every clause,"function registered under a fixed name, 49 pairs of clause and phase in 0.12.4 and 48 in 0.13.0",unchanged,the connector's own function,0,1,follows the added function,"PolicyEvaluationPlanner.java, line 166: the first function in the list. PolicyEvaluator.java: put(key, function), so the last one stays"
+every clause,"Membership and FrameworkAgreement, whose functions choose their clauses themselves, 6 pairs in each release",changed,the added function,0,1,follows the added function,"both classes look for a fixed name first and only then for a function that chooses its clauses itself"
+added first,"the same pairs with a fixed name, the added function registered before the connector's own",changed,the added function,1,0,as without the added function,the same two rules
+contract B,"0.13.0, negotiation, added function says yes",unchanged,UsageRestrictionConstraintFunction,0,1,refused,"known from the first check, which counted the calls to the added function only"
+contract B,"0.13.0, negotiation, added function says no",unchanged,UsageRestrictionConstraintFunction,0,1,accepted,the same
+30 days,"0.13.0, request on 14 April at 09:00, added function counts 720 hours",unchanged,DataUsageEndDurationDaysConstraintFunction,0,1,"accepted, refused without the added function",the same two rules
+30 days,"0.13.0, request on 14 April at 16:46, added function counts 720 hours",unchanged,DataUsageEndDurationDaysConstraintFunction,0,1,"refused, as without the added function",the same two rules
+30 days,"0.12.4, request on 14 April at 09:00, added function counts 720 hours",unchanged,DataUsageEndDurationDaysConstraintFunction,0,1,"accepted, as without the added function",the same two rules
+30 days,"0.12.4, request on 14 April at 16:46, added function counts 720 hours",unchanged,DataUsageEndDurationDaysConstraintFunction,0,1,"refused, accepted without the added function",the same two rules
