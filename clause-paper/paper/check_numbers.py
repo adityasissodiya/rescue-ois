@@ -193,7 +193,7 @@ rules = [
  f"on {signed:%-d March %Y at %H:%M} (all times are in UTC). On the last morning, {full:%-d April} at 09:00, the car maker asks for the data once more",
  f"marks are new requests at {asked_at[0]} and {asked_at[1]} (check: delivered, cross: refused). Same results in {words[runs]} runs of each release",
  f"Release {old} goes on delivering, even after {30 * 24} hours (30 times 24). Release {new} has already stopped at midnight, because it counts calendar days and takes the day of signing as the first. If the contract names the end as a time, {full:%-d April at %H:%M}, release {new} stops on time",
- "for the 30 days, the previews of both releases look the same",
+ "for the start of a delivery, the previews of both releases look the same for the 30 days",
  f"two release lines that exist side by side: {new} of August 2026, and {old}, the December 2026 update of the earlier line",
  f"set the clock forward to {full:%-d April}, and asked for the data", f"In {new}, running deliveries were checked every five seconds, as in the developers' tests; the default is one hour", "all predictions were right",
  f"has {len(types)} types of clauses. {Words[both_kinds]} of them can be a permission or a ban, so we count {len(forms)} kinds of clause",
@@ -206,7 +206,7 @@ rules = [
  f"Both manuals list the {words[len(added)]} deadline clauses", f"we gave the engine of {new} a second function for the same clause",
  f"We tried all {len(selected_pairs)} combinations of clause and moment that the preview marks for a check, and the name was wrong in {len(missed_pairs)}. Our 30 days are among these: with an added function that counts {30 * 24} hours, the engine {nine} the request at 09:00, under the same preview. These are not {len(missed_pairs)} faults but one mechanism",
  f"from the code and the tests of {new}", f"the request at 09:00 will be {start('use-30-days', '09:00', new)}. It can name {full:%-d April at %H:%M} instead, and show the preview to the car maker. With release {old}, the lines would say: always yes, stops nothing",
- f"about {words[len(added)]} deadline clauses at {len(M)} planned times, at the start and while running, in both releases. The correct table and our two lines foresee all {len(answers)} answers", f"Of the {groups} combinations of clause, moment, and release, today's preview settles only {d(today)[0]}. But the table has to be the right one. The table for the other release makes mistakes in all {other_table[1]} combinations",
+ f"about {words[len(added)]} deadline clauses at {len(M)} planned times in total, at the start and while running, in both releases. The correct table and our two lines foresee all {len(answers)} answers", f"Of the {groups} combinations of clause, moment, and release, today's preview settles only {d(today)[0]}. But the table has to be the right one. The table for the other release makes mistakes in all {other_table[1]} combinations",
  f"We looked back at {cases} earlier cases on complete connectors", f"Then {c(facts)[0]} predictions are right. With the stated effects, all {c(effects)[0]} are right. But with one more simple rule, found in hindsight, {hit(by_rule)} are right, too: the tested bans always block",
  f"what will happen on {full:%-d April} at 09:00? Not from today's preview",
  f"{Words[len(protected)]} of the {cases} earlier cases use protected examples", f"The other {rest} can be recalculated from the archive"]

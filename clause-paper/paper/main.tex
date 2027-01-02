@@ -34,7 +34,7 @@ A battery maker lets a car maker use its data. The contract says: \emph{the data
 
 That depends on which release of its software the battery maker runs (Fig.~\ref{fig:problem}). Release 0.12.4 goes on delivering, even after 720 hours (30 times 24). Release 0.13.0 has already stopped at midnight, because it counts calendar days and takes the day of signing as the first. If the contract names the end as a time, 14 April at 16:45, release 0.13.0 stops on time. We judge neither way of counting. The problem is that the battery maker finds out too late. Before signing, it could still have chosen another wording.
 
-Such contracts are used in \emph{data spaces}, networks in which organisations share data under common rules~\cite{dssc2026}. Each organisation runs a \emph{connector}, a program that negotiates the contracts and carries them out. Before signing, the battery maker can ask its connector for a \emph{preview}. It shows which clauses are marked for a check, and it can name the function that checks each of them. But for the 30 days, the previews of both releases look the same.
+Such contracts are used in \emph{data spaces}, networks in which organisations share data under common rules~\cite{dssc2026}. Each organisation runs a \emph{connector}, a program that negotiates the contracts and carries them out. Before signing, the battery maker can ask its connector for a \emph{preview}. It shows which clauses are marked for a check, and it can name the function that checks each of them. But for the start of a delivery, the previews of both releases look the same for the 30 days.
 
 Two questions motivate this paper. \emph{How can two organisations know, before agreeing to share data, which contractual clauses their software will actually check, when it will check them, and what happens when it cannot?} And \emph{how can they explicitly agree on the handling of obligations that remain outside these checks?} Our experiments answer one part of the first: what can a provider infer from the preview about whether a clause will stop its data? For the second question, we only give an example (Section~\ref{sec:conclusion}).
 
@@ -49,7 +49,7 @@ Each time, three parts work together (Fig.~\ref{fig:reason}, grey). A \emph{func
 \begin{figure}[t]
 \centering
 \includegraphics{figures/three-parts.pdf}
-\caption{The reason. Four clauses on their way through the connector, each at one moment. We saw all four outcomes on complete connectors.}\label{fig:reason}
+\caption{The reason. Four cases on their way through the connector, each at one moment. We saw all four outcomes on complete connectors.}\label{fig:reason}
 \end{figure}
 
 The \emph{preview} was made to help providers inspect their contracts. Its developers call it an evaluation plan and compare it to \texttt{EXPLAIN} in databases: it lists the steps, among them the functions that will be called, without running them~\cite{edcplan}. For each clause, it says whether the step is marked for a check or left out.
@@ -62,7 +62,7 @@ Second, we took the policy engine alone and went through every clause, one by on
 
 \section{The Preview Names Functions, Not Consequences}\label{sec:finding}
 
-Figure~\ref{fig:reason} follows four clauses through the connector: yellow is what the provider sees, grey is what decides. The first thing that decides is the rule in the function (rows~1 and~2). For the 30 days, both previews name the same function. In 0.12.4, it says yes without looking at the clock. In 0.13.0, it compares dates: 15 March is day one, 13 April is day 30, and from 14 April at 00:00 it says no.
+Figure~\ref{fig:reason} follows four cases through the connector: yellow is what the provider sees, grey is what decides. The first thing that decides is the rule in the function (rows~1 and~2). For the 30 days, both previews name the same function. In 0.12.4, it says yes without looking at the clock. In 0.13.0, it compares dates: 15 March is day one, 13 April is day 30, and from 14 April at 00:00 it says no.
 
 Whoever reads only the preview has to expect the same from both releases and be wrong about one of them, or leave the question open. Knowing the release is not enough, either. In 0.13.0, ``until 14 April, 16:45'' is marked for a check just like the 30 days, but lets the request at 09:00 pass. Nor do the documents say when the last day ends. Both manuals list the four deadline clauses, but leave the field for their effect empty, and the guidance of the data space starts the period when the agreement is concluded~\cite{cxguidance}. Only the code and its tests show how the days are counted~\cite{tractuspr}.
 
@@ -96,7 +96,7 @@ No part of the connector can explain a clause alone. So each part should say wha
 
 The two lines come from different people. Whoever registers a function describes its facts and its rule. The developers of engine and services describe what a failed permission, a triggered ban, or a missing function leads to, and from this, the connector derives the effect for each clause. If a description is missing, the line says \emph{unknown}.
 
-All this helps only if the preview describes the function that will really be called. So preview and engine should share one mechanism that selects it (Fig.~\ref{fig:lookup}, right). Descriptions that a system has of itself are \emph{causally connected} to it if they change whenever the system does~\cite{maes1987}. Today's preview lacks this in the case that we constructed.
+All this helps only if the preview describes the function that will really be called. So preview and engine should share one mechanism that selects it (Fig.~\ref{fig:lookup}, right). A description that a system has of itself is \emph{causally connected} to the system if a change in one leads to a change in the other~\cite{maes1987}. Today's preview lacks this in the case that we constructed.
 
 Even then, a description can be wrong. We therefore propose regular tests through engine and service: requests around the end, a permission, a ban, and a missing function. The preview should also name the release that it describes, and it has to be renewed when a function, the engine, a service, or the configuration changes.
 
@@ -104,7 +104,7 @@ For architects, this preview addresses a known gap in a new place. Operations an
 
 Perhaps two more lines are more than a provider needs, and a simple table would do. To check this, we let small programs play the provider: each gets one kind of information and predicts the outcome, or gives no answer. We did not test people, and most of these comparisons look back at outcomes that we already knew.
 
-For deadlines, a correct table for the installed release is as good as our two lines (Fig.~\ref{fig:readers}). We asked the engine about four deadline clauses at 252 planned times, at the start and while running, in both releases. The correct table and our two lines foresee all 1008 answers. We wrote these lines from the code beforehand, so this only shows that we read it correctly. Of the 16 combinations of clause, moment, and release, today's preview settles only 4.
+For deadlines, a correct table for the installed release is as good as our two lines (Fig.~\ref{fig:readers}). We asked the engine about four deadline clauses at 252 planned times in total, at the start and while running, in both releases. The correct table and our two lines foresee all 1008 answers. We wrote these lines from the code beforehand, so this only shows that we read it correctly. Of the 16 combinations of clause, moment, and release, today's preview settles only 4.
 
 But the table has to be the right one. The table for the other release makes mistakes in all 16 combinations, and at the start, nothing warns its reader: both previews look the same. Even the right table goes stale when a company adds a function of its own. This matters more once rules change without a release. The general project is adopting rules that can change ``without redeploying the EDC runtime''~\cite{edccel}, but neither of our releases includes them.
 
