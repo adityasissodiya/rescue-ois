@@ -9,7 +9,7 @@ here = Path(__file__).resolve().parent; X = here.parent / "experiments"
 def load(path, sep=",", quoting=csv.QUOTE_MINIMAL):
     with (X / path).open(encoding="utf-8", newline="") as f: return list(csv.DictReader(f, delimiter=sep, quoting=quoting))
 old, new = "0.12.4", "0.13.0"; words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 8: "eight", 9: "nine"}; Words = {k: v.capitalize() for k, v in words.items()}
-# ---------------------------------------------------------------- the survey of the policy engine (Section 4)
+# ---------------------------------------------------------------- the survey of the policy engine (abstract and Section 3)
 S = {(r["release"], r["phase"]): r for r in load("engine-only/results/summary.csv")}; A = load("engine-only/results/announced-or-real.csv")
 n = lambda v, phase, col: int(S[v, phase][{"named": "announced as checked", "fact": "of these: look at partner or date", "yes": "always yes", "no": "always no", "out": "announced as left out", "forms": "clause forms"}[col]])
 forms = {(r["rule"], r["clause"]) for r in A}; types = {c for _, c in forms}; both_kinds = len(forms) - len(types); bans = [f for f in forms if f[0] == "prohibition"]
@@ -18,6 +18,8 @@ assert at_start[old] == at_start[new] and len(at_start[old]) == len(forms), "the
 of = lambda v, phase, kind, answer: sum(r["real"] == answer for r in A if (r["release"], r["phase"], r["rule"]) == (v, phase, kind) and r["announced"] == "will be checked")
 fact = lambda v, phase: {r["clause"] for r in A if r["release"] == v and r["phase"] == phase and r["real"].startswith("looks at") and r["announced"] == "will be checked"}
 added = fact(new, "delivery starts") - fact(old, "delivery starts"); assert added == {"DataUsageEndDate", "DataUsageEndDurationDays", "DataProvisioningEndDate", "DataProvisioningEndDurationDays"} and fact(new, "delivery runs") == added
+named_at_start = {v: {r["by"] for r in A if (r["release"], r["phase"], r["announced"]) == (v, "delivery starts", "will be checked")} for v in (old, new)}; same_names = len(named_at_start[new]); assert named_at_start[old] == named_at_start[new] and same_names == n(old, "delivery starts", "named") == n(new, "delivery starts", "named")      # the abstract: "the same 24 functions"
+assert all(r["real"].split(" and ")[0] in ("looks at partner", "looks at date") for r in A if r["phase"] == "delivery starts" and r["real"].startswith("looks at"))      # the abstract: "look at the receiver or the date"
 filtered = {v: [r["by"] for r in A if (r["release"], r["phase"], r["announced"]) == (v, "delivery starts", "left out")] for v in (old, new)}; still_named = sum(map(bool, filtered[new])); assert still_named == sum(map(bool, filtered[old])) and all(len(filtered[v]) == n(v, "delivery starts", "out") for v in filtered)
 assert all(r["real"] == "always no" for r in A if r["rule"] == "prohibition" and r["announced"] == "will be checked")      # "the tested bans were always triggered", in both releases
 permitted, blocked = of(new, "negotiation", "permission", "always yes"), of(new, "negotiation", "prohibition", "always no"); assert blocked == len(bans) and permitted + blocked == n(new, "negotiation", "named") - n(new, "negotiation", "fact")
@@ -27,7 +29,7 @@ for v in (old, new):                                                            
     for r in load(f"engine-only/results/answers-{v}.csv"): asked_about.setdefault((r["rule"], r["clause"], name[r["phase"]]), {})[r["partner"], r["date"], r["value"]] = r["answer"]
     differs = lambda i: {k for k, a in asked_about.items() if any(a[x] != a[y] for x in a for y in a if x[i] != y[i] and x[:i] + x[i + 1:] == y[:i] + y[i + 1:])}
     assert differs(0) | differs(1) == differs(2) == {(r["rule"], r["clause"], r["phase"]) for r in A if r["release"] == v and r["real"].startswith("looks at")}
-# ---------------------------------------------------------------- the 30 days on complete connectors (Sections 1, 3, 4 and 8)
+# ---------------------------------------------------------------- the 30 days on complete connectors (Sections 1, 2, 3 and 5)
 O = {(r["contract"], r["question"], r["release"]): r for r in load("deadlines/complete/results/observed.csv")}; runs = {int(r["runs"]) for r in O.values()}; assert len(runs) == 1 and {r["same"] for r in O.values()} == {"yes"}; runs = runs.pop()
 start = lambda c, t, v: {"yes": "delivered", "no": "refused"}[O[c, f"start, 14 April {t}", v]["observed"]]; assert all(r["partner reads the data"] == r["observed"] for r in O.values() if r["question"].startswith("start"))
 L = {v: load(f"deadlines/complete/results/thirty-days-{v}.tsv", "\t", csv.QUOTE_NONE) for v in (old, new)}; clock = "time for the connectors"; at = lambda r: datetime.fromisoformat(r[clock].replace("Z", "+00:00")).replace(tzinfo=None)
@@ -43,7 +45,7 @@ def looked(v):                                                                  
 clock_at = {a for v in L for a, _ in looked(v)}; assert len(clock_at) == 1; clock_at = int(clock_at.pop()); after = {5 * round(b / 5) for v in L for _, b in looked(v)}; assert len(after) == 1; after = after.pop()
 assert O["use-30-days", "running, 14 April 16:46", old]["observed"] == "yes" and all(O["control-2036", q, v]["observed"] == "yes" for c, q, v in O if c == "control-2036") and full == datetime(2027, 4, 14, 16, 45)
 places = (X / "where-in-the-code/places.csv").read_text(); assert "PT5S" in places and "PT1H" in places
-# ---------------------------------------------------------------- the readers (Section 6)
+# ---------------------------------------------------------------- the readers (Section 4)
 W = {r["reader"]: r for r in load("deadlines/results/who-can-tell.csv")}; E = {r["reader"]: r for r in load("what-each-entry-adds/results.csv")}; T = {r["reader"]: r for r in load("deadlines/release-table/results.csv")}; Z = {r["reader"]: r for r in load("what-each-entry-adds/other-solutions.csv")}
 three = lambda r, a="": tuple(int(r[a + k]) for k in ("right", "wrong", "silent")); d = lambda k: three(E[k], "deadlines: "); c = lambda k: three(E[k], "contracts: ")
 today, facts, effects = "preview of today", "preview + facts", "preview + facts + effect"; groups, cases = sum(d(today)), sum(c(today))
@@ -85,7 +87,7 @@ assert real[(old, *days, "delivery starts")] == ("will be checked", "always yes"
 assert real[new, "permission", "AffiliatesRegion", "negotiation"][1] == "always yes" and real[new, "prohibition", "AffiliatesRegion", "negotiation"][1] == "always no"      # a yes that blocks, because it is a ban
 assert all(r["announced"] == "left out" for r in A if (r["release"], r["phase"]) == (old, "delivery runs")) and real[new, "permission", "UsagePurpose", "delivery runs"] == ("left out", "left out") and real[new, "permission", "DataUsageEndDefinition", "delivery runs"] == ("left out", "always no")
 mentioned = sum(r["statement"] == "enforced" for r in load("deadlines/documents.csv") if r["release"] == new); bib = re.sub(r"[{}]", "", (here / "references.bib").read_text()); assert f"release {new}, 27 August 2026" in bib and f"release {old}, 18 December 2026" in bib and f"tractusx-edc-{new}" in next(z for z in places.split("\n") if "PT5S" in z)
-# ---------------------------------------------------------------- complete connectors: the same step in both previews, and the predictions (Sections 1, 3 and 4, Fig. 1)
+# ---------------------------------------------------------------- complete connectors: the same step in both previews, and the predictions (Sections 1, 2 and 3, Fig. 1)
 def steps(x):
     if isinstance(x, dict): return ([x] if x.get("@type") == "AtomicConstraintStep" else []) + [s for y in x.values() for s in steps(y)]
     return [s for y in x for s in steps(y)] if isinstance(x, list) else []
@@ -93,12 +95,13 @@ def step_at_start(v, contract, clause):                                         
     found = [json.dumps(s, sort_keys=True) for r in L[v] if r["contract"] == contract and r["event"] == "complete preview for transfer.process" for s in steps(json.loads(r["value"])) if s["functionParams"][0].endswith(f"/{clause}'")]
     assert len(found) == runs and len(set(found)) == 1; return json.loads(found[0])
 the_step = step_at_start(old, "use-30-days", "DataUsageEndDurationDays"); assert the_step == step_at_start(new, "use-30-days", "DataUsageEndDurationDays") and not the_step["isFiltered"]      # "both releases show the same step for the 30 days"
+assert the_step["functionName"] in named_at_start[new]                                                                         # the abstract: "one of them for the 30 days"
 assert not step_at_start(new, "use-until-date", "DataUsageEndDate")["isFiltered"]                                              # "0.13.0 checks both clauses"
 earlier = {(v, r["contract"]): r for v in (old, new) for r in load(f"complete-connectors/results/observed-{v}.csv")}; assert all(r["predicted"] == r["observed"] for r in [*O.values(), *earlier.values()])      # "All predictions were right"
 C_ended = earlier[new, "C"]; assert C_ended["observed"] == "agreed, started, then ended by the monitor"
 reasons = {c: next(r["reason given"] for r in A if (r["release"], r["phase"], r["rule"], r["clause"]) == (new, "delivery runs", "permission", c)).split("; ") for c in ("UsagePurpose", "DataUsageEndDefinition")}
 assert ["scope" in x and "function" not in x for x in reasons["UsagePurpose"]] == [True, False] and len(reasons["DataUsageEndDefinition"]) == 1 and all("is not bound to any function" in x[-1] for x in reasons.values())
-# ---------------------------------------------------------------- added functions, the policy engine alone (Sections 3, 4 and 6)
+# ---------------------------------------------------------------- added functions, the policy engine alone (Sections 2, 3 and 4)
 every = load("added-functions/results/every-clause.csv"); V = [r for r in every if r["added"] == "after the connector's own"]; ours_first = [r for r in every if r["added"] == "before the connector's own"]; whole = load("added-functions/results/whole-contracts.csv"); shipped = load("added-functions/results/shipped-registrations.csv")
 assert [r["count"] for r in shipped if r["what"] == "clause forms and phases with two or more functions of any kind"] == ["0", "0"]      # "the connector itself never registers two functions"
 pair = lambda r: (r["rule"], r["clause"], name.get(r["phase"], r["phase"])); selected_pairs = {pair(r) for r in A if r["release"] == new and r["announced"] == "will be checked"}; tried_pairs = {pair(r) for r in V if r["release"] == new}
@@ -184,24 +187,26 @@ row_of = lambda clause: [i + 1 for i, j in enumerate(journeys()) if j[0] == clau
 # ---------------------------------------------------------------- where they stand in the text
 listed_at = {n(v, "offer is listed", col) for v in (old, new) for col in ("named", "fact")}; assert len(listed_at) == 1      # in both releases, every function marked for the listing looks at a fact
 rules = [
+ f"For the start of a delivery, both previews named the same {same_names} functions, one of them for the 30 days",
+ f"Only {n(old, 'delivery starts', 'fact')} of the {same_names} functions look at the receiver or the date in one release, and {n(new, 'delivery starts', 'fact')} in the other",
  f"one release still delivered after {30 * 24} hours, and the other stopped {early[0]} hours and {early[1]} minutes before that, because it counts calendar days",
  f"on {signed:%-d March %Y at %H:%M} (all times are in UTC). On the last morning, {full:%-d April} at 09:00, the car maker asks for the data once more",
  f"marks are new requests at {asked_at[0]} and {asked_at[1]} (check: delivered, cross: refused). Same results in {words[runs]} runs of each release",
  f"Release {old} goes on delivering, even after {30 * 24} hours (30 times 24). Release {new} has already stopped at midnight, because it counts calendar days and takes the day of signing as the first. If the contract names the end as a time, {full:%-d April at %H:%M}, release {new} stops on time",
  "for the 30 days, the previews of both releases look the same",
  f"two release lines that exist side by side: {new} of August 2026, and {old}, the December 2026 update of the earlier line",
- f"set the clock forward to {full:%-d April}, and asked for the data", f"In {new}, running deliveries were checked every five seconds, as in the developers' tests; the default is one hour", "All predictions were right",
+ f"set the clock forward to {full:%-d April}, and asked for the data", f"In {new}, running deliveries were checked every five seconds, as in the developers' tests; the default is one hour", "all predictions were right",
  f"has {len(types)} types of clauses. {Words[both_kinds]} of them can be a permission or a ban, so we count {len(forms)} kinds of clause",
- f"The function holds the rule (rows {first_two[0]} and {first_two[1]}). For the 30 days, both previews name the same function. In {old}, it says yes without looking at the clock. In {new}, it compares dates: {signed:%-d March} is day one, {day30:%-d April} is day 30, and from {midnight:%-d April at %H:%M} it says no",
+ f"The first thing that decides is the rule in the function (rows {first_two[0]} and {first_two[1]}). For the 30 days, both previews name the same function. In {old}, it says yes without looking at the clock. In {new}, it compares dates: {signed:%-d March} is day one, {day30:%-d April} is day 30, and from {midnight:%-d April at %H:%M} it says no",
  f"In {new}, ``until {full:%-d April, %H:%M}'' is marked for a check just like the 30 days, but lets the request at 09:00 {'pass' if start('use-until-date', '09:00', new) == 'delivered' else 'fail'}",
- f"The engine gives the answer its meaning (rows {last_two[0]} and {last_two[1]})", f"In {new}, the functions for both always say yes", f"In {new}, ``no end date'' has none while a delivery is running",
+ f"The engine then gives the answer its meaning (rows {last_two[0]} and {last_two[1]})", f"In {new}, the functions for both always say yes", f"In {new}, ``no end date'' has no function while a delivery is running",
  f"All {len(forms)} kinds of clause at the start of a delivery",
- f"both previews agree on all {len(forms)} kinds of clause. They mark the same {n(new, 'delivery starts', 'named')} for a check and name the same functions. But in {old}, only {n(old, 'delivery starts', 'fact')} of these functions look at a fact, and in {new}, it is {n(new, 'delivery starts', 'fact')}. The {len(added)} new ones are the deadlines",
+ f"both previews agree on all {len(forms)} kinds of clause: they mark the same {n(new, 'delivery starts', 'named')} for a check and name the same functions. But only {n(old, 'delivery starts', 'fact')} of these functions look at a fact in {old}, and {n(new, 'delivery starts', 'fact')} in {new}. The {len(added)} new ones are the deadlines",
  f"In the negotiation, {new} marks {n(new, 'negotiation', 'named')} kinds, and again only {n(new, 'negotiation', 'fact')} functions look at a fact. When offers are listed, all {listed_at.pop()} marked functions do. While a delivery is running, the previews do differ: {old} leaves the deadlines out",
  f"Both manuals list the {words[len(added)]} deadline clauses", f"we gave the engine of {new} a second function for the same clause",
- f"We tried all {len(selected_pairs)} combinations of clause and moment that the preview marks for a check. The name was wrong in {len(missed_pairs)} of them. Our 30 days are among these: with an added function that counts {30 * 24} hours, the engine {nine} the request at 09:00, under the same preview. These are not {len(missed_pairs)} faults but one mechanism",
+ f"We tried all {len(selected_pairs)} combinations of clause and moment that the preview marks for a check, and the name was wrong in {len(missed_pairs)}. Our 30 days are among these: with an added function that counts {30 * 24} hours, the engine {nine} the request at 09:00, under the same preview. These are not {len(missed_pairs)} faults but one mechanism",
  f"from the code and the tests of {new}", f"the request at 09:00 will be {start('use-30-days', '09:00', new)}. It can name {full:%-d April at %H:%M} instead, and show the preview to the car maker. With release {old}, the lines would say: always yes, stops nothing",
- f"about {words[len(added)]} deadline clauses at {len(M)} planned times, at the start and while running, in both releases. The correct table and our two lines foresee all {len(answers)} answers", f"Of the {groups} combinations of clause, moment, and release, today's preview settles only {d(today)[0]}. The table for the other release makes mistakes in all {other_table[1]}",
+ f"about {words[len(added)]} deadline clauses at {len(M)} planned times, at the start and while running, in both releases. The correct table and our two lines foresee all {len(answers)} answers", f"Of the {groups} combinations of clause, moment, and release, today's preview settles only {d(today)[0]}. But the table has to be the right one. The table for the other release makes mistakes in all {other_table[1]} combinations",
  f"We looked back at {cases} earlier cases on complete connectors", f"Then {c(facts)[0]} predictions are right. With the stated effects, all {c(effects)[0]} are right. But with one more simple rule, found in hindsight, {hit(by_rule)} are right, too: the tested bans always block",
  f"what will happen on {full:%-d April} at 09:00? Not from today's preview",
  f"{Words[len(protected)]} of the {cases} earlier cases use protected examples", f"The other {rest} can be recalculated from the archive"]
@@ -219,7 +224,7 @@ in_guide = [*[f"| {what} | " + " | ".join(map(slash, cells)) + " |" for what, *c
             f"Of the {names[1]} wrong groups, {constant} have a constant function in {old}, and {calendar} count calendar days in {new}", f"gets the {listed[1]} groups with days in {new} wrong", f"The {len(missed)} errors of the default are {len(with_ban)} contracts with a ban, one of them with {old}, and the contract without an end date", f"right in {hit('default says', here_too)}, {hit(by_rule, here_too)} and {public(effects)} of the {rest} cases, and in {hit('default says')}, {hit(by_rule)} and {hit('stated effects say (saved)')} of all {cases}"]
 guide = re.sub(r"\s+", " ", (here / "reviewers-guide.md").read_text().replace("**", "")); wrong_labels = check_figures(F) + ["not in the guide: " + x for x in in_guide if x not in guide]
 # numbers that are not results: the story, names of releases, sources
-story = [r"\b30 days", r"\b720 hours", r"until 2036", r"After 30 Days", r"at 09:00\b", r"Font Awesome Free 5\b", r"CC BY 4\.0"]
+story = [r"\b30 days", r"\b30-day\b", r"\b720 hours", r"until 2036", r"After 30 Days", r"at 09:00\b", r"Font Awesome Free 5\b", r"CC BY 4\.0"]
 def plain(tex):
     t = re.sub(r"(?<!\\)%.*", "", tex); t = t[t.index(r"\title{"):t.index(r"\bibliographystyle")]
     t = re.sub(r"~?\\(cite|label|ref|includegraphics|vspace|hspace|begin|end)(\[[^]]*\])?\{[^}]*\}(\[!?\w\])?(\{@\{\}[^\n]*)?", " ", t); t = re.sub(r"\\multicolumn\{\d\}\{[^{}]*(\{[^{}]*\}[^{}]*)*\}", " ", t)

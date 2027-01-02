@@ -8,7 +8,7 @@ This is the anonymous copy for the reviewers. It holds the test programs, the co
 |---|---|
 | The policy engine alone | **It runs again** on your computer, with the unchanged program code of both releases |
 | The policy engine with functions that we added | **It runs again.** For the 5 protected contracts, the program reads the saved outcomes |
-| The small programs of Section 6 that play the provider, here called *readers* | **They run again**, for all 1008 answers about deadlines and for 31 of the 36 earlier cases |
+| The small programs of Section 4 that play the provider, here called *readers* | **They run again**, for all 1008 answers about deadlines and for 31 of the 36 earlier cases |
 | Two complete connectors | **They do not run again.** The programs count the results again from the stored logs. To run connectors yourself, see "Two complete connectors" |
 | The other 5 earlier cases | Their contracts are protected and missing here. You find the saved answers of the readers, the observations and the number of banned clauses |
 
@@ -64,7 +64,7 @@ On our computer, this takes about 25 seconds. We ran it in an empty folder, with
 
 ## All counts of the readers
 
-Section 6 gives only the most important counts. Here are all of them, as **correct / wrong / open**. The names in the output of the programs are in the last table of this section.
+Section 4 gives only the most important counts. Here are all of them, as **correct / wrong / open**. The names in the output of the programs are in the last table of this section.
 
 | What the reader gets | 16 groups of deadlines | 31 cases that you can repeat | all 36 earlier cases |
 |---|---|---|---|
@@ -112,25 +112,25 @@ The saved verdicts for all 36 cases are in `what-each-entry-adds/contracts.csv`,
 | Fig. 1, bars and marks | `deadlines/complete/results/observed.csv`: the rows "running, 14 April" for the bars, the rows "start, 14 April" for the marks. Every single event is in `thirty-days-*.tsv` |
 | The same preview for the 30 days: Section 1 and Figs. 1, 2 and 5, which leave out the full name of the clause | `deadlines/complete/results/thirty-days-*.tsv`, event "complete preview for transfer.process" |
 | Fig. 2, rows 1 and 2 | Function: `deadlines/four-entries.csv`. Engine: `added-functions/results/whole-contracts.csv`, column "decision without the added function". Service: `deadlines/complete/results/observed.csv` |
-| Fig. 2, rows 3 and 4, and Section 4, *The engine gives the answer its meaning* | contracts 19 (ban), 03 (permission) and C ("no end date") in `complete-connectors/results/observed-0.13.0.csv`; names of the functions and reasons for filtering in `engine-only/results/announced-or-real.csv` |
-| Our predictions for the complete connectors (Section 3) | `deadlines/complete/predicted.csv`, `complete-connectors/predicted.csv` |
-| Fig. 3, and the numbers in Section 4, *The same names stand for different checks* | `engine-only/results/summary.csv` with all four moments, single answers in `announced-or-real.csv` |
-| The same marks and names for all 29 kinds of clause (Section 4) | `further-checks/results/same-names-other-checks.txt`, `same-preview.txt` |
-| Functions that always give the same answer, and the word "placeholder" in their code (Sections 3 and 4) | `further-checks/results/who-answers.txt`, `complete-connectors/results/placeholders-*.csv` |
-| Fig. 4, and Section 4, *Even the name can be wrong* | `added-functions/results/whole-contracts.csv`, `every-clause.csv`, `shipped-registrations.csv` |
-| What the manuals say: Section 4, *The documents leave this open* | `deadlines/documents.csv` |
+| Fig. 2, rows 3 and 4, and what Section 3 says about the engine | contracts 19 (ban), 03 (permission) and C ("no end date") in `complete-connectors/results/observed-0.13.0.csv`; names of the functions and reasons for filtering in `engine-only/results/announced-or-real.csv` |
+| Our predictions for the complete connectors (Section 2) | `deadlines/complete/predicted.csv`, `complete-connectors/predicted.csv` |
+| Fig. 3, and the numbers on all 29 kinds of clause in Section 3 | `engine-only/results/summary.csv` with all four moments, single answers in `announced-or-real.csv` |
+| The same marks and names for all 29 kinds of clause (Section 3) | `further-checks/results/same-names-other-checks.txt`, `same-preview.txt` |
+| Functions that always give the same answer, and the word "placeholder" in their code (Sections 2 and 3) | `further-checks/results/who-answers.txt`, `complete-connectors/results/placeholders-*.csv` |
+| Fig. 4, and the second function for one clause in Section 3 | `added-functions/results/whole-contracts.csv`, `every-clause.csv`, `shipped-registrations.csv` |
+| What the manuals say about deadlines (Section 3) | `deadlines/documents.csv` |
 | Fig. 5 | a design, not a measurement. Its two new lines are in `deadlines/four-entries.csv`, rows `DataUsageEndDurationDays`, with the place in the source code |
 | Fig. 6 | the two tables: `deadlines/release-table/release-table.csv`. The lines of our preview: `deadlines/four-entries.csv`, rows `DataUsageEndDurationDays`. Whether each source is right: `deadlines/results/by-situation.csv` for the previews, `deadlines/release-table/results.csv` for the tables |
-| Section 6, *For deadlines, yes* | `what-each-entry-adds/results.csv`, `deadlines/release-table/results.csv`, `deadlines/results/who-can-tell.csv` |
-| Section 6, *For whole contracts, the effect matters, too*, and the 31 cases in Data Availability | `what-each-entry-adds/results.csv`, `ban-rule-counts.csv`, single contracts in `contracts.csv` and `ban-rule.csv` |
-| What the engine says when it refuses: the last paragraph of Section 6 | `deadlines/complete/results/thirty-days-0.13.0.tsv`, event "reason": when the monitor ended the delivery, the engine listed the condition with the 30 days, but not how the days were counted |
+| Section 4, the numbers on deadlines | `what-each-entry-adds/results.csv`, `deadlines/release-table/results.csv`, `deadlines/results/who-can-tell.csv` |
+| Section 4, the numbers on whole contracts, and the 31 cases in Data Availability | `what-each-entry-adds/results.csv`, `ban-rule-counts.csv`, single contracts in `contracts.csv` and `ban-rule.csv` |
+| What the engine says when it refuses: the last paragraph of Section 4 | `deadlines/complete/results/thirty-days-0.13.0.tsv`, event "reason": when the monitor ended the delivery, the engine listed the condition with the 30 days, but not how the days were counted |
 | Statements about code and manuals, with file and line | `where-in-the-code/places.csv`; for the deadlines also the column `source` in `deadlines/four-entries.csv` and `deadlines/documents.csv` |
 
 **Details that the paper leaves out:**
 
 - *Times.* The contracts of Fig. 1 were signed 7 to 17 seconds after 16:45. For the running deliveries, we set the clock to 30 seconds after midnight on 14 April and looked about 25 seconds later (`thirty-days-*.tsv`, events "signed", "the clock is set to" and "outcome: running, 14 April 00:00").
 - *The exact end.* We asked the policy engine alone, for a date and for a period of one day (`further-checks/ExpiryProbe.java`, `further-checks/results/limits-of-the-sketch-*.txt`).
-- *Why the advantage of stated effects depends on the release* (Section 6). With added constant functions, the simple assumption is right in all 32 cases with 0.13.0, instead of 24 (`added-functions/results/constant-functions.txt`).
+- *Why the advantage of stated effects depends on the release* (Section 4). With added constant functions, the simple assumption is right in all 32 cases with 0.13.0, instead of 24 (`added-functions/results/constant-functions.txt`).
 
 `makers-own-tests/` and `start-after-the-end-date/` hold earlier checks. The paper does not use them. In the second one, a forecast was not right as it was written: the text of two previews was expected to be identical, but it differs in three points of form. The README there says how. The predictions that the paper mentions are those about negotiations and deliveries.
 
@@ -178,7 +178,7 @@ All times are in UTC. Those of 25 December 2026 are the times at which the files
 | the score with constant functions, `added-functions/constant_functions.py` | no expected counts | 28 December | yes: the outcomes with these functions since 25 December (`engine-only/results/contracts.csv`, `official-examples.csv`), and the counts from an earlier run of the same check |
 | the second function for one clause, `added-functions/predicted.csv` | 28 December, 07:53 | 07:58 | only for the ban, contract B |
 
-In the third to fifth row, only the counts were written down before the program ran. The outcomes that they are compared with were already there. Section 6 of the paper says that most of its comparisons look back at known outcomes.
+In the third to fifth row, only the counts were written down before the program ran. The outcomes that they are compared with were already there. Section 4 of the paper says that most of its comparisons look back at known outcomes.
 
 ## Two complete connectors
 
